@@ -1,0 +1,112 @@
+"use client";
+
+import React from "react";
+import { Sparkles, MessageCircle, CheckCircle2, Phone } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { CONSULTATION_MODES, CLIENT_DATA } from "../data/translations";
+
+export default function ConsultationComparison() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
+  return (
+    <section className="py-16 sm:py-24 bg-[#FAF3E3] border-b-2 border-templeGold/40 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-templeMaroon text-templeGold-bright text-xs font-black uppercase tracking-wider mb-3 shadow-md border border-templeGold">
+            <Sparkles className="w-3.5 h-3.5 fill-current" />
+            <span>{isEn ? "Flexible Consultation Modes" : "ஆலோசனை பெறும் வழிகள்"}</span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-templeMaroon">
+            {isEn ? (
+              <>
+                Consultation Options & <span className="warm-gold-text">Direct Booking</span>
+              </>
+            ) : (
+              <>
+                நேரடி மற்றும் <span className="warm-gold-text">ஆன்லைன் ஜோதிட சேவைகள்</span>
+              </>
+            )}
+          </h2>
+          <div className="w-24 h-1.5 bg-gradient-to-r from-templeGold to-sacredSaffron mx-auto mt-4 rounded-full" />
+          <p className="mt-4 text-teakCharcoal-muted text-xs sm:text-sm md:text-base font-sans max-w-2xl mx-auto">
+            {isEn
+              ? "Whether you reside in India, USA, UK, Singapore, Malaysia, or UAE, our Chief Astrologers are accessible for both worldwide online audio and direct in-person readings."
+              : "நீங்கள் உலகத்தில் எந்த நாட்டில் வசித்தாலும், ஆன்லைன் மூலம் அல்லது வைத்தீஸ்வரன்கோயிலுக்கு நேரில் வந்து பலன்களை அறியலாம்."}
+          </p>
+        </div>
+
+        {/* 2 Comparison Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+          {CONSULTATION_MODES.map((mode, idx) => {
+            const isOnline = mode.type === "online";
+            return (
+              <div
+                key={idx}
+                className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-templeGold/70 shadow-xl flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="space-y-5">
+                  {/* Top Badge */}
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full border ${
+                        isOnline
+                          ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                          : "bg-warmIvory-100 text-templeMaroon border-templeGold"
+                      }`}
+                    >
+                      {isEn ? mode.badgeEn : mode.badgeTa}
+                    </span>
+                    <span className="text-[10px] text-sacredSaffron-dark font-black uppercase">
+                      {isOnline ? "Worldwide Access" : "Temple Kshetra"}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-2xl font-bold text-templeMaroon">
+                    {isEn ? mode.titleEn : mode.titleTa}
+                  </h3>
+
+                  {/* Points */}
+                  <div className="space-y-2.5 pt-2">
+                    {(isEn ? mode.pointsEn : mode.pointsTa).map((point, pIdx) => (
+                      <div key={pIdx} className="flex items-start gap-2.5 text-xs text-teakCharcoal">
+                        <CheckCircle2 className="w-4 h-4 text-sacredSaffron shrink-0 mt-0.5" />
+                        <span>{point}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Action Area */}
+                <div className="pt-6 border-t border-templeGold/30 mt-6">
+                  {isOnline ? (
+                    <a
+                      href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
+                        "Vanakkam Guruji, I would like to book an Online Audio / Video Consultation."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider shadow-md transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4 fill-current" />
+                      <span>{isEn ? "Book via WhatsApp (+91 96776 22205)" : "வாட்ஸ்அப்பில் பதிவு செய்க"}</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`}
+                      className="warm-gold-btn w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-black shadow-md"
+                    >
+                      <Phone className="w-4 h-4 fill-current text-templeMaroon-dark" />
+                      <span>{isEn ? "Call to Schedule In-Person Visit" : "நேரில் வர தொடர்பு கொள்க"}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

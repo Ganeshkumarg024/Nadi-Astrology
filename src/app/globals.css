@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-warm-bg: #FAF6ED;
+  --color-maroon: #5A121A;
+  --color-gold: #E5A93C;
+  --color-saffron: #EA580C;
+  --color-text: #1E1815;
+}
+
+body {
+  background-color: var(--color-warm-bg);
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Warm Sandalwood Parchment Background Pattern */
+.bg-warm-parchment {
+  background-color: #FAF6ED;
+  background-image: 
+    radial-gradient(#E8D7BE 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.7) 0%, rgba(250, 246, 237, 1) 100%);
+  background-size: 28px 28px, 100% 100%;
+}
+
+/* 3D Tactile Card with Warm Sandalwood Border */
+.warm-3d-card {
+  background: #FFFDF9;
+  border: 1.5px solid rgba(229, 169, 60, 0.4);
+  box-shadow: 0 10px 30px -5px rgba(90, 18, 26, 0.08), 0 2px 6px -1px rgba(229, 169, 60, 0.15);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.warm-3d-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 169, 60, 0.85);
+  box-shadow: 0 20px 45px -10px rgba(90, 18, 26, 0.18), 0 0 25px rgba(229, 169, 60, 0.25);
+}
+
+/* Warm Gold Button */
+.warm-gold-btn {
+  background: linear-gradient(135deg, #F5C84C 0%, #E5A93C 50%, #D4941E 100%);
+  color: #3D0B10;
+  box-shadow: 0 8px 20px -4px rgba(229, 169, 60, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  font-weight: 800;
+  transition: all 0.25s ease;
+}
+
+.warm-gold-btn:hover {
+  background: linear-gradient(135deg, #FDE68A 0%, #F5C84C 60%, #E5A93C 100%);
+  box-shadow: 0 12px 28px -4px rgba(229, 169, 60, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Warm Maroon Button */
+.warm-maroon-btn {
+  background: linear-gradient(135deg, #781D26 0%, #5A121A 100%);
+  color: #FFFDF9;
+  border: 1.5px solid #E5A93C;
+  box-shadow: 0 8px 20px -4px rgba(90, 18, 26, 0.4);
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.warm-maroon-btn:hover {
+  background: linear-gradient(135deg, #8E242E 0%, #681720 100%);
+  border-color: #F5C84C;
+  box-shadow: 0 12px 28px -4px rgba(90, 18, 26, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Warm Metallic Gold Text Gradient */
+.warm-gold-text {
+  background: linear-gradient(135deg, #B3740A 0%, #E5A93C 50%, #9A6308 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF6ED;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5A93C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B3740A;
+}
+
+/* Slow Subtle Rotation for Celestial Rings */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 75s linear infinite;
+}
