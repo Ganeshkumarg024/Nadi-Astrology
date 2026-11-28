@@ -9,31 +9,66 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Master Palette: DIVINE HERITAGE — Ancient Wisdom Meets Modern Digital Luxury
+        deepBurgundy: {
+          DEFAULT: "#21080F",
+          dark: "#16040A",
+          deep: "#0F0206",
+          light: "#2E0C16",
+        },
+        royalMaroon: {
+          DEFAULT: "#3B1018",
+          dark: "#2A0910",
+          light: "#4F1722",
+        },
+        antiqueGold: {
+          DEFAULT: "#D6A64C",
+          light: "#E5BC6A",
+          dark: "#B88932",
+        },
+        champagneGold: {
+          DEFAULT: "#E8C77E",
+          light: "#F5DB9C",
+          dark: "#CFAF63",
+        },
+        ivoryCream: {
+          DEFAULT: "#F8F0DF",
+          dark: "#EEDFCA",
+          light: "#FCF8F0",
+        },
+        warmWhite: {
+          DEFAULT: "#FFF9ED",
+          pure: "#FFFFFF",
+          muted: "#FAF2E4",
+        },
+        templeCopper: {
+          DEFAULT: "#B85C36",
+          dark: "#964522",
+          light: "#D47750",
+        },
+
+        // Backward compatibility mappings
         warmIvory: {
-          50: "#FFFDF9",
-          100: "#FAF6ED",
-          200: "#F5ECE0",
-          300: "#EFE1CE",
-          400: "#E3CCA7",
+          50: "#FFF9ED",
+          100: "#F8F0DF",
+          200: "#EEDFCA",
+          300: "#E3CCA7",
         },
         templeMaroon: {
-          DEFAULT: "#5A121A",
-          dark: "#3D0B10",
-          light: "#781D26",
-          deep: "#2B060A",
+          DEFAULT: "#3B1018",
+          dark: "#21080F",
+          light: "#4F1722",
         },
         templeGold: {
-          light: "#FDE68A",
-          DEFAULT: "#E5A93C",
-          bright: "#F5C84C",
-          dark: "#B3740A",
-          bronze: "#9A6308",
+          light: "#F5DB9C",
+          DEFAULT: "#D6A64C",
+          bright: "#E8C77E",
+          dark: "#B88932",
         },
         sacredSaffron: {
-          light: "#FB923C",
-          DEFAULT: "#EA580C",
-          dark: "#C2410C",
-          flame: "#FF6B00",
+          light: "#D47750",
+          DEFAULT: "#B85C36",
+          dark: "#964522",
         },
         teakCharcoal: {
           DEFAULT: "#1E1815",
@@ -42,16 +77,17 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["'Cinzel Decorative'", "'Cinzel'", "Georgia", "serif"],
-        serif: ["'Playfair Display'", "'Cinzel'", "Georgia", "serif"],
-        sans: ["'Plus Jakarta Sans'", "'Noto Sans Tamil'", "sans-serif"],
+        display: ["'Cinzel'", "'Cinzel Decorative'", "Georgia", "serif"],
+        editorial: ["'Cormorant Garamond'", "Georgia", "serif"],
+        serif: ["'Cormorant Garamond'", "'Cinzel'", "Georgia", "serif"],
+        sans: ["'Inter'", "'Plus Jakarta Sans'", "'Noto Sans Tamil'", "sans-serif"],
         tamil: ["'Noto Sans Tamil'", "sans-serif"],
       },
       boxShadow: {
-        "warm-gold": "0 8px 30px -4px rgba(229, 169, 60, 0.25), 0 2px 10px -2px rgba(229, 169, 60, 0.15)",
-        "warm-maroon": "0 10px 30px -5px rgba(90, 18, 26, 0.15), 0 4px 12px -2px rgba(90, 18, 26, 0.08)",
-        "3d-card": "0 15px 35px -8px rgba(58, 24, 28, 0.12), 0 0 0 1px rgba(229, 169, 60, 0.35)",
-        "3d-hover": "0 25px 50px -12px rgba(90, 18, 26, 0.22), 0 0 25px rgba(229, 169, 60, 0.35)",
+        "gold-glow": "0 0 25px rgba(214, 166, 76, 0.25), 0 0 50px rgba(232, 199, 126, 0.15)",
+        "burgundy-deep": "0 20px 40px -10px rgba(15, 2, 6, 0.6)",
+        "card-luxury": "0 10px 30px -5px rgba(33, 8, 15, 0.08), 0 0 0 1px rgba(214, 166, 76, 0.35)",
+        "card-luxury-hover": "0 20px 45px -10px rgba(33, 8, 15, 0.16), 0 0 0 2px rgba(214, 166, 76, 0.65), 0 0 30px rgba(214, 166, 76, 0.2)",
       },
     },
   },

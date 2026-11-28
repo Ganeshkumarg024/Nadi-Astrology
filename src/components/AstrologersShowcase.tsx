@@ -11,34 +11,34 @@ export default function AstrologersShowcase() {
   const isEn = language === "en";
 
   return (
-    <section id="astrologers" className="py-16 sm:py-24 bg-[#FAF3E3] border-b-2 border-templeGold/40 relative">
+    <section id="astrologers" className="py-16 sm:py-24 bg-[#F8F0DF] border-b-2 border-[#D6A64C]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-templeMaroon text-templeGold-bright text-xs font-black uppercase tracking-wider mb-3 shadow-md border border-templeGold">
-            <ShieldCheck className="w-4 h-4 text-templeGold-bright" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#21080F] text-[#E8C77E] text-xs font-black uppercase tracking-wider mb-3 shadow-md border border-[#D6A64C]">
+            <ShieldCheck className="w-4 h-4 text-[#E8C77E]" />
             <span>
               {isEn ? "Direct Lineage Masters Only" : "நேரடி தலைமை நாடி ஜோதிடர்கள்"}
             </span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-templeMaroon">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#21080F]">
             {isEn ? (
               <>
-                Meet Our <span className="warm-gold-text">Two Chief Astrologers</span>
+                Meet Our <span className="gold-metallic-text">Two Chief Astrologers</span>
               </>
             ) : (
               <>
-                எங்கள் <span className="warm-gold-text">இரு தலைமை நாடி ஜோதிடர்கள்</span>
+                எங்கள் <span className="gold-metallic-text">இரு தலைமை நாடி ஜோதிடர்கள்</span>
               </>
             )}
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-templeGold to-sacredSaffron mx-auto mt-4 rounded-full" />
+          <div className="w-24 h-1.5 bg-gradient-to-r from-[#D6A64C] to-[#B85C36] mx-auto mt-4 rounded-full" />
 
           {/* Core Trust Assertion Banner */}
-          <div className="mt-5 p-4 rounded-2xl bg-white border-2 border-templeGold shadow-md max-w-2xl mx-auto">
-            <p className="text-xs sm:text-sm font-bold text-templeMaroon flex items-center justify-center gap-2 text-center">
-              <Star className="w-4 h-4 text-sacredSaffron fill-sacredSaffron shrink-0" />
+          <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-[#FFF9ED] border-2 border-[#D6A64C] shadow-lg max-w-2xl mx-auto">
+            <p className="text-xs sm:text-sm font-bold text-[#21080F] flex items-center justify-center gap-2 text-center leading-relaxed">
+              <Star className="w-4 h-4 text-[#B85C36] fill-[#B85C36] shrink-0" />
               <span>
                 {isEn
                   ? "At Sri Agathiya Maha Siva Nadi Jothida Nilayam, all predictions are performed personally and exclusively by these two master astrologers. Zero assistants, zero middlemen."
@@ -53,10 +53,10 @@ export default function AstrologersShowcase() {
           {MASTER_ASTROLOGERS.map((astrologer, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-3xl overflow-hidden border-2 border-templeGold/70 shadow-xl flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300"
+              className="bg-[#FFF9ED] rounded-3xl overflow-hidden border-2 border-[#D6A64C]/70 shadow-2xl flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300"
             >
-              {/* Astrologer Photograph Frame - Crystal Clear, Un-obscured */}
-              <div className="relative aspect-[4/5] sm:h-[480px] w-full bg-warmIvory-200 overflow-hidden border-b-2 border-templeGold/50">
+              {/* Astrologer Photograph Frame - Crystal Clear, Preserving Real Photographs */}
+              <div className="relative aspect-[4/5] sm:h-[480px] w-full bg-[#F8F0DF] overflow-hidden border-b-2 border-[#D6A64C]/50">
                 <Image
                   src={astrologer.image}
                   alt={isEn ? `${astrologer.nameEn} - Nadi Astrologer` : `${astrologer.nameTa}`}
@@ -67,9 +67,9 @@ export default function AstrologersShowcase() {
                 />
 
                 {/* Subtle Top Master Badge */}
-                <div className="absolute top-4 left-4 bg-templeMaroon/95 backdrop-blur-md px-4 py-1.5 rounded-full border border-templeGold shadow-lg flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-templeGold-bright fill-templeGold-bright" />
-                  <span className="text-[11px] font-black text-templeGold-light uppercase tracking-wider">
+                <div className="absolute top-4 left-4 bg-[#21080F]/95 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#D6A64C] shadow-lg flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#E8C77E] fill-[#E8C77E]" />
+                  <span className="text-[11px] font-black text-[#E8C77E] uppercase tracking-wider">
                     {idx === 0
                       ? isEn ? "Chief Astrologer & Lineage Holder" : "தலைமை ஜோதிடர்"
                       : isEn ? "Senior Grantha Reader" : "முதுநிலை சுவடி பண்டிதர்"}
@@ -78,19 +78,19 @@ export default function AstrologersShowcase() {
               </div>
 
               {/* Bio & Details Section */}
-              <div className="p-6 sm:p-8 space-y-5 flex-grow flex flex-col justify-between bg-white">
+              <div className="p-6 sm:p-8 space-y-5 flex-grow flex flex-col justify-between bg-[#FFF9ED]">
                 <div>
-                  <span className="text-xs font-black uppercase tracking-widest text-sacredSaffron-dark block mb-1">
+                  <span className="text-xs font-black uppercase tracking-widest text-[#B85C36] block mb-1">
                     {isEn ? astrologer.titleEn : astrologer.titleTa}
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-templeMaroon">
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#21080F]">
                     {isEn ? astrologer.nameEn : astrologer.nameTa}
                   </h3>
-                  <p className="text-xs sm:text-sm text-templeGold-dark font-bold mt-1">
+                  <p className="text-xs sm:text-sm text-[#D6A64C] font-black mt-1">
                     {isEn ? astrologer.roleEn : astrologer.roleTa}
                   </p>
 
-                  <p className="mt-4 text-teakCharcoal-muted text-xs sm:text-sm leading-relaxed font-sans">
+                  <p className="mt-4 text-[#3B1018]/85 text-xs sm:text-sm leading-relaxed font-sans">
                     {isEn ? astrologer.descEn : astrologer.descTa}
                   </p>
 
@@ -99,9 +99,9 @@ export default function AstrologersShowcase() {
                     {(isEn ? astrologer.badgesEn : astrologer.badgesTa).map((badge, bIdx) => (
                       <span
                         key={bIdx}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warmIvory-100 border border-templeGold/50 text-templeMaroon text-xs font-bold"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F0DF] border border-[#D6A64C]/60 text-[#21080F] text-xs font-bold"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-sacredSaffron" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#B85C36]" />
                         <span>{badge}</span>
                       </span>
                     ))}
@@ -109,9 +109,9 @@ export default function AstrologersShowcase() {
                 </div>
 
                 {/* Direct Action Link */}
-                <div className="pt-4 border-t border-templeGold/30 flex items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-teakCharcoal">
-                    {isEn ? "Direct Personal Consultation" : "நேரடி ஆலோசனை உண்டு"}
+                <div className="pt-4 border-t border-[#D6A64C]/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <span className="text-xs font-bold text-[#3B1018]">
+                    {isEn ? "Direct Personal Consultation Available" : "நேரடி ஆலோசனை உண்டு"}
                   </span>
                   <a
                     href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
@@ -119,9 +119,9 @@ export default function AstrologersShowcase() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="warm-gold-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-black shadow-md"
+                    className="luxury-gold-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-black shadow-md w-full sm:w-auto justify-center"
                   >
-                    <MessageCircle className="w-4 h-4 fill-current text-templeMaroon-dark" />
+                    <MessageCircle className="w-4 h-4 fill-current text-[#21080F]" />
                     <span>{isEn ? "WhatsApp Guruji" : "வாட்ஸ்அப்பில் பேசுக"}</span>
                   </a>
                 </div>
@@ -131,12 +131,12 @@ export default function AstrologersShowcase() {
         </div>
 
         {/* Library Photo Mosaic Strip */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border-2 border-templeGold/60 shadow-lg">
+        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#FFF9ED] border-2 border-[#D6A64C]/70 shadow-xl">
           <div className="text-center mb-6">
-            <h4 className="font-display text-xl sm:text-2xl font-bold text-templeMaroon">
+            <h4 className="font-display text-xl sm:text-2xl font-bold text-[#21080F]">
               {isEn ? "Authentic Ancient Palm-Leaf Library at North Madavilagam" : "எங்கள் பூர்வீக ஓலைச்சுவடி நூலகம்"}
             </h4>
-            <p className="text-xs sm:text-sm text-teakCharcoal-muted mt-1 font-sans">
+            <p className="text-xs sm:text-sm text-[#3B1018]/85 mt-1 font-sans">
               {isEn
                 ? "Preserving thousands of sacred Agathiya Nadi manuscripts under temple sanctity"
                 : "வைத்தீஸ்வரன்கோயில் சன்னதி அருகில் பாதுகாக்கப்படும் புனித மூல ஓலைச்சுவடிகள்"}
@@ -144,40 +144,40 @@ export default function AstrologersShowcase() {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-templeGold/50 shadow-sm">
+            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
               <Image
                 src="/images/astrologer-holding-bundle.jpeg"
                 alt="Palm leaf grantha bundle"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform"
+                className="object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-templeGold/50 shadow-sm">
+            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
               <Image
                 src="/images/astrologer-library.jpeg"
                 alt="Palm leaf library racks"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform"
+                className="object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-templeGold/50 shadow-sm">
+            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
               <Image
                 src="/images/palm-leaf-study.jpeg"
                 alt="Palm leaf reading under deeparadhana"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform"
+                className="object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-templeGold/50 shadow-sm">
+            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
               <Image
                 src="/images/astrologer-temple-mandapam.jpeg"
                 alt="Temple mandapam presence"
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform"
+                className="object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>
           </div>

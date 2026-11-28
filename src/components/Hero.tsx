@@ -15,6 +15,8 @@ import {
   User,
   Phone as PhoneIcon,
   Globe,
+  Compass,
+  ArrowRight,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { CLIENT_DATA } from "../data/translations";
@@ -48,171 +50,182 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[95vh] flex items-center overflow-hidden py-14 lg:py-24 bg-[#120204] text-white"
+      className="relative min-h-[96vh] flex items-center overflow-hidden py-16 lg:py-24 bg-[#21080F] text-[#FFF9ED]"
     >
-      {/* 1. Full-Bleed Panoramic Custom Temple Banner Background */}
+      {/* 1. Cinematic Temple Background + Ancient Palm Leaf Overlays */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <Image
           src="/images/hero-temple-astrologers-banner.jpg"
-          alt="Vaitheeswarankoil Gopuram, Temple Tank & Chief Astrologers Banner"
+          alt="Divine Heritage - Vaitheeswarankoil Gopuram, Temple Tank & Astrologers"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_35%] opacity-55 scale-102"
+          className="object-cover object-[center_35%] opacity-45 scale-102"
         />
-        {/* Layered Gradient: darker on the left for text readability, subtle translucent overlay on the right so the temple and astrologers shine */}
+        {/* Deep Burgundy & Royal Maroon Cinematic Atmosphere Overlay */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgba(14, 2, 4, 0.96) 0%, rgba(24, 4, 8, 0.90) 42%, rgba(14, 2, 4, 0.65) 100%)",
+              "linear-gradient(135deg, rgba(33, 8, 15, 0.96) 0%, rgba(59, 16, 24, 0.88) 45%, rgba(33, 8, 15, 0.95) 100%)",
           }}
         />
-        {/* Subtle top & bottom vignette for seamless section transitions */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#100204]/80 via-transparent to-[#120204] pointer-events-none" />
-        
-        {/* Golden volumetric ambient glow */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-templeGold/15 rounded-full blur-[140px]" />
-        <div className="absolute bottom-10 right-1/4 w-[450px] h-[450px] bg-sacredSaffron/15 rounded-full blur-[130px]" />
+
+        {/* Floating Subtle Golden Dust Particles */}
+        <div className="absolute top-1/4 left-1/6 w-2 h-2 rounded-full bg-[#E8C77E] animate-float-particle" />
+        <div className="absolute top-1/3 left-1/3 w-1.5 h-1.5 rounded-full bg-[#D6A64C] animate-float-particle [animation-delay:2s]" />
+        <div className="absolute bottom-1/4 right-1/4 w-2.5 h-2.5 rounded-full bg-[#E8C77E] animate-float-particle [animation-delay:3.5s]" />
+        <div className="absolute top-1/2 right-1/6 w-1.5 h-1.5 rounded-full bg-[#B85C36] animate-float-particle [animation-delay:1.5s]" />
+
+        {/* Ambient Volumetric Lighting */}
+        <div className="absolute top-1/4 left-1/4 w-[550px] h-[550px] bg-[#D6A64C]/12 rounded-full blur-[140px]" />
+        <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-[#B85C36]/15 rounded-full blur-[130px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#21080F]/80 via-transparent to-[#21080F] pointer-events-none" />
       </div>
 
-      {/* 2. Main Hero Content Container (z-10) */}
+      {/* 2. Main Content Container (z-10) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          {/* Left Column: Heading, Subtitle & Action CTAs */}
+          {/* Left Column: Heading, Refined Description & 3 Master CTAs */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Sacred Location Pill Badge (Without உ) */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 border border-templeGold/80 backdrop-blur-md shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-sacredSaffron-bright animate-ping" />
-              <span className="text-xs font-black uppercase tracking-widest text-templeGold-bright">
+            {/* Sacred Location Pill Badge (Centered on mobile, clean left on desktop, without உ) */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/60 border border-[#D6A64C]/70 backdrop-blur-md shadow-lg">
+              <span className="w-2 h-2 rounded-full bg-[#D6A64C] animate-ping" />
+              <span className="text-xs font-black uppercase tracking-widest text-[#E8C77E]">
                 {isEn ? "Sri Murugan Thunai • Vaitheeswarankoil" : "ஸ்ரீ முருகன் துணை • வைத்தீஸ்வரன்கோயில்"}
               </span>
             </div>
 
-            {/* Oversized High-Contrast Serif Headline */}
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.16] text-white drop-shadow-lg">
+            {/* Master Headline */}
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.16] text-[#FFF9ED] drop-shadow-md">
               {isEn ? (
                 <>
-                  Best Vaitheeswarankoil Nadi Jothidam —{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-templeGold-bright via-[#FFD770] to-sacredSaffron-light">
-                    Sri Agathiya Maha Siva Nadi
+                  Discover Your Destiny Through the Ancient Wisdom of{" "}
+                  <span className="gold-metallic-text">
+                    Sri Agathiya Nadi Jothidam
                   </span>
                 </>
               ) : (
                 <>
-                  வைத்தீஸ்வரன்கோயில் தலைமை{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-templeGold-bright via-[#FFD770] to-sacredSaffron-light">
-                    அகத்திய மகா சிவ நாடி ஜோதிடம்
+                  அகத்திய மாமுனிவரின் திவ்ய வாக்கு —{" "}
+                  <span className="gold-metallic-text">
+                    வைத்தீஸ்வரன்கோயில் மூல நாடி ஜோதிடம்
                   </span>
                 </>
               )}
             </h1>
 
-            {/* Subheadline with Pure High-Contrast Warm White Text */}
-            <p className="text-warmIvory-50 text-sm sm:text-base lg:text-lg font-sans leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal drop-shadow-sm">
+            {/* Refined Description */}
+            <p className="text-[#F8F0DF]/90 text-sm sm:text-base lg:text-lg font-sans leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
               {isEn ? (
                 <>
-                  Authored thousands of years ago by{" "}
-                  <strong className="text-templeGold-bright font-bold">Sage Agathiyar</strong> and preserved
-                  across 4 generations. Deciphered directly by Chief Nadi Astrologer{" "}
-                  <strong className="text-templeGold-bright font-bold">Sri Ganesh Raja</strong> at North
-                  Madavilagam, Vaitheeswarankoil. Genuine ancestral palm-leaf predictions & worldwide online
-                  consultations.
+                  Preserved across four generations at North Madavilagam, Vaitheeswarankoil. Deciphered directly by Chief Nadi Astrologer{" "}
+                  <strong className="text-[#E8C77E] font-semibold">Sri Ganesh Raja</strong> from Sage Agathiyar's original Palmyra manuscripts. Uncover your soul's karmic timeline, past life deeds, and divine remedies.
                 </>
               ) : (
                 <>
-                  அகத்திய மாமுனிவர் அருளிய மூல ஓலைச்சுவடிகளை, 4-ஆம் தலைமுறையாகப் பாதுகாத்து வரும் தலைமை
-                  ஜோதிடர் <strong className="text-templeGold-bright font-bold">ஸ்ரீ கணேஷ் ராஜா</strong> அவர்களின்
-                  நேரடி கைரேகை நாடி வாசிப்பு. வடக்கு மடவிளாகம், வைத்தீஸ்வரன்கோயில்.
+                  வைத்தீஸ்வரன்கோயில் வடக்கு மடவிளாகத்தில் 4-ஆம் தலைமுறையாகப் பாதுகாக்கப்பட்டு வரும் மூல ஓலைச்சுவடிகள். தலைமை ஜோதிடர்{" "}
+                  <strong className="text-[#E8C77E] font-semibold">ஸ்ரீ கணேஷ் ராஜா</strong> அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பு மற்றும் வைத்தீஸ்வரன்கோயில் பரிகாரங்கள்.
                 </>
               )}
             </p>
 
-            {/* Dual High-Impact Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            {/* 3 Master CTA Buttons */}
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+              {/* CTA 1: Discover Your Nadi Reading */}
+              <Link
+                href="/online-reading"
+                className="luxury-gold-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider font-extrabold shadow-lg"
+              >
+                <Compass className="w-4 h-4 fill-current text-[#21080F]" />
+                <span>{isEn ? "Discover Your Nadi Reading" : "நாடி வாசிப்பை அறிய"}</span>
+              </Link>
+
+              {/* CTA 2: Meet Our Gurus */}
+              <a
+                href="#astrologers"
+                className="luxury-burgundy-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider font-bold shadow-md"
+              >
+                <User className="w-4 h-4 text-[#E8C77E]" />
+                <span>{isEn ? "Meet Our Gurus" : "குருமார்களை அறிய"}</span>
+              </a>
+
+              {/* CTA 3: Contact via WhatsApp */}
               <a
                 href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
-                  "Vanakkam Sri Ganesh Raja Guruji. I would like to consult Sri Agathiya Maha Siva Nadi Jothidam. Please guide me on submitting my thumb impression."
+                  "Vanakkam Sri Ganesh Raja Guruji. I would like to consult Sri Agathiya Nadi Jothidam."
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="warm-gold-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider font-black shadow-xl"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider font-bold bg-emerald-700/90 hover:bg-emerald-600 text-white border border-emerald-400/40 shadow-md transition-all"
               >
-                <MessageCircle className="w-5 h-5 fill-current text-templeMaroon-dark" />
-                <span>{isEn ? "WhatsApp Consultation" : "வாட்ஸ்அப் ஆலோசனை"}</span>
+                <MessageCircle className="w-4 h-4 fill-current" />
+                <span>{isEn ? "Contact via WhatsApp" : "வாட்ஸ்அப் தொடர்பு"}</span>
               </a>
-
-              <Link
-                href="/12-kandams"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider font-extrabold bg-white/10 hover:bg-white/20 text-white border-2 border-templeGold/70 backdrop-blur-md transition-all shadow-lg"
-              >
-                <BookOpen className="w-4 h-4 text-templeGold-bright" />
-                <span>{isEn ? "Explore 12 Kandams" : "12 காண்டங்கள் விளக்கம்"}</span>
-              </Link>
             </div>
 
-            {/* 3 High-Trust Badges */}
+            {/* 3 Luxury Trust Pills */}
             <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-              <div className="p-3.5 rounded-xl bg-black/65 border border-templeGold/50 backdrop-blur-md flex items-center gap-3 shadow-md">
-                <ShieldCheck className="w-6 h-6 text-templeGold-bright shrink-0" />
+              <div className="p-3.5 rounded-xl bg-black/50 border border-[#D6A64C]/40 backdrop-blur-md flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#E8C77E] shrink-0" />
                 <div>
-                  <h4 className="text-xs font-black text-white">
+                  <h4 className="text-xs font-black text-[#FFF9ED]">
                     {isEn ? "100% Genuine Grantha" : "100% மூல ஓலைச்சுவடி"}
                   </h4>
-                  <p className="text-[11px] text-warmIvory-200">
+                  <p className="text-[11px] text-[#F8F0DF]/75 font-sans">
                     {isEn ? "Sage Agathiyar Leaves" : "அகத்தியர் மூலச்சுவடி"}
                   </p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-black/65 border border-templeGold/50 backdrop-blur-md flex items-center gap-3 shadow-md">
-                <Award className="w-6 h-6 text-sacredSaffron-bright shrink-0" />
+              <div className="p-3.5 rounded-xl bg-black/50 border border-[#D6A64C]/40 backdrop-blur-md flex items-center gap-3">
+                <Award className="w-5 h-5 text-[#E8C77E] shrink-0" />
                 <div>
-                  <h4 className="text-xs font-black text-white">
-                    {isEn ? "4th Gen Heritage" : "4-ஆம் தலைமுறை"}
+                  <h4 className="text-xs font-black text-[#FFF9ED]">
+                    {isEn ? "4th Gen Lineage" : "4-ஆம் தலைமுறை"}
                   </h4>
-                  <p className="text-[11px] text-warmIvory-200">
-                    {isEn ? "Vaitheeswarankoil Center" : "நேரடி பாரம்பரியம்"}
+                  <p className="text-[11px] text-[#F8F0DF]/75 font-sans">
+                    {isEn ? "North Madavilagam" : "நேரடி பாரம்பரியம்"}
                   </p>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-black/65 border border-templeGold/50 backdrop-blur-md flex items-center gap-3 shadow-md">
-                <Star className="w-6 h-6 text-templeGold-bright fill-templeGold-bright shrink-0" />
+              <div className="p-3.5 rounded-xl bg-black/50 border border-[#D6A64C]/40 backdrop-blur-md flex items-center gap-3">
+                <Star className="w-5 h-5 text-[#E8C77E] fill-[#E8C77E] shrink-0" />
                 <div>
-                  <h4 className="text-xs font-black text-white">
-                    {isEn ? "Worldwide Online" : "உலகளாவிய ஆன்லைன்"}
+                  <h4 className="text-xs font-black text-[#FFF9ED]">
+                    {isEn ? "Worldwide Consultations" : "உலகளாவிய ஆன்லைன்"}
                   </h4>
-                  <p className="text-[11px] text-warmIvory-200">
-                    {isEn ? "High-Clarity Audio / Video" : "தெளிவான ஆடியோ & குறிப்பு"}
+                  <p className="text-[11px] text-[#F8F0DF]/75 font-sans">
+                    {isEn ? "High-Clarity Audio & Video" : "தெளிவான ஆடியோ & குறிப்பு"}
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Quick Appointment Card */}
+          {/* Right Column: Premium Floating Consultation Form */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Golden Ambient Aura */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-templeGold/20 via-sacredSaffron/20 to-transparent blur-xl pointer-events-none" />
+              {/* Subtle Gold Ambient Halo */}
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#D6A64C]/20 via-[#B85C36]/15 to-transparent blur-2xl pointer-events-none" />
 
-              {/* Glass Quick Appointment Card */}
-              <div className="rounded-3xl p-6 sm:p-7 bg-[#160408]/95 backdrop-blur-xl border-2 border-templeGold/80 shadow-2xl text-white relative z-10">
+              {/* Glassmorphic Consultation Card */}
+              <div className="rounded-3xl p-6 sm:p-7 bg-[#21080F]/95 backdrop-blur-xl border-2 border-[#D6A64C]/70 shadow-2xl text-[#FFF9ED] relative z-10">
                 
                 {/* Card Header */}
-                <div className="pb-4 border-b border-templeGold/40 flex items-center justify-between">
+                <div className="pb-4 border-b border-[#D6A64C]/30 flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-black uppercase tracking-widest text-sacredSaffron-light">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-[#E8C77E]">
                       {isEn ? "Fast-Track Consultation" : "விரைவு முன்பதிவு"}
                     </span>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
-                      {isEn ? "Quick Appointment" : "நாடி ஜோதிட சந்திப்பு"}
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#FFF9ED] mt-0.5">
+                      {isEn ? "Quick Consultation" : "நாடி ஜோதிட சந்திப்பு"}
                     </h3>
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-templeMaroon border border-templeGold flex items-center justify-center text-templeGold-bright shadow-md">
+                  <div className="w-10 h-10 rounded-xl bg-[#3B1018] border border-[#D6A64C] flex items-center justify-center text-[#E8C77E] shadow-md">
                     <Sparkles className="w-5 h-5 fill-current" />
                   </div>
                 </div>
@@ -221,43 +234,43 @@ export default function Hero() {
                 <form onSubmit={handleQuickSubmit} className="mt-4 space-y-3.5 text-xs">
                   {/* Full Name */}
                   <div>
-                    <label className="block text-[11px] font-bold text-warmIvory-100 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-[#F8F0DF] uppercase mb-1">
                       {isEn ? "Your Full Name *" : "உங்கள் முழுப் பெயர் *"}
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-templeGold absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <User className="w-4 h-4 text-[#D6A64C] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder={isEn ? "e.g. Ramesh Kumar" : "எ.கா. ரமேஷ் குமார்"}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-templeGold/50 text-white placeholder-warmIvory-200/50 focus:outline-none focus:border-templeGold-bright text-xs"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-[#D6A64C]/40 text-[#FFF9ED] placeholder-[#F8F0DF]/40 focus:outline-none focus:border-[#E8C77E] text-xs"
                       />
                     </div>
                   </div>
 
                   {/* Phone / WhatsApp Number */}
                   <div>
-                    <label className="block text-[11px] font-bold text-warmIvory-100 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-[#F8F0DF] uppercase mb-1">
                       {isEn ? "WhatsApp Number (with Country Code) *" : "வாட்ஸ்அப் எண் *"}
                     </label>
                     <div className="relative">
-                      <PhoneIcon className="w-4 h-4 text-templeGold absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <PhoneIcon className="w-4 h-4 text-[#D6A64C] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="tel"
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 96776 22205"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-templeGold/50 text-white placeholder-warmIvory-200/50 focus:outline-none focus:border-templeGold-bright text-xs"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-[#D6A64C]/40 text-[#FFF9ED] placeholder-[#F8F0DF]/40 focus:outline-none focus:border-[#E8C77E] text-xs"
                       />
                     </div>
                   </div>
 
                   {/* Gender Selection with Thumbprint Rule Reminder */}
                   <div>
-                    <label className="block text-[11px] font-bold text-warmIvory-100 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-[#F8F0DF] uppercase mb-1">
                       {isEn ? "Select Gender (Nadi Thumbprint Rule)" : "பாலினம் (கைரேகை விதி)"}
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -266,12 +279,12 @@ export default function Hero() {
                         onClick={() => setFormData({ ...formData, gender: "male" })}
                         className={`p-2.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center ${
                           formData.gender === "male"
-                            ? "bg-templeGold/30 border-templeGold-bright text-templeGold-bright font-black ring-1 ring-templeGold"
-                            : "bg-black/40 border-templeGold/30 text-warmIvory-200 hover:bg-black/60"
+                            ? "bg-[#D6A64C]/25 border-[#E8C77E] text-[#E8C77E] font-black ring-1 ring-[#D6A64C]"
+                            : "bg-black/40 border-[#D6A64C]/30 text-[#F8F0DF]/80 hover:bg-black/60"
                         }`}
                       >
                         <span className="text-xs font-bold">{isEn ? "Male (ஆண்)" : "ஆண்"}</span>
-                        <span className="text-[10px] text-sacredSaffron-light mt-0.5 font-bold">
+                        <span className="text-[10px] text-[#E8C77E] mt-0.5 font-bold">
                           👉 {isEn ? "Right Thumb" : "வலது கைரேகை"}
                         </span>
                       </button>
@@ -281,12 +294,12 @@ export default function Hero() {
                         onClick={() => setFormData({ ...formData, gender: "female" })}
                         className={`p-2.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center ${
                           formData.gender === "female"
-                            ? "bg-templeGold/30 border-templeGold-bright text-templeGold-bright font-black ring-1 ring-templeGold"
-                            : "bg-black/40 border-templeGold/30 text-warmIvory-200 hover:bg-black/60"
+                            ? "bg-[#D6A64C]/25 border-[#E8C77E] text-[#E8C77E] font-black ring-1 ring-[#D6A64C]"
+                            : "bg-black/40 border-[#D6A64C]/30 text-[#F8F0DF]/80 hover:bg-black/60"
                         }`}
                       >
                         <span className="text-xs font-bold">{isEn ? "Female (பெண்)" : "பெண்"}</span>
-                        <span className="text-[10px] text-sacredSaffron-light mt-0.5 font-bold">
+                        <span className="text-[10px] text-[#E8C77E] mt-0.5 font-bold">
                           👉 {isEn ? "Left Thumb" : "இடது கைரேகை"}
                         </span>
                       </button>
@@ -295,15 +308,15 @@ export default function Hero() {
 
                   {/* Preferred Language */}
                   <div>
-                    <label className="block text-[11px] font-bold text-warmIvory-100 uppercase mb-1">
+                    <label className="block text-[11px] font-semibold text-[#F8F0DF] uppercase mb-1">
                       {isEn ? "Preferred Consultation Language" : "ஆலோசனை மொழி"}
                     </label>
                     <div className="relative">
-                      <Globe className="w-4 h-4 text-templeGold absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Globe className="w-4 h-4 text-[#D6A64C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         value={formData.language}
                         onChange={(e) => setFormData({ ...formData, language: e.target.value })}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0F0204] border border-templeGold/50 text-white focus:outline-none focus:border-templeGold text-xs cursor-pointer"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#16040A] border border-[#D6A64C]/40 text-[#FFF9ED] focus:outline-none focus:border-[#E8C77E] text-xs cursor-pointer"
                       >
                         <option value="Tamil">Tamil (தமிழ்)</option>
                         <option value="English">English</option>
@@ -318,19 +331,19 @@ export default function Hero() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="warm-gold-btn w-full py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider font-black flex items-center justify-center gap-2 shadow-lg"
+                      className="luxury-gold-btn w-full py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider font-black flex items-center justify-center gap-2 shadow-lg"
                     >
-                      <Send className="w-4 h-4 fill-current text-templeMaroon-dark" />
+                      <Send className="w-4 h-4 fill-current text-[#21080F]" />
                       <span>{isEn ? "Send Thumbprint on WhatsApp" : "வாட்ஸ்அப்பில் கைரேகை அனுப்புக"}</span>
                     </button>
                   </div>
 
                   {/* Reassurance Footer */}
-                  <div className="pt-2 text-center text-[10px] text-warmIvory-200 flex items-center justify-center gap-1.5">
+                  <div className="pt-2 text-center text-[10px] text-[#F8F0DF]/75 flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>
                       {isEn
-                        ? "100% Confidential • Direct reply by Sri Ganesh Raja"
+                        ? "100% Confidential • Direct reading by Sri Ganesh Raja"
                         : "ரகசியம் பாதுகாக்கப்படுகிறது • ஸ்ரீ கணேஷ் ராஜாவின் நேரடி பதில்"}
                     </span>
                   </div>
