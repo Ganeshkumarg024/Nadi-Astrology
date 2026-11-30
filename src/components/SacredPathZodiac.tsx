@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import ThreeZodiacCanvas from "./ThreeZodiacCanvas";
 
 export default function SacredPathZodiac() {
   const { language } = useLanguage();
@@ -115,44 +116,10 @@ export default function SacredPathZodiac() {
             </div>
           </div>
 
-          {/* Right Column: Reference Glowing Golden Zodiac Wheel Illustration with Sun Motif */}
+          {/* Right Column: Interactive 3D Golden Zodiac Wheel (Three.js) */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-full max-w-[380px] aspect-square rounded-full p-3 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-2xl">
-              
-              {/* Outer Dashed Astronomical Orbit Ring */}
-              <div className="absolute inset-2 rounded-full border border-dashed border-[#D99A32]/50 animate-[spin_90s_linear_infinite]" />
-              
-              {/* Inner Constellation Ring */}
-              <div className="absolute inset-8 rounded-full border border-[#D99A32]/40" />
-
-              {/* 12 Radially Positioned Mini Symbols */}
-              {signs.map((sign, idx) => {
-                const angle = (idx * 360) / 12;
-                const rad = (angle - 90) * (Math.PI / 180);
-                const x = 50 + 38 * Math.cos(rad);
-                const y = 50 + 38 * Math.sin(rad);
-                return (
-                  <span
-                    key={sign.id}
-                    style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}
-                    className="absolute text-sm sm:text-base text-[#D99A32] font-bold select-none"
-                  >
-                    {sign.symbol}
-                  </span>
-                );
-              })}
-
-              {/* Central Glowing Golden Sun Deity (Surya) Motif */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-[#EBB152] via-[#D99A32] to-[#B87F22] flex flex-col items-center justify-center text-[#4B101D] shadow-xl border-2 border-white text-center p-2 z-10">
-                <span className="text-2xl sm:text-3xl leading-none">🌞</span>
-                <span className="text-[10px] font-black uppercase tracking-wider mt-1 text-[#4B101D]">
-                  SURYA
-                </span>
-                <span className="text-[8px] text-[#4B101D]/90 font-bold">
-                  Agathiya Nadi
-                </span>
-              </div>
-
+            <div className="relative w-full max-w-[400px] aspect-square rounded-full p-2 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-[0_24px_50px_-12px_rgba(75,16,29,0.55),inset_0_0_40px_rgba(217,154,50,0.25)] overflow-hidden">
+              <ThreeZodiacCanvas />
             </div>
           </div>
 
