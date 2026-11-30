@@ -121,7 +121,7 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
     if (!mount || signs.length !== 12) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, .1, 40);
+    const camera = new THREE.OrthographicCamera(-3.7, 3.7, 3.7, -3.7, .1, 40);
     camera.position.set(0, 0, 10.2);
 
     let renderer: THREE.WebGLRenderer;
@@ -162,13 +162,13 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
     const goldLines = new THREE.LineBasicMaterial({ color: 0xd39a43, transparent: true, opacity: .9, depthTest: false });
     const paleGoldLines = new THREE.LineBasicMaterial({ color: 0xffd783, transparent: true, opacity: .95, depthTest: false });
 
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(3.18, 3.3, .24, 128), burgundy);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(3.18, 3.18, .18, 128), burgundy);
     body.rotation.x = Math.PI / 2;
-    body.position.z = -.2;
+    body.position.z = -.1;
     plate.add(body);
 
     const face = new THREE.Mesh(new THREE.CircleGeometry(3.12, 128), burgundy);
-    face.position.z = -.055;
+    face.position.z = .005;
     plate.add(face);
 
     const ringSpecs = [
@@ -284,7 +284,12 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
       const width = Math.max(1, mount.clientWidth);
       const height = Math.max(1, mount.clientHeight);
       renderer.setSize(width, height, false);
-      camera.aspect = width / height;
+      const aspect = width / height;
+      const halfHeight = 3.7;
+      camera.left = -halfHeight * aspect;
+      camera.right = halfHeight * aspect;
+      camera.top = halfHeight;
+      camera.bottom = -halfHeight;
       camera.updateProjectionMatrix();
       requestRender();
     };
@@ -387,8 +392,6 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
     selectRef.current(nextIndex);
   };
 
-  const currentSign = signs[Math.max(0, Math.min(signs.length - 1, selectedIndex))];
-
   return (
     <div
       className="relative h-full w-full touch-pan-y cursor-grab active:cursor-grabbing"
@@ -406,14 +409,6 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
           <span key={sign.id} className="absolute font-serif text-2xl text-[#f5cd75]" style={{ transform: `rotate(${index * 30}deg) translateY(-112px)` }}>{sign.symbol}</span>
         ))}
       </div>
-      {currentSign && (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-[#D99A32]/70 bg-[#FFF5E6]/95 px-3 py-1 text-center shadow-lg backdrop-blur-sm">
-          <span className="block text-[8px] font-bold uppercase tracking-[.14em] text-[#8b5b21]">12 Rasi Mandalam</span>
-          <span className="block whitespace-nowrap font-heading text-[11px] font-bold text-[#4B101D]" aria-live="polite">
-            {currentSign.nameEn} ({currentSign.sanskrit} / {currentSign.nameTa})
-          </span>
-        </div>
-      )}
     </div>
   );
 }

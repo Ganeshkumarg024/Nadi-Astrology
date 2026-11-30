@@ -117,13 +117,19 @@ export default function SacredPathZodiac() {
           </div>
 
           {/* Right Column: Interactive 3D Golden Zodiac Wheel (Three.js) */}
-          <div className="lg:col-span-5 flex items-center justify-center">
+          <div className="lg:col-span-5 min-w-0 flex flex-col items-center justify-center gap-3">
             <div className="relative w-full max-w-[320px] aspect-square rounded-full p-2 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-[0_24px_50px_-12px_rgba(75,16,29,0.55),inset_0_0_40px_rgba(217,154,50,0.25)] overflow-hidden">
               <ThreeZodiacCanvas
                 signs={signs}
                 selectedIndex={selectedZodiac - 1}
                 onSelect={(index) => setSelectedZodiac(index + 1)}
               />
+            </div>
+            <div aria-live="polite" className="min-h-11 max-w-full rounded-full border border-[#D99A32]/60 bg-white/90 px-4 py-2 text-center shadow-sm">
+              <span className="block text-[8px] font-bold uppercase tracking-[.14em] text-[#8b5b21]">12 Rasi Mandalam</span>
+              <span className="block text-xs font-bold text-[#4B101D]">
+                {signs[selectedZodiac - 1].nameEn} ({signs[selectedZodiac - 1].sanskrit} / {signs[selectedZodiac - 1].nameTa})
+              </span>
             </div>
           </div>
 
