@@ -41,16 +41,16 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section id="why-choose-us" className="py-16 sm:py-20 bg-[linear-gradient(110deg,#570019_0%,#3d0010_54%,#250008_100%)] text-white font-body relative overflow-hidden">
+    <section id="why-choose-us" className="py-10 sm:py-20 bg-[linear-gradient(110deg,#570019_0%,#3d0010_54%,#250008_100%)] text-white font-body relative overflow-hidden">
       
       {/* Reference Maroon Zodiac Mandala Texture Backdrop */}
-      <div className="absolute inset-y-0 left-0 z-0 w-[34%] pointer-events-none overflow-hidden">
+      <div className="absolute inset-y-0 left-0 z-0 w-full sm:w-[34%] pointer-events-none overflow-hidden">
         <Image
           src="/images/backgrounds/15_maroon_zodiac_mandala_background.jpg"
           alt="Maroon Zodiac Mandala Texture"
           fill
           sizes="100vw"
-          className="object-cover object-right -scale-x-100 opacity-90"
+          className="object-cover object-right -scale-x-100 opacity-45 sm:opacity-90"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#25000b]/45 via-[#35000f]/35 to-[#35000f]" />
       </div>
@@ -58,7 +58,7 @@ export default function WhyChooseUs() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-14">
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#FFF5E6]">
             {isEn ? "Why Choose Us?" : "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்?"}
           </h2>
@@ -70,24 +70,24 @@ export default function WhyChooseUs() {
         </div>
 
         {/* 4 Circular Gold Icons Horizontal Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-8">
           {features.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="flex flex-col items-center text-center space-y-4 group"
+                className="flex flex-col items-center text-center gap-2 sm:gap-4 group px-1 sm:px-0"
               >
                 {/* Circular Gold Outline Icon */}
-                <div className="w-20 h-20 rounded-full border-2 border-[#D99A32] bg-[#321019] flex items-center justify-center text-[#D99A32] shadow-lg group-hover:scale-110 group-hover:bg-[#D99A32] group-hover:text-[#4B101D] transition-all duration-300">
-                  <Icon className="w-8 h-8 stroke-[1.5]" />
+                <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-[#D99A32] bg-[#321019]/90 flex items-center justify-center text-[#D99A32] shadow-lg group-hover:scale-110 group-hover:bg-[#D99A32] group-hover:text-[#4B101D] transition-all duration-300">
+                  <Icon className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.5]" />
                 </div>
 
-                <h3 className="font-heading text-lg font-bold text-[#FFF5E6] group-hover:text-[#D99A32] transition-colors max-w-[200px]">
+                <h3 className="font-heading text-sm sm:text-lg font-bold text-[#FFF5E6] group-hover:text-[#D99A32] transition-colors max-w-[200px] leading-snug">
                   {isEn ? item.titleEn : item.titleTa}
                 </h3>
 
-                <p className="text-xs text-[#F2DFC0]/80 leading-relaxed max-w-[220px]">
+                <p className="text-[11px] sm:text-xs text-[#F2DFC0]/80 leading-relaxed max-w-[220px]">
                   {isEn ? item.descEn : item.descTa}
                 </p>
               </div>

@@ -101,7 +101,7 @@ export default function Navbar() {
           </div>
 
           {/* Language Switcher */}
-          <div className="hidden sm:flex items-center shrink-0">
+          <div className="hidden lg:flex items-center shrink-0">
             {/* Language Toggle Pill */}
             <button
               onClick={toggleLanguage}
