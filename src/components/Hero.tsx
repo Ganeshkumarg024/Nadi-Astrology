@@ -25,8 +25,8 @@ export default function Hero() {
           className="object-cover object-center"
         />
         {/* Seamless Horizontal Blend from Warm Ivory (#FFF5E6) to Transparent */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF5E6] via-[#FFF5E6]/85 via-30% to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FFF5E6]/40 via-transparent to-[#FFF5E6]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF5E6] via-[#FFF5E6]/55 via-20% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FFF5E6]/30 via-transparent to-[#FFF5E6]/20" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -138,21 +138,21 @@ export default function Hero() {
       {/* Smooth Curved Gold-Trimmed Bottom Wave Divider */}
       <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none z-20">
         <svg
-          className="relative block w-full h-[44px] sm:h-[64px]"
-          viewBox="0 0 1440 72"
+          className="relative block w-full h-[56px] sm:h-[84px]"
+          viewBox="0 0 1440 96"
           preserveAspectRatio="none"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d="M0 44C360 80 1080 4 1440 40V72H0V44Z"
+            d="M0 58C360 104 1080 6 1440 52V96H0V58Z"
             fill="#FFF5E6"
           />
           <path
-            d="M0 44C360 80 1080 4 1440 40"
+            d="M0 58C360 104 1080 6 1440 52"
             stroke="#D99A32"
-            strokeWidth="2.5"
-            strokeOpacity="0.6"
+            strokeWidth="3.5"
+            strokeOpacity="0.75"
           />
         </svg>
       </div>
