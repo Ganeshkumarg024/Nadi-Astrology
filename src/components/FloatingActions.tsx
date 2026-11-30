@@ -38,7 +38,7 @@ export default function FloatingActions() {
         <button
           onClick={scrollToTop}
           type="button"
-          className="pointer-events-auto p-3 rounded-full bg-crimson-dark border border-gold24k text-gold24k hover:bg-obsidian transition-all shadow-xl hover:scale-110"
+          className="pointer-events-auto p-3 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] hover:bg-[#321019] transition-all shadow-xl hover:scale-110"
           aria-label="Scroll to top"
         >
           <ArrowUp className="w-5 h-5" />
@@ -48,12 +48,12 @@ export default function FloatingActions() {
       {/* Floating Call Button */}
       <a
         href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`}
-        className="pointer-events-auto flex items-center gap-2 saffron-gold-btn text-obsidian font-black p-3.5 sm:px-4 sm:py-3 rounded-full shadow-3d-saffron transition-all transform hover:scale-105"
+        className="pointer-events-auto flex items-center gap-2 bg-[#4B101D] border border-[#D99A32] text-[#FFF5E6] hover:bg-[#321019] font-bold p-3 sm:px-4 sm:py-2.5 rounded-full shadow-xl transition-all transform hover:scale-105"
         title="Call Astrologer"
         aria-label="Call Astrologer"
       >
-        <Phone className="w-5 h-5 fill-current" />
-        <span className="hidden sm:inline text-xs uppercase font-black tracking-wider">
+        <Phone className="w-4 h-4 text-[#D99A32]" />
+        <span className="hidden sm:inline text-xs uppercase font-bold tracking-wider">
           {isEn ? "Call Center" : "அழைக்க"}
         </span>
       </a>

@@ -83,10 +83,10 @@ export default function TestimonialsSection() {
                   </p>
                 </div>
 
-                {/* Reviewer Details with Circular Avatar */}
+                {/* Reviewer Details with Circular Monogram Avatar */}
                 <div className="pt-4 border-t border-[#D99A32]/20 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF5E6] border border-[#D99A32]/50 flex items-center justify-center text-lg shrink-0">
-                    {item.avatar}
+                  <div className="w-10 h-10 rounded-full bg-[#4B101D] border-2 border-[#D99A32] flex items-center justify-center text-xs font-heading font-bold text-[#D99A32] shrink-0">
+                    {item.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()}
                   </div>
                   
                   <div>

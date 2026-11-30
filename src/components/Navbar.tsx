@@ -62,19 +62,19 @@ export default function Navbar() {
       </div>
 
       {/* 2. Main Navbar: Warm Ivory (#FFF5E6) */}
-      <div className="px-4 sm:px-8 py-3 bg-[#FFF5E6]/98 backdrop-blur-md border-b border-[#D99A32]/25 shadow-sm">
-        <nav className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div className="px-4 sm:px-8 py-3 bg-[#FFF5E6] border-b border-[#D99A32]/25 shadow-sm">
+        <nav className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Reference Logo: Lotus Emblem + Brand Name */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-10 h-10 rounded-full border border-[#D99A32] bg-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform text-[#D99A32]">
-              <span className="text-xl">🪷</span>
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 lg:flex-initial">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#D99A32] bg-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform text-[#D99A32] shrink-0">
+              <span className="text-lg sm:text-xl">🪷</span>
             </div>
-            <div className="flex flex-col">
-              <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#4B101D] leading-tight group-hover:text-[#D99A32] transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="font-heading text-base sm:text-xl font-bold tracking-tight text-[#4B101D] leading-tight group-hover:text-[#D99A32] transition-colors truncate">
                 {isEn ? "Nadi Astrology" : "ஸ்ரீ அகத்திய மகா சிவ நாடி"}
               </span>
-              <span className="text-[10px] sm:text-[11px] text-[#6B4535] uppercase tracking-wider font-semibold">
+              <span className="hidden sm:block text-[10px] sm:text-[11px] text-[#6B4535] uppercase tracking-wider font-semibold truncate">
                 {isEn ? "Know Your Destiny • Vaitheeswarankoil" : "நாடி ஜோதிட நிலையம் • வைத்தீஸ்வரன்கோயில்"}
               </span>
             </div>

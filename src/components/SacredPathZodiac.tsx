@@ -81,8 +81,8 @@ export default function SacredPathZodiac() {
                         : "bg-white hover:border-[#D99A32]/60"
                     }`}
                   >
-                    <span className="text-2xl sm:text-3xl text-[#D99A32] mb-1 select-none">
-                      {sign.symbol}
+                    <span className="text-2xl sm:text-3xl font-heading text-[#D99A32] mb-1 select-none">
+                      {sign.symbol}{"\uFE0E"}
                     </span>
                     <h4 className="font-heading text-xs sm:text-sm font-bold text-[#4B101D] leading-tight">
                       {isEn ? sign.nameEn : sign.nameTa}
