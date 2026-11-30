@@ -1,0 +1,122 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Phone, Video, MapPin, ArrowRight } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { CLIENT_DATA } from "../data/translations";
+
+export default function ConsultationOptions() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
+  const options = [
+    {
+      titleEn: "Phone Consultation",
+      titleTa: "தொலைபேசி ஆலோசனை",
+      descEn: "Speak directly with our astrologer",
+      descTa: "தலைமை ஜோதிடரிடம் நேரடியாக போனில் பேச",
+      icon: Phone,
+      action: `tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`,
+    },
+    {
+      titleEn: "Video Consultation",
+      titleTa: "வீடியோ அழைப்பு",
+      descEn: "Get guidance from anywhere",
+      descTa: "உலகெங்கிலும் இருந்து நேரலை வீடியோ தரிசனம்",
+      icon: Video,
+      action: "/online-reading",
+    },
+    {
+      titleEn: "In-Person Consultation",
+      titleTa: "நேரடி தரிசனம்",
+      descEn: "Visit our sacred center at Vaitheeswarankoil",
+      descTa: "வைத்தீஸ்வரன்கோயில் சன்னதிக்கு நேரில் வர",
+      icon: MapPin,
+      action: "/contact",
+    },
+  ];
+
+  return (
+    <section className="py-16 sm:py-24 bg-white font-body border-b border-[#D99A32]/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          {/* Left Column: Illuminated Temple Gopuram Image Card from Reference */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-3xl overflow-hidden border-2 border-[#D99A32]/50 shadow-xl bg-[#FFF5E6] group">
+              <Image
+                src="/images/astrologer-temple-gopuram.jpeg"
+                alt="Illuminated Vaitheeswarankoil Sri Vaidyanatha Swamy Temple Gopuram"
+                fill
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#321019]/70 via-transparent to-transparent" />
+              
+              {/* Bottom Badge */}
+              <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-[#D99A32]/40 text-center">
+                <span className="text-xs font-bold text-[#4B101D] uppercase tracking-wider">
+                  {isEn ? "Vaitheeswaran Koil Sacred Sanctum" : "வைத்தீஸ்வரன்கோயில் புண்ணிய திருத்தலம்"}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Title, 3 Option Cards & Book Now Button */}
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
+                {isEn ? "Consultation Options" : "ஆலோசனை பெறும் வழிகள்"}
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#6B4535]">
+                {isEn
+                  ? "Choose your preferred way to get guidance"
+                  : "உங்களுக்கு விருப்பமான முறையில் ஜோதிட ஆலோசனையைத் தேர்ந்தெடுங்கள்"}
+              </p>
+            </div>
+
+            {/* 3 Horizontal Mode Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {options.map((opt, idx) => {
+                const Icon = opt.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="card-ivory p-5 text-center flex flex-col items-center justify-between group hover:-translate-y-1 transition-all"
+                  >
+                    <div className="w-11 h-11 rounded-full bg-[#FFF5E6] border border-[#D99A32]/40 flex items-center justify-center text-[#4B101D] mb-3 group-hover:bg-[#4B101D] group-hover:text-white transition-colors">
+                      <Icon className="w-5 h-5" />
+                    </div>
+
+                    <h3 className="font-heading text-sm font-bold text-[#4B101D]">
+                      {isEn ? opt.titleEn : opt.titleTa}
+                    </h3>
+
+                    <p className="mt-1 text-[11px] text-[#6B4535] leading-snug">
+                      {isEn ? opt.descEn : opt.descTa}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Book Now Button matching Reference */}
+            <div className="pt-2 text-center sm:text-left">
+              <Link
+                href="/online-reading"
+                className="btn-primary-burgundy inline-flex items-center gap-2 px-8 py-3 text-xs uppercase tracking-wider font-bold shadow-md"
+              >
+                <span>{isEn ? "Book Now" : "இப்போதே பதிவு செய்ய"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}

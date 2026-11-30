@@ -1,0 +1,93 @@
+"use client";
+
+import React from "react";
+import { ShieldCheck, UserCheck, Lock, Headphones, Sparkles } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+
+export default function WhyChooseUs() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
+  const features = [
+    {
+      titleEn: "100% Authentic Nadi Readings",
+      titleTa: "100% உண்மையான சுவடிகள்",
+      icon: ShieldCheck,
+      descEn: "Ancient palm-leaf manuscripts preserved across generations",
+      descTa: "அகத்தியர் அருளிய மூல ஓலைச்சுவடிகளின் நேரடி வாசிப்பு",
+    },
+    {
+      titleEn: "Expert & Experienced Astrologers",
+      titleTa: "பாரம்பரிய தலைமை ஜோதிடர்கள்",
+      icon: UserCheck,
+      descEn: "Decades of mastery in Vatteluthu Tamil and karmic remedies",
+      descTa: "பல தலைமுறைகளாக சுவடி வாசிக்கும் தேர்ந்த அனுபவம்",
+    },
+    {
+      titleEn: "Complete Privacy & Trust",
+      titleTa: "முழு ரகசியம் & பாதுகாப்பு",
+      icon: Lock,
+      descEn: "Strict confidentiality for every seeker's life revelations",
+      descTa: "உங்கள் அனைத்து தகவல்களும் 100% ரகசியமாகப் பாதுகாக்கப்படும்",
+    },
+    {
+      titleEn: "24/7 Dedicated Support",
+      titleTa: "அர்ப்பணிப்புள்ள வழிகாட்டுதல்",
+      icon: Headphones,
+      descEn: "Instant worldwide WhatsApp and phone assistance",
+      descTa: "உலகெங்கிலும் உள்ள பக்தர்களுக்கு உடனடி உதவி & தொடர்பு",
+    },
+  ];
+
+  return (
+    <section className="py-16 sm:py-20 bg-[#4B101D] text-white font-body relative overflow-hidden">
+      
+      {/* Decorative Golden Mandala Watermark */}
+      <div className="absolute left-0 top-0 bottom-0 w-80 opacity-10 pointer-events-none flex items-center">
+        <div className="w-[500px] h-[500px] rounded-full border-[10px] border-dashed border-[#D99A32]" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#FFF5E6]">
+            {isEn ? "Why Choose Us?" : "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்?"}
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-[#F2DFC0]/90">
+            {isEn
+              ? "Experience the difference with our authentic and reliable services"
+              : "எங்கள் நம்பகமான மற்றும் பாரம்பரிய சேவைகளின் சிறப்பம்சங்கள்"}
+          </p>
+        </div>
+
+        {/* 4 Circular Gold Icons Horizontal Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {features.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={idx}
+                className="flex flex-col items-center text-center space-y-4 group"
+              >
+                {/* Circular Gold Outline Icon */}
+                <div className="w-20 h-20 rounded-full border-2 border-[#D99A32] bg-[#321019] flex items-center justify-center text-[#D99A32] shadow-lg group-hover:scale-110 group-hover:bg-[#D99A32] group-hover:text-[#4B101D] transition-all duration-300">
+                  <Icon className="w-8 h-8 stroke-[1.5]" />
+                </div>
+
+                <h3 className="font-heading text-lg font-bold text-[#FFF5E6] group-hover:text-[#D99A32] transition-colors max-w-[200px]">
+                  {isEn ? item.titleEn : item.titleTa}
+                </h3>
+
+                <p className="text-xs text-[#F2DFC0]/80 leading-relaxed max-w-[220px]">
+                  {isEn ? item.descEn : item.descTa}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+      </div>
+    </section>
+  );
+}

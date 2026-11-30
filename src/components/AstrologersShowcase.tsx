@@ -2,185 +2,128 @@
 
 import React from "react";
 import Image from "next/image";
-import { Sparkles, ShieldCheck, CheckCircle2, MessageCircle, Star } from "lucide-react";
+import Link from "next/link";
+import { Star, ArrowRight, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import { MASTER_ASTROLOGERS, CLIENT_DATA } from "../data/translations";
+import { CLIENT_DATA } from "../data/translations";
 
 export default function AstrologersShowcase() {
   const { language } = useLanguage();
   const isEn = language === "en";
 
+  const astrologers = [
+    {
+      name: isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா",
+      role: isEn ? "Chief Nadi Astrologer" : "தலைமை நாடி ஜோதிடர்",
+      image: "/images/chief-astrologer-ganesh-raja.jpg",
+      rating: "4.9",
+      reviews: isEn ? "2k+ reviews" : "2,000+ பக்தர்கள்",
+      descEn: "4th generation hereditary palm-leaf reader deciphering Sage Agathiyar's divine verses directly.",
+      descTa: "அகத்தியரின் மூல ஓலைச்சுவடிகளை நேரடியாக வாசித்து பலன் கூறும் 4-ஆம் தலைமுறை தலைமை ஜோதிடர்.",
+    },
+    {
+      name: isEn ? "Sri S. G. Raja Swamy" : "ஸ்ரீ எஸ். ஜி. ராஜா சுவாமி",
+      role: isEn ? "Senior Grantha Scholar" : "முதுநிலை சுவடி பண்டிதர்",
+      image: "/images/chief-astrologer-master.jpg",
+      rating: "4.9",
+      reviews: isEn ? "1k+ reviews" : "1,000+ பக்தர்கள்",
+      descEn: "Master of 108 thumbprint classifications and Vaitheeswarankoil Shanthi Kandam pariharam rituals.",
+      descTa: "108 பெருவிரல் கைரேகை சாஸ்திர நிபுணர் மற்றும் வைத்தீஸ்வரன்கோயில் பரிகார குரு.",
+    },
+  ];
+
   return (
-    <section id="astrologers" className="py-16 sm:py-24 bg-[#F8F0DF] border-b-2 border-[#D6A64C]/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#21080F] text-[#E8C77E] text-xs font-black uppercase tracking-wider mb-3 shadow-md border border-[#D6A64C]">
-            <ShieldCheck className="w-4 h-4 text-[#E8C77E]" />
-            <span>
-              {isEn ? "Direct Lineage Masters Only" : "நேரடி தலைமை நாடி ஜோதிடர்கள்"}
-            </span>
-          </div>
+    <section id="astrologers" className="py-16 sm:py-24 bg-[#FFF5E6] font-body border-b border-[#D99A32]/25 relative overflow-hidden">
+      
+      {/* Background Subtle Watermark */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          {/* Left Column: Heading, Description & Button */}
+          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#4B101D] leading-tight">
+              {isEn ? "Meet Our Astrologers" : "எங்கள் தலைமை ஜோதிடர்கள்"}
+            </h2>
 
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#21080F]">
-            {isEn ? (
-              <>
-                Meet Our <span className="gold-metallic-text">Two Chief Astrologers</span>
-              </>
-            ) : (
-              <>
-                எங்கள் <span className="gold-metallic-text">இரு தலைமை நாடி ஜோதிடர்கள்</span>
-              </>
-            )}
-          </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-[#D6A64C] to-[#B85C36] mx-auto mt-4 rounded-full" />
-
-          {/* Core Trust Assertion Banner */}
-          <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-[#FFF9ED] border-2 border-[#D6A64C] shadow-lg max-w-2xl mx-auto">
-            <p className="text-xs sm:text-sm font-bold text-[#21080F] flex items-center justify-center gap-2 text-center leading-relaxed">
-              <Star className="w-4 h-4 text-[#B85C36] fill-[#B85C36] shrink-0" />
-              <span>
-                {isEn
-                  ? "At Sri Agathiya Maha Siva Nadi Jothida Nilayam, all predictions are performed personally and exclusively by these two master astrologers. Zero assistants, zero middlemen."
-                  : "எங்கள் நிலையத்தில் அனைத்து நாடி ஜோதிட பலன்களும் இந்த இரு தலைமை ஜோதிடர்களால் மட்டுமே நேரடியாக வாசித்து அருளப்படுகிறது. இடைத்தரகர்கள் எவருமில்லை."}
-              </span>
+            <p className="text-sm sm:text-base text-[#6B4535] leading-relaxed">
+              {isEn
+                ? "Our team of experienced Nadi Astrologers brings you trusted guidance, blending ancient wisdom with modern understanding."
+                : "தலைமுறை தலைமுறையாக போற்றிப் பாதுகாக்கப்படும் அகத்தியரின் ஓலைச்சுவடிகளை வாசித்து, உங்கள் வாழ்க்கைக்கு நல்வழி காட்டும் அனுபவமிக்க ஜோதிடர்கள்."}
             </p>
+
+            <div className="pt-2">
+              <Link
+                href="/about"
+                className="btn-primary-burgundy inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-wider font-bold shadow-md"
+              >
+                <span>{isEn ? "Know More" : "மேலும் அறிய"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
-        </div>
 
-        {/* 2 Astrologers Full Clarity Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {MASTER_ASTROLOGERS.map((astrologer, idx) => (
-            <div
-              key={idx}
-              className="bg-[#FFF9ED] rounded-3xl overflow-hidden border-2 border-[#D6A64C]/70 shadow-2xl flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300"
-            >
-              {/* Astrologer Photograph Frame - Crystal Clear, Preserving Real Photographs */}
-              <div className="relative aspect-[4/5] sm:h-[480px] w-full bg-[#F8F0DF] overflow-hidden border-b-2 border-[#D6A64C]/50">
-                <Image
-                  src={astrologer.image}
-                  alt={isEn ? `${astrologer.nameEn} - Nadi Astrologer` : `${astrologer.nameTa}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  priority={idx === 0}
-                  className="object-cover object-[center_28%] group-hover:scale-102 transition-transform duration-500"
-                />
-
-                {/* Subtle Top Master Badge */}
-                <div className="absolute top-4 left-4 bg-[#21080F]/95 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#D6A64C] shadow-lg flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#E8C77E] fill-[#E8C77E]" />
-                  <span className="text-[11px] font-black text-[#E8C77E] uppercase tracking-wider">
-                    {idx === 0
-                      ? isEn ? "Chief Astrologer & Lineage Holder" : "தலைமை ஜோதிடர்"
-                      : isEn ? "Senior Grantha Reader" : "முதுநிலை சுவடி பண்டிதர்"}
-                  </span>
+          {/* Right Column: Reference 2-Card Layout with Real Photographs */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {astrologers.map((astrologer, idx) => (
+              <div
+                key={idx}
+                className="card-ivory overflow-hidden bg-white flex flex-col justify-between group hover:-translate-y-1.5 transition-all shadow-md"
+              >
+                {/* Photo Frame */}
+                <div className="relative aspect-[4/4.5] w-full bg-[#FFF5E6] overflow-hidden border-b border-[#D99A32]/20">
+                  <Image
+                    src={astrologer.image}
+                    alt={astrologer.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 40vw"
+                    className="object-cover object-[center_28%] group-hover:scale-103 transition-transform duration-500"
+                  />
                 </div>
-              </div>
 
-              {/* Bio & Details Section */}
-              <div className="p-6 sm:p-8 space-y-5 flex-grow flex flex-col justify-between bg-[#FFF9ED]">
-                <div>
-                  <span className="text-xs font-black uppercase tracking-widest text-[#B85C36] block mb-1">
-                    {isEn ? astrologer.titleEn : astrologer.titleTa}
-                  </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#21080F]">
-                    {isEn ? astrologer.nameEn : astrologer.nameTa}
+                {/* Info Container */}
+                <div className="p-5 text-center space-y-2">
+                  <h3 className="font-heading text-xl font-bold text-[#4B101D]">
+                    {astrologer.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#D6A64C] font-black mt-1">
-                    {isEn ? astrologer.roleEn : astrologer.roleTa}
+
+                  <p className="text-xs font-semibold text-[#D99A32] uppercase tracking-wider">
+                    {astrologer.role}
                   </p>
 
-                  <p className="mt-4 text-[#3B1018]/85 text-xs sm:text-sm leading-relaxed font-sans">
+                  <p className="text-xs text-[#6B4535] leading-relaxed line-clamp-2">
                     {isEn ? astrologer.descEn : astrologer.descTa}
                   </p>
 
-                  {/* Trust Badges */}
-                  <div className="flex flex-wrap gap-2 pt-4">
-                    {(isEn ? astrologer.badgesEn : astrologer.badgesTa).map((badge, bIdx) => (
-                      <span
-                        key={bIdx}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8F0DF] border border-[#D6A64C]/60 text-[#21080F] text-xs font-bold"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#B85C36]" />
-                        <span>{badge}</span>
-                      </span>
-                    ))}
+                  {/* Rating Stars from Reference */}
+                  <div className="flex items-center justify-center gap-1.5 pt-1 text-xs">
+                    <div className="flex text-[#D99A32]">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#D99A32] text-[#D99A32]" />
+                      ))}
+                    </div>
+                    <span className="font-bold text-[#4B101D]">{astrologer.rating}</span>
+                    <span className="text-[#6B4535]/70 text-[11px]">({astrologer.reviews})</span>
+                  </div>
+
+                  {/* Consultation Direct Button */}
+                  <div className="pt-3">
+                    <a
+                      href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
+                        `Vanakkam, I would like to consult with ${astrologer.name} at Sri Agathiya Maha Siva Nadi Jothida Nilayam.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-[#D99A32] bg-[#FFF5E6] hover:bg-[#D99A32] hover:text-white text-[#4B101D] text-xs font-bold transition-all shadow-sm"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>{isEn ? "WhatsApp Consultation" : "வாட்ஸ்அப்பில் பேச"}</span>
+                    </a>
                   </div>
                 </div>
-
-                {/* Direct Action Link */}
-                <div className="pt-4 border-t border-[#D6A64C]/30 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-[#3B1018]">
-                    {isEn ? "Direct Personal Consultation Available" : "நேரடி ஆலோசனை உண்டு"}
-                  </span>
-                  <a
-                    href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
-                      `Vanakkam, I would like to consult with ${astrologer.nameEn} at Sri Agathiya Maha Siva Nadi Jothida Nilayam.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="luxury-gold-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-black shadow-md w-full sm:w-auto justify-center"
-                  >
-                    <MessageCircle className="w-4 h-4 fill-current text-[#21080F]" />
-                    <span>{isEn ? "WhatsApp Guruji" : "வாட்ஸ்அப்பில் பேசுக"}</span>
-                  </a>
-                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Library Photo Mosaic Strip */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#FFF9ED] border-2 border-[#D6A64C]/70 shadow-xl">
-          <div className="text-center mb-6">
-            <h4 className="font-display text-xl sm:text-2xl font-bold text-[#21080F]">
-              {isEn ? "Authentic Ancient Palm-Leaf Library at North Madavilagam" : "எங்கள் பூர்வீக ஓலைச்சுவடி நூலகம்"}
-            </h4>
-            <p className="text-xs sm:text-sm text-[#3B1018]/85 mt-1 font-sans">
-              {isEn
-                ? "Preserving thousands of sacred Agathiya Nadi manuscripts under temple sanctity"
-                : "வைத்தீஸ்வரன்கோயில் சன்னதி அருகில் பாதுகாக்கப்படும் புனித மூல ஓலைச்சுவடிகள்"}
-            </p>
+            ))}
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
-              <Image
-                src="/images/astrologer-holding-bundle.jpeg"
-                alt="Palm leaf grantha bundle"
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
-              <Image
-                src="/images/astrologer-library.jpeg"
-                alt="Palm leaf library racks"
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
-              <Image
-                src="/images/palm-leaf-study.jpeg"
-                alt="Palm leaf reading under deeparadhana"
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="relative h-40 sm:h-48 rounded-2xl overflow-hidden border-2 border-[#D6A64C]/50 shadow-md">
-              <Image
-                src="/images/astrologer-temple-mandapam.jpeg"
-                alt="Temple mandapam presence"
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-          </div>
         </div>
       </div>
     </section>
