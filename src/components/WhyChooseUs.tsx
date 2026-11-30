@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, UserCheck, Lock, Headphones, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ShieldCheck, UserCheck, Lock, Headphones } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function WhyChooseUs() {
@@ -42,9 +43,16 @@ export default function WhyChooseUs() {
   return (
     <section className="py-16 sm:py-20 bg-[#4B101D] text-white font-body relative overflow-hidden">
       
-      {/* Decorative Golden Mandala Watermark */}
-      <div className="absolute left-0 top-0 bottom-0 w-80 opacity-10 pointer-events-none flex items-center">
-        <div className="w-[500px] h-[500px] rounded-full border-[10px] border-dashed border-[#D99A32]" />
+      {/* Reference Maroon Zodiac Mandala Texture Backdrop */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-35">
+        <Image
+          src="/images/backgrounds/15_maroon_zodiac_mandala_background.jpg"
+          alt="Maroon Zodiac Mandala Texture"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4B101D]/90 via-[#4B101D]/75 to-[#4B101D]/90" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

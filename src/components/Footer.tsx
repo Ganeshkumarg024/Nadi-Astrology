@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle, Youtube, Facebook, Instagram } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -11,10 +12,22 @@ export default function Footer() {
   const isEn = language === "en";
 
   return (
-    <footer className="bg-[#321019] text-[#FFF5E6] font-body border-t border-[#D99A32]/30">
+    <footer className="bg-[#321019] text-[#FFF5E6] font-body border-t border-[#D99A32]/30 relative overflow-hidden">
       
+      {/* Background Celestial Texture from Reference Assets */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+        <Image
+          src="/images/backgrounds/07_dark_celestial_burgundy_texture.jpg"
+          alt="Dark Celestial Burgundy Texture"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#321019]/85" />
+      </div>
+
       {/* Main Footer Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           
           {/* Column 1: Brand & Logo */}
@@ -199,7 +212,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="bg-[#240A11] py-4 px-4 border-t border-[#D99A32]/20 text-[11px] text-[#F2DFC0]/70">
+      <div className="bg-[#240A11] py-4 px-4 border-t border-[#D99A32]/20 text-[11px] text-[#F2DFC0]/70 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>
             © {new Date().getFullYear()} Nadi Astrology. {CLIENT_DATA.centerNameEn}. All Rights Reserved.

@@ -35,11 +35,22 @@ export default function AstrologersShowcase() {
   return (
     <section id="astrologers" className="py-16 sm:py-24 bg-[#FFF5E6] font-body border-b border-[#D99A32]/25 relative overflow-hidden">
       
-      {/* Background Subtle Watermark */}
+      {/* Background Temple Silhouette from Reference Assets */}
+      <div className="absolute left-0 top-0 bottom-0 w-full sm:w-1/2 opacity-25 pointer-events-none overflow-hidden">
+        <Image
+          src="/images/backgrounds/14_cream_temple_silhouette.jpg"
+          alt="Ancient Temple Silhouette"
+          fill
+          sizes="50vw"
+          className="object-cover object-left"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#FFF5E6]" />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Column: Heading, Description & Button */}
+          {/* Left Column: Heading, Description & Button with Temple Backdrop */}
           <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#4B101D] leading-tight">
               {isEn ? "Meet Our Astrologers" : "எங்கள் தலைமை ஜோதிடர்கள்"}

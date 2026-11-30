@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import { ZODIAC_SIGNS } from "../data/translations";
 
 export default function SacredPathZodiac() {
   const { language } = useLanguage();
@@ -28,7 +28,20 @@ export default function SacredPathZodiac() {
   ];
 
   return (
-    <section id="zodiac" className="py-16 sm:py-24 bg-gradient-to-b from-[#FFF5E6] via-[#FFFBF2] to-[#FFF5E6] font-body border-b border-[#D99A32]/25 relative overflow-hidden">
+    <section id="zodiac" className="py-16 sm:py-24 bg-[#FFF5E6] font-body border-b border-[#D99A32]/25 relative overflow-hidden">
+      
+      {/* Background Zodiac Texture from Reference Assets */}
+      <div className="absolute right-0 top-0 bottom-0 w-full sm:w-1/2 opacity-20 pointer-events-none overflow-hidden">
+        <Image
+          src="/images/backgrounds/17_light_cream_zodiac_background.jpg"
+          alt="Zodiac Constellations Background"
+          fill
+          sizes="50vw"
+          className="object-cover object-right"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF5E6] via-transparent to-transparent" />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header with Om Symbol */}
@@ -104,7 +117,7 @@ export default function SacredPathZodiac() {
 
           {/* Right Column: Reference Glowing Golden Zodiac Wheel Illustration with Sun Motif */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-full max-w-[380px] aspect-square rounded-full p-4 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-2xl">
+            <div className="relative w-full max-w-[380px] aspect-square rounded-full p-3 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-2xl">
               
               {/* Outer Dashed Astronomical Orbit Ring */}
               <div className="absolute inset-2 rounded-full border border-dashed border-[#D99A32]/50 animate-[spin_90s_linear_infinite]" />

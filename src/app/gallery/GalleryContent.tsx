@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Sparkles, Camera, Eye, X } from "lucide-react";
+import { Camera, Eye, X } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { GALLERY_ITEMS } from "../../data/translations";
+import PageHero from "../../components/PageHero";
 
 export default function GalleryContent() {
   const { language } = useLanguage();
@@ -30,73 +31,69 @@ export default function GalleryContent() {
   });
 
   return (
-    <div className="bg-warmIvory-100 min-h-screen">
+    <div className="bg-[#FFF5E6] min-h-screen font-body">
       {/* 1. Page Header Banner */}
-      <section className="relative py-16 sm:py-24 bg-gradient-to-r from-[#1C0709] via-[#3E1418] to-[#1C0709] text-warmIvory-50 border-b-2 border-templeGold/50 overflow-hidden">
-        <div className="absolute inset-0 opacity-15">
+      <section className="relative py-16 sm:py-24 bg-[#321019] text-[#FFF5E6] border-b border-[#D99A32]/30 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           <Image
-            src="/images/astrologer-library.jpeg"
-            alt="Library"
+            src="/images/backgrounds/08_cream_temple_lamp_background.jpg"
+            alt="Sanctum Library"
             fill
-            className="object-cover"
+            className="object-cover object-center"
           />
+          <div className="absolute inset-0 bg-[#321019]/80" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/50 border border-templeGold text-templeGold-bright text-xs font-bold uppercase tracking-wider mb-4">
-            <Camera className="w-4 h-4 fill-current" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+            <Camera className="w-3.5 h-3.5 fill-current" />
             <span>{isEn ? "Sanctum Gallery" : "புகைப்பட கேலரி"}</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-warmIvory-50">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#FFF5E6] drop-shadow-md">
             {isEn ? (
               <>
-                Sanctum, Manuscripts &{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-templeGold-bright to-sacredSaffron-light">
-                  Lineage Gallery
-                </span>
+                Sanctum, Manuscripts & <br />
+                <span className="text-[#D99A32]">Lineage Gallery</span>
               </>
             ) : (
               <>
-                சன்னதி, ஓலைச்சுவடிகள் &{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-templeGold-bright to-sacredSaffron-light">
-                  ஜோதிட நிலைய புகைப்படங்கள்
-                </span>
+                சன்னதி, ஓலைச்சுவடிகள் & <br />
+                <span className="text-[#D99A32]">புகைப்பட கேலரி</span>
               </>
             )}
           </h1>
-          <p className="mt-4 text-warmIvory-200 text-sm sm:text-base max-w-2xl mx-auto font-sans leading-relaxed">
+          <p className="mt-4 text-[#F2DFC0] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             {isEn
-              ? "A visual journey into our sacred temple shrine at North Madavilagam, Vaitheeswarankoil, our authentic Olai Chuvadi manuscripts, and chief astrologers."
-              : "வைத்தீஸ்வரன்கோயில் வடக்கு மடவிளாகத்தில் அமைந்துள்ள எங்கள் ஆலயம், அரிய மூல ஓலைச்சுவடிகள் மற்றும் தலைமை ஜோதிடர்களின் புகைப்படங்கள்."}
+              ? "Photographic glimpse into our North Madavilagam library, ancestral palm leaves, and sacred pujas."
+              : "வடக்கு மடவிளாக நூலகம், மூல ஓலைச்சுவடிகள் மற்றும் பாரம்பரிய சுவடி வாசிப்பின் புகைப்படங்கள்."}
           </p>
         </div>
       </section>
 
       {/* 2. Filter Pills */}
-      <div className="sticky top-[86px] z-30 bg-warmIvory-50/95 backdrop-blur-md border-b border-templeGold/30 py-3 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto">
+      <section className="py-8 bg-white border-b border-[#D99A32]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-center gap-3">
           {categories.map((cat) => (
             <button
               key={cat.id}
-              type="button"
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
+              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                 activeCategory === cat.id
-                  ? "bg-templeMaroon text-templeGold-bright border border-templeGold shadow-md"
-                  : "bg-warmIvory-100 text-teakCharcoal hover:bg-warmIvory-200 border border-templeGold/30"
+                  ? "btn-primary-burgundy shadow-sm"
+                  : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
               }`}
             >
               {isEn ? cat.labelEn : cat.labelTa}
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* 3. Photos Grid */}
-      <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredItems.map((item) => (
+      {/* 3. Photo Grid */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredItems.map((item, idx) => (
             <div
-              key={item.id}
+              key={idx}
               onClick={() =>
                 setLightboxItem({
                   image: item.image,
@@ -104,28 +101,25 @@ export default function GalleryContent() {
                   desc: isEn ? item.descEn : item.descTa,
                 })
               }
-              className="warm-3d-card rounded-2xl overflow-hidden group cursor-pointer hover:-translate-y-1 transition-all duration-300"
+              className="card-ivory overflow-hidden bg-white cursor-pointer group hover:-translate-y-1.5 transition-all shadow-sm"
             >
-              <div className="relative aspect-[4/3] w-full bg-warmIvory-200 overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-[#FFF5E6] overflow-hidden">
                 <Image
                   src={item.image}
-                  alt={isEn ? item.titleEn : item.titleTa}
+                  alt={item.titleEn}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-108 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <div className="p-3 rounded-full bg-templeMaroon/80 text-templeGold-bright border border-templeGold">
-                    <Eye className="w-5 h-5" />
-                  </div>
+                <div className="absolute inset-0 bg-[#321019]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                  <Eye className="w-8 h-8 text-[#D99A32]" />
                 </div>
               </div>
-
-              <div className="p-4 sm:p-5 bg-warmIvory-50">
-                <h3 className="font-display text-base sm:text-lg font-bold text-templeMaroon group-hover:text-sacredSaffron transition-colors">
+              <div className="p-4 text-center">
+                <h3 className="font-heading text-base font-bold text-[#4B101D]">
                   {isEn ? item.titleEn : item.titleTa}
                 </h3>
-                <p className="mt-1 text-xs text-teakCharcoal-muted line-clamp-2 font-sans">
+                <p className="text-xs text-[#6B4535] mt-1 line-clamp-1">
                   {isEn ? item.descEn : item.descTa}
                 </p>
               </div>
@@ -134,39 +128,35 @@ export default function GalleryContent() {
         </div>
       </section>
 
-      {/* 4. Lightbox Modal */}
+      {/* Lightbox Modal */}
       {lightboxItem && (
         <div
           onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm cursor-pointer"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full rounded-3xl overflow-hidden bg-warmIvory-50 border-2 border-templeGold shadow-2xl"
+            className="bg-white rounded-3xl p-5 max-w-2xl w-full border-2 border-[#D99A32] shadow-2xl relative cursor-default space-y-3"
           >
             <button
-              type="button"
               onClick={() => setLightboxItem(null)}
-              className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-black/60 text-white hover:bg-black"
-              aria-label="Close"
+              className="absolute top-4 right-4 p-2 rounded-full bg-[#FFF5E6] hover:bg-[#D99A32] text-[#4B101D] transition-colors z-10"
             >
               <X className="w-5 h-5" />
             </button>
-
-            <div className="relative h-[55vh] sm:h-[65vh] w-full bg-black">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFF5E6]">
               <Image
                 src={lightboxItem.image}
                 alt={lightboxItem.title}
                 fill
-                className="object-contain"
+                className="object-cover"
               />
             </div>
-
-            <div className="p-5 sm:p-6 bg-warmIvory-50 border-t border-templeGold/30">
-              <h3 className="font-display text-xl font-bold text-templeMaroon">
+            <div className="pt-2">
+              <h3 className="font-heading text-xl font-bold text-[#4B101D]">
                 {lightboxItem.title}
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-teakCharcoal-muted font-sans">
+              <p className="text-xs text-[#6B4535] mt-1 leading-relaxed">
                 {lightboxItem.desc}
               </p>
             </div>

@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Globe, MapPin, CheckCircle2, MessageCircle, Heart, Briefcase, ShieldCheck, ArrowRight } from "lucide-react";
+import { Sparkles, CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { SERVICES_DETAILED, CLIENT_DATA } from "../../data/translations";
 
@@ -12,40 +12,37 @@ export default function ServicesContent() {
   const isEn = language === "en";
 
   return (
-    <div className="bg-warmIvory-100 min-h-screen">
+    <div className="bg-[#FFF5E6] min-h-screen font-body">
       {/* 1. Page Header Banner */}
-      <section className="relative py-16 sm:py-24 bg-gradient-to-r from-[#1C0709] via-[#3E1418] to-[#1C0709] text-warmIvory-50 border-b-2 border-templeGold/50 overflow-hidden">
-        <div className="absolute inset-0 opacity-15">
+      <section className="relative py-16 sm:py-24 bg-[#321019] text-[#FFF5E6] border-b border-[#D99A32]/30 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-25 pointer-events-none">
           <Image
-            src="/images/astrologer-temple-mandapam.jpeg"
-            alt="Temple Mandapam"
+            src="/images/backgrounds/21_temple_sunrise_background.jpg"
+            alt="Temple Sunrise Background"
             fill
-            className="object-cover"
+            className="object-cover object-center"
           />
+          <div className="absolute inset-0 bg-[#321019]/80" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/50 border border-templeGold text-templeGold-bright text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles className="w-4 h-4 fill-current" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 fill-current" />
             <span>{isEn ? "Vedic Consultations" : "ஆலோசனை சேவைகள்"}</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-warmIvory-50">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#FFF5E6] drop-shadow-md">
             {isEn ? (
               <>
-                Nadi Astrology{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-templeGold-bright to-sacredSaffron-light">
-                  Services & Consultation Modes
-                </span>
+                Nadi Astrology Services & <br />
+                <span className="text-[#D99A32]">Consultation Modes</span>
               </>
             ) : (
               <>
-                நாடி ஜோதிட{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-templeGold-bright to-sacredSaffron-light">
-                  சேவைகள் & ஆலோசனைகள்
-                </span>
+                நாடி ஜோதிட சேவைகள் & <br />
+                <span className="text-[#D99A32]">ஆலோசனை வழிகாட்டி</span>
               </>
             )}
           </h1>
-          <p className="mt-4 text-warmIvory-200 text-sm sm:text-base max-w-2xl mx-auto font-sans leading-relaxed">
+          <p className="mt-4 text-[#F2DFC0] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             {isEn
               ? "Choose between worldwide online audio/video reading or visiting our ancestral center at North Madavilagam, Vaitheeswarankoil directly."
               : "உலகெங்கிலும் உள்ள பக்தர்கள் வாட்ஸ்அப் மூலம் எளிதாகப் பெறலாம் அல்லது வைத்தீஸ்வரன்கோயில் சன்னதிக்கு நேரில் வந்து பார்க்கலாம்."}
@@ -54,74 +51,51 @@ export default function ServicesContent() {
       </section>
 
       {/* 2. Services List */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {SERVICES_DETAILED.map((service, idx) => (
           <div
             key={service.id}
-            className="warm-3d-card rounded-3xl p-6 sm:p-10 border-2 border-templeGold shadow-warm-gold grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            className="card-ivory p-6 sm:p-8 bg-white flex flex-col md:flex-row items-center justify-between gap-8 group hover:-translate-y-1 transition-all"
           >
-            {/* Left Column: Details */}
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-templeMaroon text-templeGold-bright text-xs font-bold uppercase tracking-wider">
-                <span>{isEn ? service.badgeEn : service.badgeTa}</span>
-              </div>
-
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-templeMaroon">
+            <div className="space-y-3 flex-1">
+              <span className="text-xs font-bold text-[#D99A32] uppercase tracking-wider">
+                {isEn ? `Service 0${idx + 1}` : `சேவை 0${idx + 1}`}
+              </span>
+              <h3 className="font-heading text-2xl font-bold text-[#4B101D]">
                 {isEn ? service.titleEn : service.titleTa}
-              </h2>
-
-              <p className="text-teakCharcoal-muted text-sm sm:text-base leading-relaxed font-sans">
+              </h3>
+              <p className="text-sm text-[#6B4535] leading-relaxed">
                 {isEn ? service.descEn : service.descTa}
               </p>
 
-              {/* Feature Points */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3">
-                {(isEn ? service.featuresEn : service.featuresTa).map((feature, fIdx) => (
-                  <div key={fIdx} className="flex items-start gap-2 text-xs sm:text-sm text-teakCharcoal">
-                    <CheckCircle2 className="w-4 h-4 text-sacredSaffron shrink-0 mt-0.5" />
-                    <span>{feature}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                {(isEn ? service.featuresEn : service.featuresTa).map((highlight, hIdx) => (
+                  <div key={hIdx} className="flex items-center gap-2 text-xs text-[#6B4535]">
+                    <CheckCircle2 className="w-4 h-4 text-[#D99A32] shrink-0" />
+                    <span>{highlight}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right Column: CTA Box */}
-            <div className="lg:col-span-4 p-6 rounded-2xl bg-warmIvory-50 border border-templeGold/50 text-center space-y-4">
-              <span className="text-[11px] font-black uppercase text-sacredSaffron-dark block">
-                {isEn ? "Direct Access" : "நேரடி முன்பதிவு"}
-              </span>
-              <p className="font-display text-lg font-bold text-templeMaroon">
-                {isEn ? "Consult Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜாவிடம் ஆலோசனை"}
-              </p>
-              <p className="text-xs text-teakCharcoal-light">
-                {isEn
-                  ? "Available in Tamil, English, Telugu, Hindi, and Kannada."
-                  : "தமிழ், ஆங்கிலம், தெலுங்கு, இந்தி, கன்னட மொழிகளில்."}
-              </p>
-
-              <div className="pt-2 flex flex-col gap-2.5">
-                <a
-                  href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
-                    `Vanakkam Guruji, I am interested in booking: ${service.titleEn}. Please guide me on submitting my details.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="warm-gold-btn w-full py-3 px-4 rounded-xl text-xs uppercase tracking-wider font-black flex items-center justify-center gap-2 shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current" />
-                  <span>{isEn ? "Book on WhatsApp" : "வாட்ஸ்அப் முன்பதிவு"}</span>
-                </a>
-
-                {service.id === "online-nadi" && (
-                  <Link
-                    href="/online-reading"
-                    className="w-full py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider font-bold text-templeMaroon hover:bg-warmIvory-200 border border-templeGold/40 flex items-center justify-center gap-1.5 transition-colors"
-                  >
-                    <span>{isEn ? "Online Thumbprint Guide" : "கைரேகை அனுப்பும் வழிகாட்டி"}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                )}
-              </div>
+            <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+              <Link
+                href="/online-reading"
+                className="btn-primary-burgundy px-6 py-3 text-xs uppercase tracking-wider font-bold text-center"
+              >
+                {isEn ? "Book Consultation" : "பதிவு செய்ய"}
+              </Link>
+              <a
+                href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
+                  `Vanakkam Guruji, I would like to inquire about ${service.titleEn}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-gold px-5 py-3 text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
         ))}

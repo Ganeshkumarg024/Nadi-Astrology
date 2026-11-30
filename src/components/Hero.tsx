@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play, CheckCircle2, Star, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Play, ShieldCheck, Users, Star } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { CLIENT_DATA } from "../data/translations";
 
@@ -12,11 +12,22 @@ export default function Hero() {
   const isEn = language === "en";
 
   return (
-    <section className="relative bg-gradient-to-b from-[#FFF5E6] via-[#FFFBF2] to-[#FFF5E6] pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden font-body">
+    <section className="relative bg-[#FFF5E6] pt-12 pb-24 lg:pt-16 lg:pb-32 overflow-hidden font-body">
       
-      {/* Decorative Subtle Background Glow */}
-      <div className="absolute top-1/4 right-10 w-[500px] h-[500px] bg-[#D99A32]/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 left-10 w-[400px] h-[400px] bg-[#F2DFC0]/40 rounded-full blur-[100px] pointer-events-none" />
+      {/* Full-Bleed Right-Side Visual Seamlessly Blending into Warm Ivory Left */}
+      <div className="hidden lg:block absolute inset-y-0 right-0 w-[58%] z-0 pointer-events-none">
+        <Image
+          src="/images/backgrounds/02_palm_leaf_zodiac_hero_maroon.jpg"
+          alt="Ancient Palm Leaf Manuscripts with Glowing Zodiac Wheel & Traditional Brass Deepam Lamps"
+          fill
+          priority
+          sizes="60vw"
+          className="object-cover object-center"
+        />
+        {/* Seamless Horizontal Blend from Warm Ivory (#FFF5E6) to Transparent */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF5E6] via-[#FFF5E6]/85 via-30% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FFF5E6]/40 via-transparent to-[#FFF5E6]/30" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -75,9 +86,9 @@ export default function Hero() {
             </div>
 
             {/* 3 Trust Badges from Reference */}
-            <div className="pt-6 border-t border-[#D99A32]/20 flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-10 text-left">
+            <div className="pt-6 border-t border-[#D99A32]/25 flex flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-10 text-left">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#FFF5E6] border border-[#D99A32] flex items-center justify-center text-[#D99A32]">
+                <div className="w-9 h-9 rounded-full bg-[#FFF5E6] border border-[#D99A32] flex items-center justify-center text-[#D99A32] shadow-sm">
                   <ShieldCheck className="w-5 h-5 text-[#D99A32]" />
                 </div>
                 <div>
@@ -87,7 +98,7 @@ export default function Hero() {
               </div>
 
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#FFF5E6] border border-[#D99A32] flex items-center justify-center text-[#D99A32]">
+                <div className="w-9 h-9 rounded-full bg-[#FFF5E6] border border-[#D99A32] flex items-center justify-center text-[#D99A32] shadow-sm">
                   <Users className="w-5 h-5 text-[#D99A32]" />
                 </div>
                 <div>
@@ -97,72 +108,51 @@ export default function Hero() {
               </div>
 
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#FFF5E6] border border-[#D99A32] flex items-center justify-center text-[#D99A32]">
+                <div className="w-9 h-9 rounded-full bg-[#FFF5E6] border border-[#D99A32] flex items-center justify-center text-[#D99A32] shadow-sm">
                   <Star className="w-5 h-5 text-[#D99A32] fill-[#D99A32]" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#4B101D]">25+ Years</h4>
-                  <p className="text-xs text-[#6B4535]">{isEn ? "4th Gen Experience" : "4-ஆம் தலைமுறை"}</p>
+                  <p className="text-xs text-[#6B4535]">{isEn ? "4th Gen Lineage" : "4-ஆம் தலைமுறை"}</p>
                 </div>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Reference Palm-Leaf Manuscripts, Brass Deepams & Glowing Zodiac */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            
-            {/* Glowing Golden Zodiac Wheel Backdrop */}
-            <div className="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
-              
-              {/* Outer Golden Cosmic Mandala Ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#D99A32]/50 animate-[spin_120s_linear_infinite]" />
-              <div className="absolute inset-4 rounded-full border border-[#D99A32]/30" />
-              <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#D99A32]/20 via-[#F2DFC0]/40 to-transparent blur-xl" />
-
-              {/* Composition Card: Real Palm-Leaf Manuscripts + Brass Kuthuvilakku Lamps */}
-              <div className="relative z-10 w-full h-[360px] sm:h-[420px] rounded-3xl overflow-hidden border-2 border-[#D99A32]/60 shadow-2xl bg-white group">
-                <Image
-                  src="/images/astrologer-holding-bundle.jpeg"
-                  alt="Ancient Palm-Leaf Manuscripts (Olai Chuvadi) and Sacred Brass Lamps"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 40vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#321019]/80 via-transparent to-transparent" />
-                
-                {/* Floating Inscription Badge */}
-                <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-[#FFF5E6]/95 backdrop-blur-md border border-[#D99A32]/50 shadow-lg text-left">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-[#D99A32]">📜</span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#4B101D]">
-                      {isEn ? "Ancestral Palm-Leaf Grantham" : "பூர்வீக மூல ஓலைச்சுவடிகள்"}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#6B4535] mt-0.5">
-                    {isEn ? "Preserved under sacred lamp rituals at North Madavilagam" : "வடக்கு மடவிளாக சன்னதியில் பாதுகாக்கப்படும் சுவடிகள்"}
-                  </p>
-                </div>
-              </div>
-
-            </div>
-
+          {/* Mobile/Tablet Visual (Hidden on Desktop where Full-Bleed Right Visual is active) */}
+          <div className="lg:hidden relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden shadow-lg">
+            <Image
+              src="/images/backgrounds/02_palm_leaf_zodiac_hero_maroon.jpg"
+              alt="Ancient Palm Leaf Manuscripts with Glowing Zodiac Wheel & Traditional Brass Deepam Lamps"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
           </div>
 
         </div>
       </div>
 
-      {/* Decorative Wave Curved Bottom Divider */}
-      <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+      {/* Smooth Curved Gold-Trimmed Bottom Wave Divider */}
+      <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none z-20">
         <svg
-          className="relative block w-full h-8 sm:h-12 text-white"
-          viewBox="0 0 1200 120"
+          className="relative block w-full h-[44px] sm:h-[64px]"
+          viewBox="0 0 1440 72"
           preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.31,201.32,112.5,243.68,107.24,284.14,88.42,321.39,56.44Z"
-            fill="#FFFFFF"
+            d="M0 44C360 80 1080 4 1440 40V72H0V44Z"
+            fill="#FFF5E6"
+          />
+          <path
+            d="M0 44C360 80 1080 4 1440 40"
+            stroke="#D99A32"
+            strokeWidth="2.5"
+            strokeOpacity="0.6"
           />
         </svg>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Scroll, Compass, Briefcase, Heart, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -61,15 +62,23 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-16 sm:py-24 bg-white font-body border-b border-[#D99A32]/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-16 sm:py-24 bg-white font-body border-b border-[#D99A32]/20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header with Om Symbol */}
+        {/* Section Header with Reference Gold Lotus Divider Asset */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="flex items-center justify-center gap-2 mb-2 text-[#D99A32]">
-            <span className="h-[1px] w-8 bg-[#D99A32]/40" />
-            <span className="text-lg">ॐ</span>
-            <span className="h-[1px] w-8 bg-[#D99A32]/40" />
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#D99A32]" />
+            <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-[#D99A32]/40 shadow-sm">
+              <Image
+                src="/images/backgrounds/09_lotus_gold_divider.jpg"
+                alt="Sacred Lotus Gold Divider"
+                fill
+                sizes="32px"
+                className="object-cover"
+              />
+            </div>
+            <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#D99A32]" />
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
@@ -91,11 +100,11 @@ export default function ServicesSection() {
               <Link
                 key={idx}
                 href={item.href}
-                className="card-ivory p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1 transition-all"
+                className="card-ivory p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1.5 transition-all"
               >
                 <div>
                   {/* Gold Outline Icon Container */}
-                  <div className="w-12 h-12 rounded-xl bg-[#FFF5E6] border border-[#D99A32]/50 flex items-center justify-center text-[#D99A32] mb-5 group-hover:bg-[#4B101D] group-hover:text-white group-hover:border-[#4B101D] transition-colors">
+                  <div className="w-12 h-12 rounded-xl bg-[#FFF5E6] border border-[#D99A32]/50 flex items-center justify-center text-[#D99A32] mb-5 group-hover:bg-[#4B101D] group-hover:text-white group-hover:border-[#4B101D] transition-colors shadow-sm">
                     <Icon className="w-6 h-6 stroke-[1.75]" />
                   </div>
 
