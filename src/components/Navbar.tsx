@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, Globe, Menu, X, ArrowRight, Sparkles } from "lucide-react";
+import { Phone, Globe, Menu, X, ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { CLIENT_DATA } from "../data/translations";
 
@@ -19,8 +19,8 @@ export default function Navbar() {
     { href: "/about", labelEn: "About", labelTa: "எங்களை பற்றி" },
     { href: "/services", labelEn: "Services", labelTa: "சேவைகள்" },
     { href: "/12-kandams", labelEn: "Nadi Readings", labelTa: "12 காண்டங்கள்" },
-    { href: "/online-reading", labelEn: "Online Reading", labelTa: "ஆன்லைன் நாடி" },
     { href: "/#testimonials", labelEn: "Testimonials", labelTa: "நற்சான்றுகள்" },
+    { href: "/gallery", labelEn: "Gallery", labelTa: "புகைப்படங்கள்" },
     { href: "/contact", labelEn: "Contact", labelTa: "தொடர்பு" },
   ];
 
@@ -32,11 +32,11 @@ export default function Navbar() {
           {/* Left: Ancient Wisdom • Timeless Guidance */}
           <div className="flex items-center gap-2 text-[11px] sm:text-xs">
             <span className="text-[#D99A32] text-sm">🪷</span>
-            <span className="font-medium text-[#F2DFC0]">
+            <span className="font-medium text-[#F2DFC0] whitespace-nowrap">
               {isEn ? "Ancient Wisdom • Timeless Guidance" : "பழங்கால ஞானம் • காலத்தால் அழியாத வழிகாட்டுதல்"}
             </span>
-            <span className="hidden md:inline text-[#D99A32]/50">•</span>
-            <span className="hidden md:inline text-[#FFF5E6]/80 text-[11px]">
+            <span className="hidden lg:inline text-[#D99A32]/50">•</span>
+            <span className="hidden lg:inline text-[#FFF5E6]/80 text-[11px]">
               {CLIENT_DATA.centerNameEn} — Vaitheeswarankoil
             </span>
           </div>
@@ -75,7 +75,7 @@ export default function Navbar() {
                 {isEn ? "Nadi Astrology" : "ஸ்ரீ அகத்திய மகா சிவ நாடி"}
               </span>
               <span className="hidden sm:block text-[10px] sm:text-[11px] text-[#6B4535] uppercase tracking-wider font-semibold truncate">
-                {isEn ? "Know Your Destiny • Vaitheeswarankoil" : "நாடி ஜோதிட நிலையம் • வைத்தீஸ்வரன்கோயில்"}
+                {isEn ? "Know Your Destiny" : "நாடி ஜோதிட நிலையம்"}
               </span>
             </div>
           </Link>
@@ -83,28 +83,25 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center space-x-6 text-[13px] font-semibold text-[#6B4535]">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const targetPath = link.href.split("#")[0].replace(/\/$/, "") || "/";
+              const currentPath = pathname.replace(/\/$/, "") || "/";
+              const isActive = !link.href.includes("#") && (currentPath === targetPath || currentPath.startsWith(`${targetPath}/`));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`transition-colors relative py-1 ${
-                    isActive
-                      ? "text-[#4B101D] font-bold"
-                      : "text-[#6B4535] hover:text-[#4B101D]"
-                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`site-nav-link group/nav relative py-1 ${isActive ? "is-active" : ""}`}
                 >
                   <span>{isEn ? link.labelEn : link.labelTa}</span>
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4B101D] rounded-full" />
-                  )}
+                  <span aria-hidden="true" className="site-nav-link__underline" />
                 </Link>
               );
             })}
           </div>
 
-          {/* Language Switcher & Highlighted Book Consultation Button */}
-          <div className="hidden sm:flex items-center space-x-3 shrink-0">
+          {/* Language Switcher */}
+          <div className="hidden sm:flex items-center shrink-0">
             {/* Language Toggle Pill */}
             <button
               onClick={toggleLanguage}
@@ -116,14 +113,6 @@ export default function Navbar() {
               <span>{isEn ? "தமிழ்" : "English"}</span>
             </button>
 
-            {/* Reference Highlighted Book Consultation Button */}
-            <Link
-              href="/online-reading"
-              className="btn-primary-burgundy inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider shadow-md"
-            >
-              <span>{isEn ? "Book Consultation" : "நாடி முன்பதிவு"}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
 
           {/* Mobile Menu & Language Toggle */}
@@ -149,13 +138,16 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <div className="lg:hidden mt-3 pt-3 border-t border-[#D99A32]/30 space-y-1 bg-[#FFF5E6]">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const targetPath = link.href.split("#")[0].replace(/\/$/, "") || "/";
+              const currentPath = pathname.replace(/\/$/, "") || "/";
+              const isActive = !link.href.includes("#") && (currentPath === targetPath || currentPath.startsWith(`${targetPath}/`));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
+                  className={`mobile-nav-link block px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
                     isActive
                       ? "text-[#4B101D] bg-[#F2DFC0]/60 font-black"
                       : "text-[#6B4535] hover:text-[#4B101D] hover:bg-white"

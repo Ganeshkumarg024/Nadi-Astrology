@@ -15,16 +15,16 @@ export default function AstrologersShowcase() {
     {
       name: isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா",
       role: isEn ? "Chief Nadi Astrologer" : "தலைமை நாடி ஜோதிடர்",
-      image: "/images/chief-astrologer-ganesh-raja.jpg",
+      image: "/images/astrologers/sri-ganesh-raja-manuscript.png",
       rating: "4.9",
       reviews: isEn ? "2k+ reviews" : "2,000+ பக்தர்கள்",
       descEn: "4th generation hereditary palm-leaf reader deciphering Sage Agathiyar's divine verses directly.",
       descTa: "அகத்தியரின் மூல ஓலைச்சுவடிகளை நேரடியாக வாசித்து பலன் கூறும் 4-ஆம் தலைமுறை தலைமை ஜோதிடர்.",
     },
     {
-      name: isEn ? "Sri S. G. Raja Swamy" : "ஸ்ரீ எஸ். ஜி. ராஜா சுவாமி",
+      name: isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா",
       role: isEn ? "Senior Grantha Scholar" : "முதுநிலை சுவடி பண்டிதர்",
-      image: "/images/chief-astrologer-master.jpg",
+      image: "/images/astrologers/sri-ganesh-raja-reading.png",
       rating: "4.9",
       reviews: isEn ? "1k+ reviews" : "1,000+ பக்தர்கள்",
       descEn: "Master of 108 thumbprint classifications and Vaitheeswarankoil Shanthi Kandam pariharam rituals.",
@@ -36,15 +36,15 @@ export default function AstrologersShowcase() {
     <section id="astrologers" className="py-16 sm:py-24 bg-[#FFF5E6] font-body border-b border-[#D99A32]/25 relative overflow-hidden">
       
       {/* Background Temple Silhouette from Reference Assets */}
-      <div className="absolute left-0 top-0 bottom-0 w-full sm:w-1/2 opacity-25 pointer-events-none overflow-hidden">
+      <div className="absolute left-0 top-0 bottom-0 w-full sm:w-1/2 opacity-55 pointer-events-none overflow-hidden">
         <Image
           src="/images/backgrounds/14_cream_temple_silhouette.jpg"
           alt="Ancient Temple Silhouette"
           fill
           sizes="50vw"
-          className="object-cover object-left"
+          className="object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#FFF5E6]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FFF5E6]/20 to-[#FFF5E6]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -87,7 +87,7 @@ export default function AstrologersShowcase() {
                     alt={astrologer.name}
                     fill
                     sizes="(max-width: 640px) 100vw, 40vw"
-                    className="object-cover object-[center_28%] group-hover:scale-103 transition-transform duration-500"
+                    className={`object-cover ${idx === 0 ? "object-[center_34%]" : "object-[center_36%]"} group-hover:scale-105 transition-transform duration-500`}
                   />
                 </div>
 
@@ -97,7 +97,7 @@ export default function AstrologersShowcase() {
                     {astrologer.name}
                   </h3>
 
-                  <p className="text-xs font-semibold text-[#D99A32] uppercase tracking-wider">
+                  <p className="text-xs font-semibold text-[#9A5B12] uppercase tracking-wider">
                     {astrologer.role}
                   </p>
 

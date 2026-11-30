@@ -12,21 +12,18 @@ export default function Hero() {
   const isEn = language === "en";
 
   return (
-    <section className="relative bg-[#FFF5E6] pt-12 pb-24 lg:pt-16 lg:pb-32 overflow-hidden font-body">
+    <section id="home-hero" className="relative bg-[#FFF5E6] pt-12 pb-24 lg:pt-16 lg:pb-32 overflow-hidden font-body">
       
       {/* Full-Bleed Right-Side Visual Seamlessly Blending into Warm Ivory Left */}
-      <div className="hidden lg:block absolute inset-y-0 right-0 w-[58%] z-0 pointer-events-none">
+      <div className="hero-artwork hidden lg:block absolute inset-y-0 right-0 w-[58%] z-0 pointer-events-none">
         <Image
           src="/images/backgrounds/02_palm_leaf_zodiac_hero_maroon.jpg"
           alt="Ancient Palm Leaf Manuscripts with Glowing Zodiac Wheel & Traditional Brass Deepam Lamps"
           fill
           priority
           sizes="60vw"
-          className="object-cover object-center"
+          className="object-cover object-center [filter:sepia(.12)_saturate(1.05)_contrast(1.04)_brightness(1.02)]"
         />
-        {/* Seamless Horizontal Blend from Warm Ivory (#FFF5E6) to Transparent */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FFF5E6] via-[#FFF5E6]/55 via-20% to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FFF5E6]/30 via-transparent to-[#FFF5E6]/20" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -37,7 +34,7 @@ export default function Hero() {
             
             {/* Eyebrow in Antique Gold */}
             <div className="inline-block">
-              <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#D99A32]">
+              <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#A86A18]">
                 {isEn ? "DISCOVER YOUR DESTINY" : "உங்கள் தலைவிதியை அறிய"}
               </span>
             </div>
@@ -60,7 +57,7 @@ export default function Hero() {
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-[#6B4535] leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
               {isEn
-                ? "Unlock the secrets of your past, present and future with authentic Nadi Astrology guidance deciphered by Chief Astrologer Sri Ganesh Raja at Vaitheeswarankoil."
+                ? "Unlock the secrets of your past, present and future with authentic Nadi Astrology guidance."
                 : "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்."}
             </p>
 

@@ -5,6 +5,7 @@ import { FAQ_DATA, CLIENT_DATA } from "../data/translations";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingActions from "../components/FloatingActions";
+import AstrologyAmbientBackground from "../components/AstrologyAmbientBackground";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vaitheeswarankoilnadijothidam.com"),
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
     images: [
       {
-        url: "/images/chief-astrologer-ganesh-raja.jpg",
+        url: "/images/astrologers/sri-ganesh-raja-manuscript.png",
         width: 1200,
         height: 630,
         alt: "Chief Astrologer Sri Ganesh Raja reading palm-leaf manuscripts at Vaitheeswarankoil",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vaitheeswarankoil Nadi Jothidam - Sri Ganesh Raja",
     description: "Original Agathiya Maha Siva Nadi Jothidam in Vaitheeswarankoil.",
-    images: ["/images/chief-astrologer-ganesh-raja.jpg"],
+    images: ["/images/astrologers/sri-ganesh-raja-manuscript.png"],
   },
   robots: {
     index: true,
@@ -133,6 +134,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-[#FFF5E6] text-[#6B4535] font-body min-h-screen flex flex-col selection:bg-[#D99A32]/30 selection:text-[#4B101D]">
         <LanguageProvider>
+          <AstrologyAmbientBackground />
           <Navbar />
           <div className="flex-grow">
             {children}

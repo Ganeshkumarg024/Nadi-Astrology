@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -11,18 +10,12 @@ export default function BookingCTA() {
   const isEn = language === "en";
 
   return (
-    <section className="py-16 sm:py-20 bg-[#4B101D] text-white font-body relative overflow-hidden border-t border-[#D99A32]/30">
+    <section id="booking-cta" className="py-16 sm:py-20 bg-[#4B101D] text-white font-body relative overflow-hidden border-t border-[#D99A32]/30">
       
       {/* Reference Maroon Gold Wave CTA Background Texture */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-30">
-        <Image
-          src="/images/backgrounds/20_maroon_gold_wave_cta_background.jpg"
-          alt="Maroon Gold Wave CTA Background"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[#4B101D]/75" />
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-y-0 left-0 w-56 sm:w-72 bg-[radial-gradient(ellipse_at_left,rgba(196,106,50,0.2),transparent_72%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#3b0010]/45 via-[#3b0010]/55 to-[#240008]/50" />
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-4">

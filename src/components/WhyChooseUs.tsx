@@ -41,18 +41,18 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-[#4B101D] text-white font-body relative overflow-hidden">
+    <section id="why-choose-us" className="py-16 sm:py-20 bg-[linear-gradient(110deg,#570019_0%,#3d0010_54%,#250008_100%)] text-white font-body relative overflow-hidden">
       
       {/* Reference Maroon Zodiac Mandala Texture Backdrop */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-35">
+      <div className="absolute inset-y-0 left-0 z-0 w-[34%] pointer-events-none overflow-hidden">
         <Image
           src="/images/backgrounds/15_maroon_zodiac_mandala_background.jpg"
           alt="Maroon Zodiac Mandala Texture"
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-right -scale-x-100 opacity-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#4B101D]/90 via-[#4B101D]/75 to-[#4B101D]/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#25000b]/45 via-[#35000f]/35 to-[#35000f]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

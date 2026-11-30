@@ -52,7 +52,7 @@ export default function AboutSection() {
             <div className="space-y-4">
               <div className="relative h-64 sm:h-72 rounded-3xl overflow-hidden border-2 border-gold24k/60 shadow-3d-gold">
                 <Image
-                  src="/images/chief-astrologer-master.jpg"
+                  src="/images/astrologers/sri-ganesh-raja-reading.png"
                   alt="Senior Master Astrologer reading ancient palm leaf manuscripts"
                   fill
                   className="object-cover object-top hover:scale-105 transition-transform duration-500"
@@ -93,7 +93,7 @@ export default function AboutSection() {
 
               <div className="relative h-64 sm:h-72 rounded-3xl overflow-hidden border-2 border-gold24k/60 shadow-3d-gold">
                 <Image
-                  src="/images/chief-astrologer-ganesh-raja.jpg"
+                  src="/images/astrologers/sri-ganesh-raja-manuscript.png"
                   alt="Chief Astrologer Sri Ganesh Raja"
                   fill
                   className="object-cover object-top hover:scale-105 transition-transform duration-500"

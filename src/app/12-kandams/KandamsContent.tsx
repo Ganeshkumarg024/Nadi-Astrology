@@ -27,14 +27,15 @@ export default function KandamsContent() {
     <div className="bg-[#FFF5E6] min-h-screen font-body">
       {/* 1. Page Header Banner */}
       <section className="relative py-16 sm:py-24 bg-[#321019] text-[#FFF5E6] border-b border-[#D99A32]/30 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/backgrounds/04_cream_zodiac_wheel_texture.jpg"
             alt="Zodiac Wheel Texture"
             fill
-            className="object-cover object-center"
+            priority
+            className="object-cover object-center opacity-70"
           />
-          <div className="absolute inset-0 bg-[#321019]/80" />
+          <div className="page-banner-overlay absolute inset-0" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
@@ -63,7 +64,7 @@ export default function KandamsContent() {
       </section>
 
       {/* 2. Filter Tabs */}
-      <section className="py-8 bg-white border-b border-[#D99A32]/20">
+      <section className="py-8 bg-[#FFF5E6] border-b border-[#D99A32]/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center gap-3">
           <button
             type="button"

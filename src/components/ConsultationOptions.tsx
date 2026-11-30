@@ -39,7 +39,7 @@ export default function ConsultationOptions() {
   ];
 
   return (
-    <section className="py-16 sm:py-24 bg-white font-body border-b border-[#D99A32]/20 relative">
+    <section id="consultation-options" className="py-16 sm:py-24 bg-[#FFF5E6] font-body border-b border-[#D99A32]/20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
@@ -47,11 +47,11 @@ export default function ConsultationOptions() {
           <div className="lg:col-span-5 relative">
             <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-3xl overflow-hidden border-2 border-[#D99A32]/60 shadow-xl bg-[#FFF5E6] group">
               <Image
-                src="/images/backgrounds/01_temple_gopuram_warm_cream.jpg"
-                alt="Illuminated Vaitheeswarankoil Sri Vaidyanatha Swamy Temple Gopuram"
+                src="/images/vaitheeswaran-kovil-west-gopuram.jpg"
+                alt="West inner gopuram at Vaitheeswaran Koil"
                 fill
                 sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                className="object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#321019]/70 via-transparent to-transparent" />
               
@@ -84,9 +84,9 @@ export default function ConsultationOptions() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {options.map((opt, idx) => {
                 const Icon = opt.icon;
-                return (
-                  <div
+                return opt.action.startsWith("/") ? <Link
                     key={idx}
+                    href={opt.action}
                     className="card-ivory p-5 text-center flex flex-col items-center justify-between group hover:-translate-y-1 transition-all"
                   >
                     <div className="w-11 h-11 rounded-full bg-[#FFF5E6] border border-[#D99A32]/40 flex items-center justify-center text-[#4B101D] mb-3 group-hover:bg-[#4B101D] group-hover:text-white transition-colors shadow-sm">
@@ -100,8 +100,17 @@ export default function ConsultationOptions() {
                     <p className="mt-1 text-[11px] text-[#6B4535] leading-snug">
                       {isEn ? opt.descEn : opt.descTa}
                     </p>
-                  </div>
-                );
+                  </Link> : <a
+                    key={idx}
+                    href={opt.action}
+                    className="card-ivory p-5 text-center flex flex-col items-center justify-between group hover:-translate-y-1 transition-all"
+                  >
+                    <div className="w-11 h-11 rounded-full bg-[#FFF5E6] border border-[#D99A32]/40 flex items-center justify-center text-[#4B101D] mb-3 group-hover:bg-[#4B101D] group-hover:text-white transition-colors shadow-sm">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-heading text-sm font-bold text-[#4B101D]">{isEn ? opt.titleEn : opt.titleTa}</h3>
+                    <p className="mt-1 text-[11px] text-[#6B4535] leading-snug">{isEn ? opt.descEn : opt.descTa}</p>
+                  </a>;
               })}
             </div>
 

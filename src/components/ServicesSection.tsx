@@ -14,7 +14,7 @@ export default function ServicesSection() {
     {
       titleEn: "Nadi Reading",
       titleTa: "நாடி சுவடி வாசிப்பு",
-      descEn: "Ancient Palm Leaf Predictions recorded by Sage Agathiyar for your soul.",
+      descEn: "Ancient Palm Leaf Predictions",
       descTa: "அகத்தியர் அருளிய மூல ஓலைச்சுவடி மூலம் முக்கால பலாபலன்கள்.",
       icon: Scroll,
       href: "/12-kandams",
@@ -22,7 +22,7 @@ export default function ServicesSection() {
     {
       titleEn: "Kundli Analysis",
       titleTa: "ஜாதக கணிப்பு & ஆய்வு",
-      descEn: "Detailed Birth Chart Analysis aligning planetary positions with destiny.",
+      descEn: "Detailed Birth Chart Analysis",
       descTa: "நவக்கிரக நிலைகளை ஆராய்ந்து துல்லியமான ஜாதக கணிப்பு.",
       icon: Compass,
       href: "/services",
@@ -30,7 +30,7 @@ export default function ServicesSection() {
     {
       titleEn: "Career Guidance",
       titleTa: "தொழில் & உத்தியோகம்",
-      descEn: "Build a Successful Career and financial prosperity with karmic timing.",
+      descEn: "Build a Successful Career",
       descTa: "தொழில் மேன்மை, பதவி உயர்வு மற்றும் நிதி வளர்ச்சி வழிகாட்டுதல்.",
       icon: Briefcase,
       href: "/services",
@@ -38,7 +38,7 @@ export default function ServicesSection() {
     {
       titleEn: "Marriage & Relationship",
       titleTa: "திருமணம் & குடும்பம்",
-      descEn: "Harmony in Life, soulmate compatibility, and timely matrimonial yogam.",
+      descEn: "Harmony in Life",
       descTa: "சுமூக இல்லறம், மாங்கல்ய பொருத்தம் மற்றும் திருமணத் தடை நீங்குதல்.",
       icon: Heart,
       href: "/services",
@@ -46,7 +46,7 @@ export default function ServicesSection() {
     {
       titleEn: "Health Astrology",
       titleTa: "ஆரோக்கிய ஜோதிடம்",
-      descEn: "Wellness & Longevity remedies guided by Lord Vaidyanatha Swamy.",
+      descEn: "Wellness & Longevity",
       descTa: "தீராத உடல் உபாதைகள் நீங்கி ஆரோக்கியம் பெற அருளும் பரிகாரங்கள்.",
       icon: Sparkles,
       href: "/services",
@@ -54,7 +54,7 @@ export default function ServicesSection() {
     {
       titleEn: "Remedial Solutions",
       titleTa: "சாந்தி & பரிகார பூஜை",
-      descEn: "Holy Remedies, Shanthi Kandam karma cleansing at Vaitheeswarankoil.",
+      descEn: "Easy Remedies",
       descTa: "வைத்தீஸ்வரன்கோயில் திருத்தலத்தில் நடத்தப்படும் சிறப்பு பரிகாரங்கள்.",
       icon: ShieldCheck,
       href: "/12-kandams",

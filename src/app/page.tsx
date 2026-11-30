@@ -9,6 +9,7 @@ import SacredPathZodiac from "../components/SacredPathZodiac";
 import ConsultationOptions from "../components/ConsultationOptions";
 import TestimonialsSection from "../components/TestimonialsSection";
 import BookingCTA from "../components/BookingCTA";
+import ZodiacDriftBand from "../components/ZodiacDriftBand";
 
 export default function HomePage() {
   return (
@@ -36,6 +37,9 @@ export default function HomePage() {
 
       {/* 8. Ready to Discover Your Destiny? (Final Booking CTA) */}
       <BookingCTA />
+
+      {/* A quiet zodiac interlude carries the celestial visual language into the footer. */}
+      <ZodiacDriftBand />
     </div>
   );
 }

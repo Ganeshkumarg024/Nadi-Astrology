@@ -21,16 +21,16 @@ export default function PageHero({
   return (
     <section className="relative bg-[#FFF5E6] pt-14 pb-20 sm:pt-16 sm:pb-24 overflow-hidden font-body">
       {/* Subtle Background Image with Exact Same Warm Ivory & Gold Gradient */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-25">
+      <div className="page-hero-art absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-60">
         <Image
           src={bgImage}
           alt={bgAlt}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center [filter:saturate(1.14)_contrast(1.05)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF5E6] via-[#FFF5E6]/85 to-[#FFF5E6]/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF5E6]/70 via-[#FFF5E6]/48 to-[#FFF5E6]/62" />
       </div>
 
       {/* Subtle Antique Gold Glow */}

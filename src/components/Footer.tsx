@@ -15,15 +15,15 @@ export default function Footer() {
     <footer className="bg-[#321019] text-[#FFF5E6] font-body border-t border-[#D99A32]/30 relative overflow-hidden">
       
       {/* Background Celestial Texture from Reference Assets */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+      <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
           src="/images/backgrounds/07_dark_celestial_burgundy_texture.jpg"
           alt="Dark Celestial Burgundy Texture"
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center opacity-55"
         />
-        <div className="absolute inset-0 bg-[#321019]/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#240008]/80 via-[#321019]/72 to-[#240008]/82" />
       </div>
 
       {/* Main Footer Container */}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -13,7 +13,7 @@ export default function SacredPathZodiac() {
 
   const [selectedZodiac, setSelectedZodiac] = useState<number>(1);
 
-  const signs = [
+  const signs = useMemo(() => [
     { id: 1, nameEn: "Aries", nameTa: "மேஷம்", sanskrit: "Mesham", symbol: "♈" },
     { id: 2, nameEn: "Taurus", nameTa: "ரிஷபம்", sanskrit: "Rishabam", symbol: "♉" },
     { id: 3, nameEn: "Gemini", nameTa: "மிதுனம்", sanskrit: "Mithunam", symbol: "♊" },
@@ -26,7 +26,7 @@ export default function SacredPathZodiac() {
     { id: 10, nameEn: "Capricorn", nameTa: "மகரம்", sanskrit: "Makaram", symbol: "♑" },
     { id: 11, nameEn: "Aquarius", nameTa: "கும்பம்", sanskrit: "Kumbam", symbol: "♒" },
     { id: 12, nameEn: "Pisces", nameTa: "மீனம்", sanskrit: "Meenam", symbol: "♓" },
-  ];
+  ], []);
 
   return (
     <section id="zodiac" className="py-16 sm:py-24 bg-[#FFF5E6] font-body border-b border-[#D99A32]/25 relative overflow-hidden">
@@ -82,7 +82,7 @@ export default function SacredPathZodiac() {
                         : "bg-white hover:border-[#D99A32]/60"
                     }`}
                   >
-                    <span className="text-2xl sm:text-3xl font-heading text-[#D99A32] mb-1 select-none">
+                    <span className="text-2xl sm:text-3xl font-heading text-[#9A5B12] mb-1 select-none">
                       {sign.symbol}{"\uFE0E"}
                     </span>
                     <h4 className="font-heading text-xs sm:text-sm font-bold text-[#4B101D] leading-tight">
@@ -118,8 +118,12 @@ export default function SacredPathZodiac() {
 
           {/* Right Column: Interactive 3D Golden Zodiac Wheel (Three.js) */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="relative w-full max-w-[400px] aspect-square rounded-full p-2 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-[0_24px_50px_-12px_rgba(75,16,29,0.55),inset_0_0_40px_rgba(217,154,50,0.25)] overflow-hidden">
-              <ThreeZodiacCanvas />
+            <div className="relative w-full max-w-[320px] aspect-square rounded-full p-2 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-[0_24px_50px_-12px_rgba(75,16,29,0.55),inset_0_0_40px_rgba(217,154,50,0.25)] overflow-hidden">
+              <ThreeZodiacCanvas
+                signs={signs}
+                selectedIndex={selectedZodiac - 1}
+                onSelect={(index) => setSelectedZodiac(index + 1)}
+              />
             </div>
           </div>
 

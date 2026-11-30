@@ -8,6 +8,7 @@ import { useLanguage } from "../context/LanguageContext";
 export default function TestimonialsSection() {
   const { language } = useLanguage();
   const isEn = language === "en";
+  const [reviewStart, setReviewStart] = useState(0);
 
   const reviews = [
     {
@@ -63,6 +64,7 @@ export default function TestimonialsSection() {
           {/* Left Arrow Button */}
           <button
             type="button"
+            onClick={() => setReviewStart((current) => (current + reviews.length - 1) % reviews.length)}
             className="w-10 h-10 rounded-full border border-[#D99A32]/40 bg-white hover:bg-[#D99A32] hover:text-white text-[#4B101D] flex items-center justify-center shadow-sm shrink-0 transition-colors hidden sm:flex"
             aria-label="Previous review"
           >
@@ -71,7 +73,10 @@ export default function TestimonialsSection() {
 
           {/* 3 Review Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-            {reviews.map((item, idx) => (
+            {reviews.map((_, position) => {
+              const idx = (reviewStart + position) % reviews.length;
+              const item = reviews[idx];
+              return (
               <div
                 key={idx}
                 className="card-ivory p-6 bg-white flex flex-col justify-between text-left group hover:-translate-y-1 transition-all"
@@ -103,12 +108,13 @@ export default function TestimonialsSection() {
                   </div>
                 </div>
               </div>
-            ))}
+            );})}
           </div>
 
           {/* Right Arrow Button */}
           <button
             type="button"
+            onClick={() => setReviewStart((current) => (current + 1) % reviews.length)}
             className="w-10 h-10 rounded-full border border-[#D99A32]/40 bg-white hover:bg-[#D99A32] hover:text-white text-[#4B101D] flex items-center justify-center shadow-sm shrink-0 transition-colors hidden sm:flex"
             aria-label="Next review"
           >
