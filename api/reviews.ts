@@ -1,13 +1,13 @@
 import { createHmac } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 
-export default {
-  async fetch(request: Request): Promise<Response> {
-    if (request.method === "GET") return listApprovedReviews();
-    if (request.method === "POST") return submitReview(request);
-    return json({ error: "Method not allowed." }, 405, { Allow: "GET, POST" });
-  },
-};
+export async function GET(): Promise<Response> {
+  return listApprovedReviews();
+}
+
+export async function POST(request: Request): Promise<Response> {
+  return submitReview(request);
+}
 
 function getDatabase() {
   const databaseUrl = process.env.DATABASE_URL;

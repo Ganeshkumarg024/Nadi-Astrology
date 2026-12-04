@@ -4,6 +4,7 @@ import { localizedText } from "@/utils/localization";
 import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Send, Star } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { CLIENT_DATA } from "../data/translations";
 
 type CommunityReview = {
   id: number;
@@ -189,9 +190,29 @@ export default function TestimonialsSection() {
             </p>
           )}
           {reviewServiceStatus === "unavailable" && (
-            <p role="status" className="rounded-xl bg-[#FFF5E6] p-4 text-center text-sm text-[#6B4535]">
-              {localizedText(language, "Review submissions are temporarily unavailable. Please try again later.", "மதிப்புரைகளை இப்போது சமர்ப்பிக்க முடியவில்லை. பிறகு மீண்டும் முயற்சிக்கவும்.")}
-            </p>
+            <div role="status" className="rounded-2xl bg-[#FFF5E6] p-5 text-center">
+              <p className="text-sm leading-relaxed text-[#6B4535]">
+                {localizedText(language, "Online review submissions are temporarily unavailable. You can still share your experience with our team on WhatsApp.", "ஆன்லைன் மதிப்புரை சமர்ப்பிப்பு தற்காலிகமாகச் செயல்படவில்லை. உங்கள் அனுபவத்தை WhatsApp மூலம் எங்கள் குழுவுடன் பகிரலாம்.")}
+              </p>
+              <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
+                <a
+                  href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent("I would like to share feedback about my Nadi reading.")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#087F5B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#066849] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99A32]"
+                >
+                  {localizedText(language, "WhatsApp Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜாவுக்கு WhatsApp செய்யவும்")}
+                </a>
+                <a
+                  href={`https://wa.me/${CLIENT_DATA.secondaryWhatsappNumber}?text=${encodeURIComponent("I would like to share feedback about my Nadi reading.")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#087F5B]/40 bg-white px-5 py-2.5 text-sm font-semibold text-[#087F5B] transition hover:bg-[#EAF7F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99A32]"
+                >
+                  {localizedText(language, "WhatsApp our scholar", "எங்கள் அறிஞருக்கு WhatsApp செய்யவும்")}
+                </a>
+              </div>
+            </div>
           )}
 
           {reviewServiceStatus === "ready" && <form onSubmit={submitReview} className="space-y-5">
