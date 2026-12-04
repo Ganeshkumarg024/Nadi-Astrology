@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import {
   MapPin,
@@ -17,7 +19,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function LocationTravel() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   return (
     <section id="contact" className="relative py-20 sm:py-28 bg-[#140306] text-white border-b-2 border-templeGold/50 overflow-hidden">
@@ -26,7 +28,7 @@ export default function LocationTravel() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-templeGold text-templeGold-bright text-xs font-black uppercase tracking-widest mb-3 shadow-lg">
             <Sparkles className="w-3.5 h-3.5 text-sacredSaffron fill-current" />
-            <span>{isEn ? "Visit Sacred Vaitheeswarankoil" : "புனித ஸ்தலத்திற்கு வருகை"}</span>
+            <span>{localizedText(language, "Visit Sacred Vaitheeswarankoil", "புனித ஸ்தலத்திற்கு வருகை")}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-white">
@@ -48,9 +50,7 @@ export default function LocationTravel() {
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-templeGold to-sacredSaffron mx-auto mt-4 rounded-full" />
           <p className="mt-4 text-warmIvory-100 text-xs sm:text-sm md:text-base font-sans max-w-2xl mx-auto">
-            {isEn
-              ? "Situated directly adjacent to the sacred Sri Vaidyanatha Swamy Temple at North Madavilagam, Vaitheeswarankoil."
-              : "வைத்தீஸ்வரன்கோயில் ஸ்ரீ வைத்தியநாத சுவாமி திருக்கோயில் வடக்கு மடவிளாகத்தில் அமைந்துள்ள எங்கள் தலைமை நிலையம்."}
+            {localizedText(language, "Situated directly adjacent to the sacred Sri Vaidyanatha Swamy Temple at North Madavilagam, Vaitheeswarankoil.", "வைத்தீஸ்வரன்கோயில் ஸ்ரீ வைத்தியநாத சுவாமி திருக்கோயில் வடக்கு மடவிளாகத்தில் அமைந்துள்ள எங்கள் தலைமை நிலையம்.")}
           </p>
         </div>
 
@@ -60,10 +60,10 @@ export default function LocationTravel() {
             <div className="p-6 sm:p-8 rounded-3xl bg-[#1E0508]/95 border-2 border-templeGold/70 shadow-2xl space-y-5">
               <div>
                 <span className="text-xs uppercase tracking-widest text-templeGold-bright font-black">
-                  {isEn ? "Headquarters & Temple Sanctuary" : "தலைமை நிலையம்"}
+                  {localizedText(language, "Headquarters & Temple Sanctuary", "தலைமை நிலையம்")}
                 </span>
                 <h3 className="font-display text-2xl font-black text-white mt-1">
-                  {isEn ? CLIENT_DATA.centerNameEn : CLIENT_DATA.centerNameTa}
+                  {localizedText(language, CLIENT_DATA.centerNameEn, CLIENT_DATA.centerNameTa)}
                 </h3>
                 <p className="text-xs sm:text-sm text-sacredSaffron-light font-bold mt-0.5">
                   Chief Astrologer: Sri Ganesh Raja (Nadi Jothidar)
@@ -75,10 +75,10 @@ export default function LocationTravel() {
                   <MapPin className="w-5 h-5 text-templeGold-bright shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-white block font-bold mb-0.5">
-                      {isEn ? "Sacred Address:" : "முகவரி:"}
+                      {localizedText(language, "Sacred Address:", "முகவரி:")}
                     </strong>
                     <p className="leading-relaxed">
-                      {isEn ? CLIENT_DATA.addressEn : CLIENT_DATA.addressTa}
+                      {localizedText(language, CLIENT_DATA.addressEn, CLIENT_DATA.addressTa)}
                     </p>
                   </div>
                 </div>
@@ -87,7 +87,7 @@ export default function LocationTravel() {
                   <Phone className="w-5 h-5 text-templeGold-bright shrink-0" />
                   <div>
                     <strong className="text-white block font-bold mb-0.5">
-                      {isEn ? "Direct Helpline:" : "தொலைபேசி:"}
+                      {localizedText(language, "Direct Helpline:", "தொலைபேசி:")}
                     </strong>
                     <div className="flex flex-wrap gap-2 text-templeGold-bright font-bold">
                       <a href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`} className="hover:underline">
@@ -105,7 +105,7 @@ export default function LocationTravel() {
                   <Mail className="w-5 h-5 text-templeGold-bright shrink-0" />
                   <div>
                     <strong className="text-white block font-bold mb-0.5">
-                      {isEn ? "Official Email:" : "மின்னஞ்சல்:"}
+                      {localizedText(language, "Official Email:", "மின்னஞ்சல்:")}
                     </strong>
                     <a href={`mailto:${CLIENT_DATA.email}`} className="text-warmIvory-100 hover:text-templeGold-bright underline font-semibold">
                       {CLIENT_DATA.email}
@@ -117,9 +117,9 @@ export default function LocationTravel() {
                   <Clock className="w-5 h-5 text-templeGold-bright shrink-0" />
                   <div>
                     <strong className="text-white block font-bold mb-0.5">
-                      {isEn ? "Consultation Timings:" : "நேரம்:"}
+                      {localizedText(language, "Consultation Timings:", "நேரம்:")}
                     </strong>
-                    <p>{isEn ? "7:00 AM – 8:30 PM (All 7 Days Open)" : "காலை 7:00 – இரவு 8:30 வரை (7 நாட்களும்)"}</p>
+                    <p>{localizedText(language, "7:00 AM – 8:30 PM (All 7 Days Open)", "காலை 7:00 – இரவு 8:30 வரை (7 நாட்களும்)")}</p>
                   </div>
                 </div>
               </div>

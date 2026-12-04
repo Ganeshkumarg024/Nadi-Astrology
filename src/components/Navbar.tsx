@@ -1,18 +1,20 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone, Globe, Menu, X, ArrowRight } from "lucide-react";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage, SUPPORTED_LANGUAGES } from "../context/LanguageContext";
 import { CLIENT_DATA } from "../data/translations";
 
 export default function Navbar() {
-  const { language, toggleLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const navLinks = [
     { href: "/", labelEn: "Home", labelTa: "முகப்பு" },
@@ -33,7 +35,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 text-[11px] sm:text-xs">
             <span className="text-[#D99A32] text-sm">🪷</span>
             <span className="font-medium text-[#F2DFC0] whitespace-nowrap">
-              {isEn ? "Ancient Wisdom • Timeless Guidance" : "பழங்கால ஞானம் • காலத்தால் அழியாத வழிகாட்டுதல்"}
+              {localizedText(language, "Ancient Wisdom • Timeless Guidance", "பழங்கால ஞானம் • காலத்தால் அழியாத வழிகாட்டுதல்")}
             </span>
             <span className="hidden lg:inline text-[#D99A32]/50">•</span>
             <span className="hidden lg:inline text-[#FFF5E6]/80 text-[11px]">
@@ -54,7 +56,7 @@ export default function Navbar() {
               href="/online-reading"
               className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#D99A32] text-[#4B101D] text-[11px] font-bold hover:bg-[#EBB152] transition-colors shadow-sm"
             >
-              <span>{isEn ? "Book Consultation" : "ஜோதிடம் பதிவு"}</span>
+              <span>{localizedText(language, "Book Consultation", "ஜோதிடம் பதிவு")}</span>
               <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
@@ -72,10 +74,10 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col min-w-0">
               <span className="font-heading text-base sm:text-xl font-bold tracking-tight text-[#4B101D] leading-tight group-hover:text-[#D99A32] transition-colors truncate">
-                {isEn ? "Nadi Astrology" : "ஸ்ரீ அகத்திய மகா சிவ நாடி"}
+                {localizedText(language, "Nadi Astrology", "ஸ்ரீ அகத்திய மகா சிவ நாடி")}
               </span>
               <span className="hidden sm:block text-[10px] sm:text-[11px] text-[#6B4535] uppercase tracking-wider font-semibold truncate">
-                {isEn ? "Know Your Destiny" : "நாடி ஜோதிட நிலையம்"}
+                {localizedText(language, "Know Your Destiny", "நாடி ஜோதிட நிலையம்")}
               </span>
             </div>
           </Link>
@@ -93,7 +95,7 @@ export default function Navbar() {
                   aria-current={isActive ? "page" : undefined}
                   className={`site-nav-link group/nav relative py-1 ${isActive ? "is-active" : ""}`}
                 >
-                  <span>{isEn ? link.labelEn : link.labelTa}</span>
+                  <span>{localizedText(language, link.labelEn, link.labelTa)}</span>
                   <span aria-hidden="true" className="site-nav-link__underline" />
                 </Link>
               );
@@ -102,28 +104,25 @@ export default function Navbar() {
 
           {/* Language Switcher */}
           <div className="hidden lg:flex items-center shrink-0">
-            {/* Language Toggle Pill */}
-            <button
-              onClick={toggleLanguage}
-              type="button"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D99A32]/60 bg-white hover:bg-[#F2DFC0]/40 text-xs font-bold text-[#4B101D] transition-colors"
-              title={isEn ? "Switch to Tamil (தமிழ்)" : "Switch to English"}
-            >
+            <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D99A32]/60 bg-white hover:bg-[#F2DFC0]/40 text-xs font-bold text-[#4B101D] transition-colors">
               <Globe className="w-3.5 h-3.5 text-[#D99A32]" />
-              <span>{isEn ? "தமிழ்" : "English"}</span>
-            </button>
+              <span className="sr-only">Language</span>
+              <select aria-label="Language" value={language} onChange={(event) => setLanguage(event.target.value as typeof language)} className="max-w-[100px] bg-transparent outline-none cursor-pointer">
+                {SUPPORTED_LANGUAGES.map(({ code, nativeName }) => <option key={code} value={code}>{nativeName}</option>)}
+              </select>
+            </label>
 
           </div>
 
           {/* Mobile Menu & Language Toggle */}
           <div className="flex lg:hidden items-center gap-2">
-            <button
-              onClick={toggleLanguage}
-              type="button"
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#D99A32] bg-white text-[11px] font-bold text-[#4B101D]"
-            >
-              <span>{isEn ? "தமிழ்" : "EN"}</span>
-            </button>
+            <label className="flex items-center gap-1 px-2 py-1.5 rounded-full border border-[#D99A32] bg-white text-[11px] font-bold text-[#4B101D]">
+              <Globe className="w-3 h-3 text-[#D99A32]" />
+              <span className="sr-only">Language</span>
+              <select aria-label="Language" value={language} onChange={(event) => setLanguage(event.target.value as typeof language)} className="max-w-[66px] bg-transparent outline-none cursor-pointer">
+                {SUPPORTED_LANGUAGES.map(({ code, nativeName }) => <option key={code} value={code}>{nativeName}</option>)}
+              </select>
+            </label>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-[#4B101D] hover:bg-[#F2DFC0]/50 focus:outline-none"
@@ -153,7 +152,7 @@ export default function Navbar() {
                       : "text-[#6B4535] hover:text-[#4B101D] hover:bg-white"
                   }`}
                 >
-                  {isEn ? link.labelEn : link.labelTa}
+                  {localizedText(language, link.labelEn, link.labelTa)}
                 </Link>
               );
             })}
@@ -163,7 +162,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="btn-primary-burgundy w-full text-center py-2.5 px-4 block text-xs uppercase tracking-wider font-bold"
               >
-                {isEn ? "Book Consultation" : "நாடி ஜோதிடம் பார்க்க"}
+                {localizedText(language, "Book Consultation", "நாடி ஜோதிடம் பார்க்க")}
               </Link>
             </div>
           </div>

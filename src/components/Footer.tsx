@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function Footer() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   return (
     <footer className="bg-[#321019] text-[#FFF5E6] font-body border-t border-[#D99A32]/30 relative overflow-hidden">
@@ -38,18 +40,16 @@ export default function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="font-heading text-lg font-bold text-[#FFF5E6]">
-                  {isEn ? "Nadi Astrology" : "ஸ்ரீ அகத்திய மகா சிவ நாடி"}
+                  {localizedText(language, "Nadi Astrology", "ஸ்ரீ அகத்திய மகா சிவ நாடி")}
                 </span>
                 <span className="text-[10px] text-[#D99A32] uppercase tracking-wider font-semibold">
-                  {isEn ? "Know Your Destiny" : "நாடி ஜோதிட நிலையம்"}
+                  {localizedText(language, "Know Your Destiny", "நாடி ஜோதிட நிலையம்")}
                 </span>
               </div>
             </Link>
 
             <p className="text-xs text-[#F2DFC0]/80 leading-relaxed max-w-sm">
-              {isEn
-                ? "Preserving authentic palm-leaf manuscripts inscribed by Sage Agathiyar in Vaitheeswarankoil. Providing worldwide personal audio, video, and in-person consultations."
-                : "அகத்தியர் பெருமான் அருளிய ஞான ஓலைச்சுவடிகளை போற்றிப் பாதுகாத்து, உலக மக்களுக்கு வழிகாட்டும் உன்னத ஆன்மீக பீடம்."}
+              {localizedText(language, "Preserving authentic palm-leaf manuscripts inscribed by Sage Agathiyar in Vaitheeswarankoil. Providing worldwide personal audio, video, and in-person consultations.", "அகத்தியர் பெருமான் அருளிய ஞான ஓலைச்சுவடிகளை போற்றிப் பாதுகாத்து, உலக மக்களுக்கு வழிகாட்டும் உன்னத ஆன்மீக பீடம்.")}
             </p>
 
             {/* Social Icons */}
@@ -96,37 +96,37 @@ export default function Footer() {
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="font-heading text-sm font-bold text-[#D99A32] uppercase tracking-wider">
-              {isEn ? "Quick Links" : "பக்கங்கள்"}
+              {localizedText(language, "Quick Links", "பக்கங்கள்")}
             </h4>
             <ul className="space-y-2 text-xs text-[#F2DFC0]/90">
               <li>
                 <Link href="/" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Home" : "முகப்பு"}
+                  {localizedText(language, "Home", "முகப்பு")}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "About Us" : "எங்களை பற்றி"}
+                  {localizedText(language, "About Us", "எங்களை பற்றி")}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Services" : "சேவைகள்"}
+                  {localizedText(language, "Services", "சேவைகள்")}
                 </Link>
               </li>
               <li>
                 <Link href="/12-kandams" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "12 Kandams" : "12 காண்டங்கள்"}
+                  {localizedText(language, "12 Kandams", "12 காண்டங்கள்")}
                 </Link>
               </li>
               <li>
                 <Link href="/online-reading" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Online Reading" : "ஆன்லைன் நாடி"}
+                  {localizedText(language, "Online Reading", "ஆன்லைன் நாடி")}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Contact" : "தொடர்பு"}
+                  {localizedText(language, "Contact", "தொடர்பு")}
                 </Link>
               </li>
             </ul>
@@ -135,32 +135,32 @@ export default function Footer() {
           {/* Column 3: Our Services */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-heading text-sm font-bold text-[#D99A32] uppercase tracking-wider">
-              {isEn ? "Our Services" : "எங்கள் சேவைகள்"}
+              {localizedText(language, "Our Services", "எங்கள் சேவைகள்")}
             </h4>
             <ul className="space-y-2 text-xs text-[#F2DFC0]/90">
               <li>
                 <Link href="/12-kandams" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Nadi Reading (Olai Chuvadi)" : "ஓலைச்சுவடி வாசிப்பு"}
+                  {localizedText(language, "Nadi Reading (Olai Chuvadi)", "ஓலைச்சுவடி வாசிப்பு")}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Kundli & Horoscope Analysis" : "ஜாதக கணிப்பு"}
+                  {localizedText(language, "Kundli & Horoscope Analysis", "ஜாதக கணிப்பு")}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Career & Business Nadi" : "தொழில் & உத்தியோகம்"}
+                  {localizedText(language, "Career & Business Nadi", "தொழில் & உத்தியோகம்")}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Marriage & Compatibility" : "திருமண பொருத்தம்"}
+                  {localizedText(language, "Marriage & Compatibility", "திருமண பொருத்தம்")}
                 </Link>
               </li>
               <li>
                 <Link href="/12-kandams" className="hover:text-[#D99A32] transition-colors">
-                  {isEn ? "Shanthi Kandam (Remedies)" : "சாந்தி காண்ட பரிகாரம்"}
+                  {localizedText(language, "Shanthi Kandam (Remedies)", "சாந்தி காண்ட பரிகாரம்")}
                 </Link>
               </li>
             </ul>
@@ -169,7 +169,7 @@ export default function Footer() {
           {/* Column 4: Contact Details */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-heading text-sm font-bold text-[#D99A32] uppercase tracking-wider">
-              {isEn ? "Contact Us" : "முகவரி & தொடர்பு"}
+              {localizedText(language, "Contact Us", "முகவரி & தொடர்பு")}
             </h4>
             
             <div className="space-y-2.5 text-xs text-[#F2DFC0]/90">

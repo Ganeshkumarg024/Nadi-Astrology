@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
@@ -7,7 +9,7 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function TestimonialsSection() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
   const [reviewStart, setReviewStart] = useState(0);
 
   const reviews = [
@@ -50,11 +52,11 @@ export default function TestimonialsSection() {
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
-            {isEn ? "What Our Clients Say" : "பக்தர்களின் நற்சான்றுகள்"}
+            {localizedText(language, "What Our Clients Say", "பக்தர்களின் நற்சான்றுகள்")}
           </h2>
           
           <p className="mt-2 text-sm sm:text-base text-[#6B4535]">
-            {isEn ? "Real Stories. Real Guidance." : "உண்மையான பக்தர்களின் வாழ்க்கை அனுபவங்கள்"}
+            {localizedText(language, "Real Stories. Real Guidance.", "உண்மையான பக்தர்களின் வாழ்க்கை அனுபவங்கள்")}
           </p>
         </div>
 
@@ -84,7 +86,7 @@ export default function TestimonialsSection() {
                 <div>
                   {/* Quote */}
                   <p className="text-xs sm:text-sm text-[#6B4535] leading-relaxed italic mb-6">
-                    "{isEn ? item.quoteEn : item.quoteTa}"
+                    "{localizedText(language, item.quoteEn, item.quoteTa)}"
                   </p>
                 </div>
 

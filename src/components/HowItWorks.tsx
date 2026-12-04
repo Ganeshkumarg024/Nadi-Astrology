@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import { Sparkles, Fingerprint, Search, ScrollText, BookOpenCheck, ArrowRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -7,7 +9,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function HowItWorks() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const steps = [
     {
@@ -60,7 +62,7 @@ export default function HowItWorks() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#21080F] text-[#E8C77E] text-xs font-black uppercase tracking-widest mb-3 shadow-md border border-[#D6A64C]">
             <Sparkles className="w-3.5 h-3.5 fill-current" />
-            <span>{isEn ? "The Ancient Scientific Method" : "சுவடி கண்டறியும் 4 புனித நிலைகள்"}</span>
+            <span>{localizedText(language, "The Ancient Scientific Method", "சுவடி கண்டறியும் 4 புனித நிலைகள்")}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#21080F]">
@@ -76,9 +78,7 @@ export default function HowItWorks() {
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-[#D6A64C] to-[#B85C36] mx-auto mt-4 rounded-full" />
           <p className="mt-4 text-[#3B1018]/85 text-xs sm:text-sm md:text-base font-sans max-w-2xl mx-auto leading-relaxed">
-            {isEn
-              ? "From your unique thumb impression to locating Sage Agathiyar's exact palm leaf recorded for your soul thousands of years ago."
-              : "உங்கள் விரல் ரேகையிலிருந்து உங்களுக்கே உரித்தான புனித ஓலைச்சுவடியை கண்டறியும் 4 எளிய நிலைகள்."}
+            {localizedText(language, "From your unique thumb impression to locating Sage Agathiyar's exact palm leaf recorded for your soul thousands of years ago.", "உங்கள் விரல் ரேகையிலிருந்து உங்களுக்கே உரித்தான புனித ஓலைச்சுவடியை கண்டறியும் 4 எளிய நிலைகள்.")}
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export default function HowItWorks() {
         <div className="max-w-4xl mx-auto mb-14 p-6 sm:p-8 rounded-3xl bg-[#F8F0DF] border-2 border-[#D6A64C]/80 shadow-xl">
           <div className="text-center mb-5">
             <span className="text-xs font-black uppercase tracking-widest text-[#B85C36]">
-              {isEn ? "Universal Vedic Thumbprint Rule" : "அகத்திய நாடி பெருவிரல் ரேகை நியதி"}
+              {localizedText(language, "Universal Vedic Thumbprint Rule", "அகத்திய நாடி பெருவிரல் ரேகை நியதி")}
             </span>
           </div>
 
@@ -98,13 +98,13 @@ export default function HowItWorks() {
               </div>
               <div>
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#B85C36] block">
-                  {isEn ? "For Men / ஆண்களுக்கு" : "ஆண்களுக்கு"}
+                  {localizedText(language, "For Men / ஆண்களுக்கு", "ஆண்களுக்கு")}
                 </span>
                 <h4 className="text-base sm:text-lg font-black text-[#21080F]">
-                  {isEn ? "RIGHT Thumb Impression" : "வலது கை பெருவிரல் ரேகை"}
+                  {localizedText(language, "RIGHT Thumb Impression", "வலது கை பெருவிரல் ரேகை")}
                 </h4>
                 <p className="text-xs text-[#3B1018]/80 mt-0.5">
-                  {isEn ? "Solar Energy (Surya Nadi / பிங்கலை)" : "சூரிய நாடி தத்துவத்தை குறிக்கிறது"}
+                  {localizedText(language, "Solar Energy (Surya Nadi / பிங்கலை)", "சூரிய நாடி தத்துவத்தை குறிக்கிறது")}
                 </p>
               </div>
             </div>
@@ -116,13 +116,13 @@ export default function HowItWorks() {
               </div>
               <div>
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#B85C36] block">
-                  {isEn ? "For Women / பெண்களுக்கு" : "பெண்களுக்கு"}
+                  {localizedText(language, "For Women / பெண்களுக்கு", "பெண்களுக்கு")}
                 </span>
                 <h4 className="text-base sm:text-lg font-black text-[#21080F]">
-                  {isEn ? "LEFT Thumb Impression" : "இடது கை பெருவிரல் ரேகை"}
+                  {localizedText(language, "LEFT Thumb Impression", "இடது கை பெருவிரல் ரேகை")}
                 </h4>
                 <p className="text-xs text-[#3B1018]/80 mt-0.5">
-                  {isEn ? "Lunar Energy (Chandra Nadi / இடகலை)" : "சந்திர நாடி தத்துவத்தை குறிக்கிறது"}
+                  {localizedText(language, "Lunar Energy (Chandra Nadi / இடகலை)", "சந்திர நாடி தத்துவத்தை குறிக்கிறது")}
                 </p>
               </div>
             </div>
@@ -154,21 +154,21 @@ export default function HowItWorks() {
                     </div>
 
                     <span className="text-[10px] font-black uppercase tracking-wider text-[#B85C36] block mb-1">
-                      {isEn ? item.badgeEn : item.badgeTa}
+                      {localizedText(language, item.badgeEn, item.badgeTa)}
                     </span>
 
                     <h3 className="font-display text-lg sm:text-xl font-bold text-[#21080F] leading-snug mb-3">
-                      {isEn ? item.titleEn : item.titleTa}
+                      {localizedText(language, item.titleEn, item.titleTa)}
                     </h3>
 
                     <p className="text-xs sm:text-sm text-[#3B1018]/85 leading-relaxed font-sans">
-                      {isEn ? item.descEn : item.descTa}
+                      {localizedText(language, item.descEn, item.descTa)}
                     </p>
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-[#D6A64C]/30 flex items-center justify-between">
                     <span className="text-[11px] font-bold text-[#B85C36]">
-                      {isEn ? `Step ${index + 1} of 4` : `நிலை ${index + 1} / 4`}
+                      {localizedText(language, `Step ${index + 1} of 4`, `நிலை ${index + 1} / 4`)}
                     </span>
                     <span className="w-2 h-2 rounded-full bg-[#D6A64C]" />
                   </div>
@@ -188,7 +188,7 @@ export default function HowItWorks() {
             rel="noopener noreferrer"
             className="luxury-gold-btn inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-xs sm:text-sm uppercase tracking-wider font-black shadow-xl"
           >
-            <span>{isEn ? "Submit Your Thumbprint on WhatsApp" : "உங்கள் கைரேகையை வாட்ஸ்அப்பில் அனுப்புக"}</span>
+            <span>{localizedText(language, "Submit Your Thumbprint on WhatsApp", "உங்கள் கைரேகையை வாட்ஸ்அப்பில் அனுப்புக")}</span>
             <ArrowRight className="w-4 h-4 text-[#21080F]" />
           </a>
         </div>

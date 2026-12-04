@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,24 +11,24 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function AstrologersShowcase() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const astrologers = [
     {
-      name: isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா",
-      role: isEn ? "Chief Nadi Astrologer" : "தலைமை நாடி ஜோதிடர்",
+      name: localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா"),
+      role: localizedText(language, "Chief Nadi Astrologer", "தலைமை நாடி ஜோதிடர்"),
       image: "/images/astrologers/sri-ganesh-raja-manuscript.png",
       rating: "4.9",
-      reviews: isEn ? "2k+ reviews" : "2,000+ பக்தர்கள்",
+      reviews: localizedText(language, "2k+ reviews", "2,000+ பக்தர்கள்"),
       descEn: "4th generation hereditary palm-leaf reader deciphering Sage Agathiyar's divine verses directly.",
       descTa: "அகத்தியரின் மூல ஓலைச்சுவடிகளை நேரடியாக வாசித்து பலன் கூறும் 4-ஆம் தலைமுறை தலைமை ஜோதிடர்.",
     },
     {
-      name: isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா",
-      role: isEn ? "Senior Grantha Scholar" : "முதுநிலை சுவடி பண்டிதர்",
+      name: localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா"),
+      role: localizedText(language, "Senior Grantha Scholar", "முதுநிலை சுவடி பண்டிதர்"),
       image: "/images/astrologers/sri-ganesh-raja-senior-scholar.jpg",
       rating: "4.9",
-      reviews: isEn ? "1k+ reviews" : "1,000+ பக்தர்கள்",
+      reviews: localizedText(language, "1k+ reviews", "1,000+ பக்தர்கள்"),
       descEn: "Master of 108 thumbprint classifications and Vaitheeswarankoil Shanthi Kandam pariharam rituals.",
       descTa: "108 பெருவிரல் கைரேகை சாஸ்திர நிபுணர் மற்றும் வைத்தீஸ்வரன்கோயில் பரிகார குரு.",
     },
@@ -53,13 +55,11 @@ export default function AstrologersShowcase() {
           {/* Left Column: Heading, Description & Button with Temple Backdrop */}
           <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#4B101D] leading-tight">
-              {isEn ? "Meet Our Astrologers" : "எங்கள் தலைமை ஜோதிடர்கள்"}
+              {localizedText(language, "Meet Our Astrologers", "எங்கள் தலைமை ஜோதிடர்கள்")}
             </h2>
 
             <p className="text-sm sm:text-base text-[#6B4535] leading-relaxed">
-              {isEn
-                ? "Our team of experienced Nadi Astrologers brings you trusted guidance, blending ancient wisdom with modern understanding."
-                : "தலைமுறை தலைமுறையாக போற்றிப் பாதுகாக்கப்படும் அகத்தியரின் ஓலைச்சுவடிகளை வாசித்து, உங்கள் வாழ்க்கைக்கு நல்வழி காட்டும் அனுபவமிக்க ஜோதிடர்கள்."}
+              {localizedText(language, "Our team of experienced Nadi Astrologers brings you trusted guidance, blending ancient wisdom with modern understanding.", "தலைமுறை தலைமுறையாக போற்றிப் பாதுகாக்கப்படும் அகத்தியரின் ஓலைச்சுவடிகளை வாசித்து, உங்கள் வாழ்க்கைக்கு நல்வழி காட்டும் அனுபவமிக்க ஜோதிடர்கள்.")}
             </p>
 
             <div className="pt-2">
@@ -67,7 +67,7 @@ export default function AstrologersShowcase() {
                 href="/about"
                 className="btn-primary-burgundy inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-wider font-bold shadow-md"
               >
-                <span>{isEn ? "Know More" : "மேலும் அறிய"}</span>
+                <span>{localizedText(language, "Know More", "மேலும் அறிய")}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -102,7 +102,7 @@ export default function AstrologersShowcase() {
                   </p>
 
                   <p className="text-xs text-[#6B4535] leading-relaxed line-clamp-2">
-                    {isEn ? astrologer.descEn : astrologer.descTa}
+                    {localizedText(language, astrologer.descEn, astrologer.descTa)}
                   </p>
 
                   {/* Rating Stars from Reference */}
@@ -127,7 +127,7 @@ export default function AstrologersShowcase() {
                       className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-[#D99A32] bg-[#FFF5E6] hover:bg-[#D99A32] hover:text-white text-[#4B101D] text-xs font-bold transition-all shadow-sm"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
-                      <span>{isEn ? "WhatsApp Consultation" : "வாட்ஸ்அப்பில் பேச"}</span>
+                      <span>{localizedText(language, "WhatsApp Consultation", "வாட்ஸ்அப்பில் பேச")}</span>
                     </a>
                   </div>
                 </div>

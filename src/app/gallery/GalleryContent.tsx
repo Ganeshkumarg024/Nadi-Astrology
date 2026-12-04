@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import { Camera, Eye, X } from "lucide-react";
@@ -9,7 +11,7 @@ import PageHero from "../../components/PageHero";
 
 export default function GalleryContent() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [lightboxItem, setLightboxItem] = useState<{
@@ -49,25 +51,13 @@ export default function GalleryContent() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
             <Camera className="w-3.5 h-3.5 fill-current" />
-            <span>{isEn ? "Sanctum Gallery" : "புகைப்பட கேலரி"}</span>
+            <span>{localizedText(language, "Sanctum Gallery", "புகைப்பட கேலரி")}</span>
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#FFF5E6] drop-shadow-md">
-            {isEn ? (
-              <>
-                Sanctum, Manuscripts & <br />
-                <span className="text-[#D99A32]">Lineage Gallery</span>
-              </>
-            ) : (
-              <>
-                சன்னதி, ஓலைச்சுவடிகள் & <br />
-                <span className="text-[#D99A32]">புகைப்பட கேலரி</span>
-              </>
-            )}
+            {localizedText(language, "Sanctum, Manuscripts & Lineage Gallery", "சன்னதி, ஓலைச்சுவடிகள் & புகைப்பட கேலரி")}
           </h1>
           <p className="mt-4 text-[#F2DFC0] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            {isEn
-              ? "Photographic glimpse into our North Madavilagam library, ancestral palm leaves, and sacred pujas."
-              : "வடக்கு மடவிளாக நூலகம், மூல ஓலைச்சுவடிகள் மற்றும் பாரம்பரிய சுவடி வாசிப்பின் புகைப்படங்கள்."}
+            {localizedText(language, "Photographic glimpse into our North Madavilagam library, ancestral palm leaves, and sacred pujas.", "வடக்கு மடவிளாக நூலகம், மூல ஓலைச்சுவடிகள் மற்றும் பாரம்பரிய சுவடி வாசிப்பின் புகைப்படங்கள்.")}
           </p>
         </div>
       </section>
@@ -75,15 +65,13 @@ export default function GalleryContent() {
       <section className="bg-[#FFF9EF] py-8 sm:py-10 border-b border-[#D99A32]/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B56D16]">
-            {isEn ? "A living palm-leaf tradition" : "வாழும் ஓலைச்சுவடி மரபு"}
+            {localizedText(language, "A living palm-leaf tradition", "வாழும் ஓலைச்சுவடி மரபு")}
           </p>
           <h2 className="mt-2 font-heading text-2xl sm:text-3xl font-bold text-[#4B101D]">
-            {isEn ? "What is Nadi Jothidam?" : "நாடி ஜோதிடம் என்றால் என்ன?"}
+            {localizedText(language, "What is Nadi Jothidam?", "நாடி ஜோதிடம் என்றால் என்ன?")}
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#6B4535]">
-            {isEn
-              ? "Nadi Jothidam is a traditional form of Tamil astrology associated with palm-leaf manuscripts attributed to sages. At our center, a reader helps seekers look for a matching leaf using their thumb impression, then explains the verses and available guidance in a personal consultation."
-              : "நாடி ஜோதிடம் என்பது முனிவர்களால் எழுதப்பட்டதாகக் கருதப்படும் ஓலைச்சுவடிகளுடன் தொடர்புடைய பாரம்பரியத் தமிழ் ஜோதிட முறையாகும். எங்கள் நிலையத்தில், கைரேகையின் அடிப்படையில் பொருந்தும் சுவடியைத் தேடி, அதிலுள்ள பாடல்களையும் வழிகாட்டுதலையும் தனிப்பட்ட ஆலோசனையில் விளக்குகிறோம்."}
+            {localizedText(language, "Nadi Jothidam is a traditional form of Tamil astrology associated with palm-leaf manuscripts attributed to sages. At our center, a reader helps seekers look for a matching leaf using their thumb impression, then explains the verses and available guidance in a personal consultation.", "நாடி ஜோதிடம் என்பது முனிவர்களால் எழுதப்பட்டதாகக் கருதப்படும் ஓலைச்சுவடிகளுடன் தொடர்புடைய பாரம்பரியத் தமிழ் ஜோதிட முறையாகும். எங்கள் நிலையத்தில், கைரேகையின் அடிப்படையில் பொருந்தும் சுவடியைத் தேடி, அதிலுள்ள பாடல்களையும் வழிகாட்டுதலையும் தனிப்பட்ட ஆலோசனையில் விளக்குகிறோம்.")}
           </p>
         </div>
       </section>
@@ -101,7 +89,7 @@ export default function GalleryContent() {
                   : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
               }`}
             >
-              {isEn ? cat.labelEn : cat.labelTa}
+              {localizedText(language, cat.labelEn, cat.labelTa)}
             </button>
           ))}
         </div>
@@ -116,8 +104,8 @@ export default function GalleryContent() {
               onClick={() =>
                 setLightboxItem({
                   image: item.image,
-                  title: isEn ? item.titleEn : item.titleTa,
-                  desc: isEn ? item.descEn : item.descTa,
+                  title: localizedText(language, item.titleEn, item.titleTa),
+                  desc: localizedText(language, item.descEn, item.descTa),
                 })
               }
               className="card-ivory overflow-hidden bg-white cursor-pointer group hover:-translate-y-1.5 transition-all shadow-sm"
@@ -136,10 +124,10 @@ export default function GalleryContent() {
               </div>
               <div className="p-4 text-center">
                 <h3 className="font-heading text-base font-bold text-[#4B101D]">
-                  {isEn ? item.titleEn : item.titleTa}
+                  {localizedText(language, item.titleEn, item.titleTa)}
                 </h3>
                 <p className="text-xs text-[#6B4535] mt-1 line-clamp-1">
-                  {isEn ? item.descEn : item.descTa}
+                  {localizedText(language, item.descEn, item.descTa)}
                 </p>
               </div>
             </div>

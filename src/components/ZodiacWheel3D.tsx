@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import { Sparkles, Compass, Pause, Play, ChevronRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -11,7 +13,7 @@ interface ZodiacWheel3DProps {
 
 export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DProps) {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [selectedSign, setSelectedSign] = useState<number>(1);
   const [isRotating, setIsRotating] = useState<boolean>(true);
@@ -108,7 +110,7 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
                           : "bg-black/80 text-warmIvory-100 border-templeGold/40 group-hover:border-templeGold"
                       }`}
                     >
-                      {isEn ? sign.nameEn : sign.nameTa}
+                      {localizedText(language, sign.nameEn, sign.nameTa)}
                     </span>
                   </button>
                 );
@@ -118,7 +120,7 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
               <div className="absolute inset-[32%] rounded-full bg-gradient-to-br from-templeMaroon-dark via-[#350A12] to-black border-4 border-templeGold-bright flex flex-col items-center justify-center p-3 text-center shadow-2xl z-10">
                 <span className="font-display text-2xl sm:text-3xl text-templeGold-bright font-black">ௐ</span>
                 <span className="text-[10px] sm:text-xs font-black text-warmIvory-50 uppercase tracking-widest mt-1">
-                  {isEn ? "Agathiya Nadi" : "அகத்திய நாடி"}
+                  {localizedText(language, "Agathiya Nadi", "அகத்திய நாடி")}
                 </span>
                 <span className="text-[9px] text-templeGold-light font-serif">
                   12 Rasi Mandalam
@@ -157,7 +159,7 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-sacredSaffron-bright animate-pulse" />
                 <span className="text-xs font-black uppercase tracking-wider text-templeGold-bright">
-                  {isEn ? "Vedic Astrology Rasi Details" : "ராசி பலன் & விபரம்"}
+                  {localizedText(language, "Vedic Astrology Rasi Details", "ராசி பலன் & விபரம்")}
                 </span>
               </div>
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-templeMaroon text-templeGold-bright border border-templeGold">
@@ -175,10 +177,10 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
                   {activeSign.sanskrit} Rasi
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                  {isEn ? activeSign.nameEn : activeSign.nameTa}
+                  {localizedText(language, activeSign.nameEn, activeSign.nameTa)}
                 </h3>
                 <p className="text-xs font-bold text-warmIvory-200">
-                  {isEn ? `Tamil: ${activeSign.nameTa}` : `ஆங்கிலத்தில்: ${activeSign.nameEn}`}
+                  {localizedText(language, `Tamil: ${activeSign.nameTa}`, `ஆங்கிலத்தில்: ${activeSign.nameEn}`)}
                 </p>
               </div>
             </div>
@@ -187,19 +189,19 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
             <div className="mt-6 grid grid-cols-2 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-black/50 border border-templeGold/40">
                 <span className="text-[10px] font-bold text-warmIvory-200 uppercase block">
-                  {isEn ? "Ruling Planet (Lord)" : "ராசி அதிபதி (கிரகம்)"}
+                  {localizedText(language, "Ruling Planet (Lord)", "ராசி அதிபதி (கிரகம்)")}
                 </span>
                 <p className="text-xs font-extrabold text-templeGold-bright mt-0.5">
-                  {isEn ? activeSign.lordEn : activeSign.lordTa}
+                  {localizedText(language, activeSign.lordEn, activeSign.lordTa)}
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-black/50 border border-templeGold/40">
                 <span className="text-[10px] font-bold text-warmIvory-200 uppercase block">
-                  {isEn ? "Elemental Force" : "பஞ்ச பூத தத்துவம்"}
+                  {localizedText(language, "Elemental Force", "பஞ்ச பூத தத்துவம்")}
                 </span>
                 <p className="text-xs font-extrabold text-sacredSaffron-light mt-0.5">
-                  {isEn ? activeSign.elementEn : activeSign.elementTa}
+                  {localizedText(language, activeSign.elementEn, activeSign.elementTa)}
                 </p>
               </div>
             </div>
@@ -207,15 +209,15 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
             {/* Soul Characteristics */}
             <div className="mt-4 p-4 rounded-xl bg-black/40 border border-templeGold/30 text-xs sm:text-sm font-sans text-warmIvory-100 leading-relaxed">
               <p className="font-bold text-templeGold-bright mb-1">
-                {isEn ? "Sage Agathiyar's Insight:" : "அகத்தியர் அருளிய குணாதிசயம்:"}
+                {localizedText(language, "Sage Agathiyar's Insight:", "அகத்தியர் அருளிய குணாதிசயம்:")}
               </p>
-              <p>{isEn ? activeSign.descEn : activeSign.descTa}</p>
+              <p>{localizedText(language, activeSign.descEn, activeSign.descTa)}</p>
             </div>
 
             {/* Quick Action */}
             <div className="mt-6 pt-4 border-t border-templeGold/40 flex items-center justify-between">
               <span className="text-[11px] text-warmIvory-200 font-medium">
-                {isEn ? "Find your Palm Leaf for this Rasi" : "இந்த ராசிக்கான சுவடியை அறிய"}
+                {localizedText(language, "Find your Palm Leaf for this Rasi", "இந்த ராசிக்கான சுவடியை அறிய")}
               </span>
               <a
                 href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encodeURIComponent(
@@ -226,7 +228,7 @@ export default function ZodiacWheel3D({ mode = "interactive" }: ZodiacWheel3DPro
                 className="warm-gold-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs uppercase tracking-wider shadow-sm font-bold"
               >
                 <Sparkles className="w-3.5 h-3.5 fill-current" />
-                <span>{isEn ? "Consult Now" : "ஆலோசனை பெற"}</span>
+                <span>{localizedText(language, "Consult Now", "ஆலோசனை பெற")}</span>
               </a>
             </div>
           </div>

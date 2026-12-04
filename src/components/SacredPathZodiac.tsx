@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import ThreeZodiacCanvas from "./ThreeZodiacCanvas";
 
 export default function SacredPathZodiac() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [selectedZodiac, setSelectedZodiac] = useState<number>(1);
 
@@ -54,13 +56,11 @@ export default function SacredPathZodiac() {
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
-            {isEn ? "The Sacred Path of Your Destiny" : "உங்கள் விதியை காட்டும் புனித ராசி சக்கரம்"}
+            {localizedText(language, "The Sacred Path of Your Destiny", "உங்கள் விதியை காட்டும் புனித ராசி சக்கரம்")}
           </h2>
           
           <p className="mt-2 text-sm sm:text-base text-[#6B4535]">
-            {isEn
-              ? "Explore the 12 sacred Kundams of Nadi Astrology"
-              : "அகத்தியர் அருளிய 12 ராசிகளின் மூல ஓலைச்சுவடி விபரம்"}
+            {localizedText(language, "Explore the 12 sacred Kundams of Nadi Astrology", "அகத்தியர் அருளிய 12 ராசிகளின் மூல ஓலைச்சுவடி விபரம்")}
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export default function SacredPathZodiac() {
                       {sign.symbol}{"\uFE0E"}
                     </span>
                     <h4 className="font-heading text-xs sm:text-sm font-bold text-[#4B101D] leading-tight">
-                      {isEn ? sign.nameEn : sign.nameTa}
+                      {localizedText(language, sign.nameEn, sign.nameTa)}
                     </h4>
                     <span className="text-[10px] text-[#6B4535]/80 mt-0.5 font-medium">
                       ({sign.sanskrit})
@@ -100,17 +100,17 @@ export default function SacredPathZodiac() {
             <div className="mt-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#D99A32]/30 shadow-sm">
               <div>
                 <h4 className="text-sm font-bold text-[#4B101D]">
-                  {isEn ? "Detailed 12 Kandams Guide" : "12 காண்டங்களின் முழு விளக்கம்"}
+                  {localizedText(language, "Detailed 12 Kandams Guide", "12 காண்டங்களின் முழு விளக்கம்")}
                 </h4>
                 <p className="text-xs text-[#6B4535]">
-                  {isEn ? "Learn about Chapter 1 to 12 plus Shanthi Parihara Kandam" : "பொது காண்டம் முதல் சாந்தி காண்டம் வரையிலான முழு வழிகாட்டி"}
+                  {localizedText(language, "Learn about Chapter 1 to 12 plus Shanthi Parihara Kandam", "பொது காண்டம் முதல் சாந்தி காண்டம் வரையிலான முழு வழிகாட்டி")}
                 </p>
               </div>
               <Link
                 href="/12-kandams"
                 className="btn-primary-burgundy px-5 py-2 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0"
               >
-                <span>{isEn ? "View Kandams" : "காண்டங்கள் அறிய"}</span>
+                <span>{localizedText(language, "View Kandams", "காண்டங்கள் அறிய")}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

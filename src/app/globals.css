@@ -11,7 +11,7 @@
   --color-earth-brown: #6B4535;
   --color-white: #FFFFFF;
   --font-display: 'Playfair Display', Georgia, serif;
-  --font-copy: 'Lato', 'Noto Sans Tamil', sans-serif;
+  --font-copy: 'Lato', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Tamil', sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +21,7 @@ html { scroll-padding-top: 108px; }
 body {
   background-color: #FFF5E6;
   color: #6B4535;
-  font-family: 'Lato', 'Noto Sans Tamil', sans-serif;
+  font-family: 'Lato', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Tamil', sans-serif;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
@@ -29,10 +29,10 @@ body {
 .astrology-ambient {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: .52;
+  opacity: .3;
 }
 
 .astrology-ambient-canvas {

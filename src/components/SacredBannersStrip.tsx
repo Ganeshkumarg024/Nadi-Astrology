@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import { Sparkles } from "lucide-react";
@@ -7,7 +9,7 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function SacredBannersStrip() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const sacredEntities = [
     {
@@ -55,7 +57,7 @@ export default function SacredBannersStrip() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#21080F] text-[#E8C77E] text-xs font-black uppercase tracking-widest mb-3 shadow-md border border-[#D6A64C]">
             <Sparkles className="w-3.5 h-3.5 fill-current" />
-            <span>{isEn ? "Holy Deities & Kshetra Sanctum" : "தெய்வீக திருவருள் & புண்ணிய ஸ்தலம்"}</span>
+            <span>{localizedText(language, "Holy Deities & Kshetra Sanctum", "தெய்வீக திருவருள் & புண்ணிய ஸ்தலம்")}</span>
           </div>
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#21080F]">
             {isEn ? (
@@ -70,9 +72,7 @@ export default function SacredBannersStrip() {
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-[#D6A64C] to-[#B85C36] mx-auto mt-4 rounded-full" />
           <p className="mt-4 text-[#3B1018]/85 text-xs sm:text-sm md:text-base font-sans max-w-2xl mx-auto leading-relaxed">
-            {isEn
-              ? "Every leaf prediction is consecrated at the holy feet of Lord Vaidyanatha Swamy, Thaiyalnayaki Ambal, and Sage Agathiyar at North Madavilagam, Vaitheeswarankoil."
-              : "வைத்தீஸ்வரன்கோயில் சன்னதியில் அருள்மிகு வைத்தியநாத சுவாமி, தையல்நாயகி அம்பாள் மற்றும் அகத்திய முனிவரின் பாதங்களில் சமர்ப்பித்து பலன்கள் கூறப்படுகின்றன."}
+            {localizedText(language, "Every leaf prediction is consecrated at the holy feet of Lord Vaidyanatha Swamy, Thaiyalnayaki Ambal, and Sage Agathiyar at North Madavilagam, Vaitheeswarankoil.", "வைத்தீஸ்வரன்கோயில் சன்னதியில் அருள்மிகு வைத்தியநாத சுவாமி, தையல்நாயகி அம்பாள் மற்றும் அகத்திய முனிவரின் பாதங்களில் சமர்ப்பித்து பலன்கள் கூறப்படுகின்றன.")}
           </p>
         </div>
 
@@ -99,13 +99,13 @@ export default function SacredBannersStrip() {
               <div className="p-5 flex-grow flex flex-col justify-between space-y-2">
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#B85C36] block">
-                    {isEn ? entity.roleEn : entity.roleTa}
+                    {localizedText(language, entity.roleEn, entity.roleTa)}
                   </span>
                   <h3 className="font-display text-base font-extrabold text-[#21080F] mt-1 leading-snug group-hover:text-[#3B1018] transition-colors">
-                    {isEn ? entity.titleEn : entity.titleTa}
+                    {localizedText(language, entity.titleEn, entity.titleTa)}
                   </h3>
                   <p className="mt-2 text-xs text-[#3B1018]/80 leading-relaxed font-sans">
-                    {isEn ? entity.descEn : entity.descTa}
+                    {localizedText(language, entity.descEn, entity.descTa)}
                   </p>
                 </div>
               </div>

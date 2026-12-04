@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import { Sparkles, ChevronDown, HelpCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -7,7 +9,7 @@ import { FAQ_DATA } from "../data/translations";
 
 export default function FAQSection() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -22,7 +24,7 @@ export default function FAQSection() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-smokedGlass border border-gold24k/40 text-gold24k text-xs font-extrabold uppercase tracking-widest mb-3 shadow-lg">
             <Sparkles className="w-3.5 h-3.5 text-saffron fill-saffron" />
-            <span>{isEn ? "Frequently Asked Questions" : "அடிக்கடி கேட்கப்படும் கேள்விகள்"}</span>
+            <span>{localizedText(language, "Frequently Asked Questions", "அடிக்கடி கேட்கப்படும் கேள்விகள்")}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-ivory">
@@ -44,9 +46,7 @@ export default function FAQSection() {
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-gold24k to-saffron mx-auto mt-4 rounded-full" />
           <p className="mt-4 text-ivory/80 text-base font-sans">
-            {isEn
-              ? "Answers to vital questions regarding authentic Vaitheeswarankoil Nadi Jothidam, online predictions, and remedies."
-              : "உண்மையான வைத்தீஸ்வரன்கோயில் நாடி ஜோதிடம் மற்றும் பரிகார முறைகள் குறித்த பொதுவான சந்தேகங்களுக்கான பதில்கள்."}
+            {localizedText(language, "Answers to vital questions regarding authentic Vaitheeswarankoil Nadi Jothidam, online predictions, and remedies.", "உண்மையான வைத்தீஸ்வரன்கோயில் நாடி ஜோதிடம் மற்றும் பரிகார முறைகள் குறித்த பொதுவான சந்தேகங்களுக்கான பதில்கள்.")}
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function FAQSection() {
                       <HelpCircle className="w-4 h-4 text-gold24k" />
                     </div>
                     <span className="font-serif text-base sm:text-lg font-bold text-ivory">
-                      {isEn ? item.questionEn : item.questionTa}
+                      {localizedText(language, item.questionEn, item.questionTa)}
                     </span>
                   </div>
                   <ChevronDown
@@ -82,7 +82,7 @@ export default function FAQSection() {
 
                 {isOpen && (
                   <div className="px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base text-ivory/80 leading-relaxed border-t border-gold24k/15 bg-black/20 font-sans">
-                    <p>{isEn ? item.answerEn : item.answerTa}</p>
+                    <p>{localizedText(language, item.answerEn, item.answerTa)}</p>
                   </div>
                 )}
               </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +10,7 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function ServicesSection() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const services = [
     {
@@ -82,13 +84,11 @@ export default function ServicesSection() {
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
-            {isEn ? "Our Nadi Astrology Services" : "எங்கள் நாடி ஜோதிட சேவைகள்"}
+            {localizedText(language, "Our Nadi Astrology Services", "எங்கள் நாடி ஜோதிட சேவைகள்")}
           </h2>
           
           <p className="mt-3 text-sm sm:text-base text-[#6B4535]">
-            {isEn
-              ? "Get accurate insights and life guidance from our expert astrologers"
-              : "எங்கள் தலைமை நாடி ஜோதிடர்களிடமிருந்து துல்லியமான வழிகாட்டுதலைப் பெறுங்கள்"}
+            {localizedText(language, "Get accurate insights and life guidance from our expert astrologers", "எங்கள் தலைமை நாடி ஜோதிடர்களிடமிருந்து துல்லியமான வழிகாட்டுதலைப் பெறுங்கள்")}
           </p>
         </div>
 
@@ -109,16 +109,16 @@ export default function ServicesSection() {
                   </div>
 
                   <h3 className="font-heading text-lg font-bold text-[#4B101D] group-hover:text-[#D99A32] transition-colors">
-                    {isEn ? item.titleEn : item.titleTa}
+                    {localizedText(language, item.titleEn, item.titleTa)}
                   </h3>
 
                   <p className="mt-2 text-xs sm:text-sm text-[#6B4535] leading-relaxed">
-                    {isEn ? item.descEn : item.descTa}
+                    {localizedText(language, item.descEn, item.descTa)}
                   </p>
                 </div>
 
                 <div className="mt-6 pt-3 border-t border-[#D99A32]/20 flex items-center justify-between text-xs font-bold text-[#4B101D] group-hover:text-[#D99A32]">
-                  <span>{isEn ? "Learn More" : "விபரம் காண்க"}</span>
+                  <span>{localizedText(language, "Learn More", "விபரம் காண்க")}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>

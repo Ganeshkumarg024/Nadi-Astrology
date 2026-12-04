@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function Hero() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   return (
     <section id="home-hero" className="relative bg-[#FFF5E6] pt-12 pb-24 lg:pt-16 lg:pb-32 overflow-hidden font-body">
@@ -35,30 +37,18 @@ export default function Hero() {
             {/* Eyebrow in Antique Gold */}
             <div className="inline-block">
               <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#A86A18]">
-                {isEn ? "DISCOVER YOUR DESTINY" : "உங்கள் தலைவிதியை அறிய"}
+                {localizedText(language, "DISCOVER YOUR DESTINY", "உங்கள் தலைவிதியை அறிய")}
               </span>
             </div>
 
             {/* Reference Large Playfair Display Headline */}
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold text-[#4B101D] leading-[1.18] tracking-tight">
-              {isEn ? (
-                <>
-                  Through the Ancient <br className="hidden sm:inline" />
-                  Wisdom of Nadi Astrology
-                </>
-              ) : (
-                <>
-                  அகத்திய மாமுனிவரின் <br className="hidden sm:inline" />
-                  பழங்கால மூல நாடி ஜோதிடம்
-                </>
-              )}
+              {localizedText(language, "Through the Ancient Wisdom of Nadi Astrology", "அகத்திய மாமுனிவரின் பழங்கால மூல நாடி ஜோதிடம்")}
             </h1>
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-[#6B4535] leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-              {isEn
-                ? "Unlock the secrets of your past, present and future with authentic Nadi Astrology guidance."
-                : "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்."}
+              {localizedText(language, "Unlock the secrets of your past, present and future with authentic Nadi Astrology guidance.", "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்.")}
             </p>
 
             {/* Two Primary CTAs Side-by-Side */}
@@ -67,7 +57,7 @@ export default function Hero() {
                 href="/online-reading"
                 className="btn-primary-burgundy inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-sm uppercase tracking-wider font-bold w-full sm:w-auto"
               >
-                <span>{isEn ? "Book a Consultation" : "நாடி முன்பதிவு செய்ய"}</span>
+                <span>{localizedText(language, "Book a Consultation", "நாடி முன்பதிவு செய்ய")}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -78,7 +68,7 @@ export default function Hero() {
                 <div className="w-6 h-6 rounded-full bg-[#4B101D] text-white flex items-center justify-center">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
                 </div>
-                <span>{isEn ? "Explore 12 Kandams" : "12 காண்டங்களை அறிய"}</span>
+                <span>{localizedText(language, "Explore 12 Kandams", "12 காண்டங்களை அறிய")}</span>
               </Link>
             </div>
 
@@ -90,7 +80,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#4B101D]">100%</h4>
-                  <p className="text-xs text-[#6B4535]">{isEn ? "Authentic Readings" : "உண்மையான சுவடி"}</p>
+                  <p className="text-xs text-[#6B4535]">{localizedText(language, "Authentic Readings", "உண்மையான சுவடி")}</p>
                 </div>
               </div>
 
@@ -100,7 +90,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#4B101D]">10K+</h4>
-                  <p className="text-xs text-[#6B4535]">{isEn ? "Happy Clients" : "நம்பிக்கை பெற்றோர்"}</p>
+                  <p className="text-xs text-[#6B4535]">{localizedText(language, "Happy Clients", "நம்பிக்கை பெற்றோர்")}</p>
                 </div>
               </div>
 
@@ -110,7 +100,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-[#4B101D]">25+ Years</h4>
-                  <p className="text-xs text-[#6B4535]">{isEn ? "4th Gen Lineage" : "4-ஆம் தலைமுறை"}</p>
+                  <p className="text-xs text-[#6B4535]">{localizedText(language, "4th Gen Lineage", "4-ஆம் தலைமுறை")}</p>
                 </div>
               </div>
             </div>

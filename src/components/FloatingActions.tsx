@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState, useEffect } from "react";
 import { MessageCircle, Phone, ArrowUp } from "lucide-react";
 import { CLIENT_DATA } from "../data/translations";
@@ -7,7 +9,7 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function FloatingActions() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -54,7 +56,7 @@ export default function FloatingActions() {
       >
         <Phone className="w-4 h-4 text-[#D99A32]" />
         <span className="hidden sm:inline text-xs uppercase font-bold tracking-wider">
-          {isEn ? "Call Center" : "அழைக்க"}
+          {localizedText(language, "Call Center", "அழைக்க")}
         </span>
       </a>
 
@@ -74,7 +76,7 @@ export default function FloatingActions() {
         <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
         <div className="hidden sm:flex flex-col text-left">
           <span className="text-xs uppercase font-black tracking-wider leading-none">
-            {isEn ? "WhatsApp Reading" : "வாட்ஸ்அப் ஆலோசனை"}
+            {localizedText(language, "WhatsApp Reading", "வாட்ஸ்அப் ஆலோசனை")}
           </span>
           <span className="text-[10px] text-emerald-200 font-medium">
             {CLIENT_DATA.primaryPhone}

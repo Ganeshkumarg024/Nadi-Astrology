@@ -1,4 +1,4 @@
-export type Language = 'en' | 'ta';
+export type Language = 'en' | 'ta' | 'hi' | 'te' | 'ml';
 
 export interface KandamInfo {
   id: number | string;

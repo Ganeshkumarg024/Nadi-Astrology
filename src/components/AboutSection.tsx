@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import { Sparkles, Scroll, CheckCircle2, Shield, HeartHandshake, PhoneCall } from "lucide-react";
@@ -8,7 +10,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function AboutSection() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   return (
     <section id="about" className="relative py-20 sm:py-28 bg-[#18080A] text-ivory border-b border-gold24k/30 overflow-hidden">
@@ -17,7 +19,7 @@ export default function AboutSection() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-dark border border-gold24k/50 text-gold24k text-xs font-extrabold uppercase tracking-widest mb-3 shadow-lg">
             <Sparkles className="w-3.5 h-3.5 text-saffron fill-saffron" />
-            <span>{isEn ? "Lineage & Sacred History" : "புனித வரலாறு & குரு பரம்பரை"}</span>
+            <span>{localizedText(language, "Lineage & Sacred History", "புனித வரலாறு & குரு பரம்பரை")}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-ivory">
@@ -39,9 +41,7 @@ export default function AboutSection() {
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-gold24k to-saffron mx-auto mt-4 rounded-full" />
           <p className="mt-4 text-ivory/80 text-base sm:text-lg font-sans">
-            {isEn
-              ? "Preserving the sacred palm leaves inscribed by Sage Agathiyar and the Saptharishis in Vaitheeswarankoil for generations."
-              : "அகத்தியர் பெருமான் அருளிய ஞான ஓலைச்சுவடிகளை தலைமுறை தலைமுறையாக போற்றிப் பாதுகாத்து அருளும் தெய்வீக பீடம்."}
+            {localizedText(language, "Preserving the sacred palm leaves inscribed by Sage Agathiyar and the Saptharishis in Vaitheeswarankoil for generations.", "அகத்தியர் பெருமான் அருளிய ஞான ஓலைச்சுவடிகளை தலைமுறை தலைமுறையாக போற்றிப் பாதுகாத்து அருளும் தெய்வீக பீடம்.")}
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export default function AboutSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-85" />
                 <p className="absolute bottom-3 left-3 text-gold24k text-xs font-bold font-display">
-                  {isEn ? "Senior Master Astrologer" : "முதுநிலை நாடி ஜோதிடர்"}
+                  {localizedText(language, "Senior Master Astrologer", "முதுநிலை நாடி ஜோதிடர்")}
                 </p>
               </div>
 
@@ -72,7 +72,7 @@ export default function AboutSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-85" />
                 <p className="absolute bottom-3 left-3 text-gold24k text-xs font-bold font-display">
-                  {isEn ? "Authentic Palm-Leaf Grantha" : "பூர்வீக ஓலைச்சுவடி கட்டு"}
+                  {localizedText(language, "Authentic Palm-Leaf Grantha", "பூர்வீக ஓலைச்சுவடி கட்டு")}
                 </p>
               </div>
             </div>
@@ -87,7 +87,7 @@ export default function AboutSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-85" />
                 <p className="absolute bottom-3 left-3 text-gold24k text-xs font-bold font-display">
-                  {isEn ? "Sacred Temple Sanctum Reading" : "சுவடி பாராயணம்"}
+                  {localizedText(language, "Sacred Temple Sanctum Reading", "சுவடி பாராயணம்")}
                 </p>
               </div>
 
@@ -100,7 +100,7 @@ export default function AboutSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-85" />
                 <p className="absolute bottom-3 left-3 text-gold24k text-xs font-bold font-display">
-                  {isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா"}
+                  {localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா")}
                 </p>
               </div>
             </div>
@@ -115,10 +115,10 @@ export default function AboutSection() {
                 </div>
                 <div>
                   <h3 className="font-display text-2xl font-black text-ivory">
-                    {isEn ? "The Divine Vision of Sage Agathiyar" : "அகத்தியரின் தீர்க்க ஞானம்"}
+                    {localizedText(language, "The Divine Vision of Sage Agathiyar", "அகத்தியரின் தீர்க்க ஞானம்")}
                   </h3>
                   <p className="text-xs text-gold24k-light font-bold">
-                    {isEn ? "Eternal Knowledge Written on Palmyra Leaves" : "ஆயிரம் ஆண்டுகள் அழியா பனை ஓலை ரகசியங்கள்"}
+                    {localizedText(language, "Eternal Knowledge Written on Palmyra Leaves", "ஆயிரம் ஆண்டுகள் அழியா பனை ஓலை ரகசியங்கள்")}
                   </p>
                 </div>
               </div>
@@ -152,25 +152,25 @@ export default function AboutSection() {
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-gold24k shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm font-semibold text-ivory">
-                    {isEn ? "No details asked prior to reading" : "முன்கூட்டியே எந்த விபரமும் தேவையில்லை"}
+                    {localizedText(language, "No details asked prior to reading", "முன்கூட்டியே எந்த விபரமும் தேவையில்லை")}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-gold24k shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm font-semibold text-ivory">
-                    {isEn ? "Complete confidentiality & trust" : "100% ரகசியம் & நம்பகத்தன்மை"}
+                    {localizedText(language, "Complete confidentiality & trust", "100% ரகசியம் & நம்பகத்தன்மை")}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-gold24k shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm font-semibold text-ivory">
-                    {isEn ? "Full audio recording provided" : "முழுமையான ஆடியோ பதிவு"}
+                    {localizedText(language, "Full audio recording provided", "முழுமையான ஆடியோ பதிவு")}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-gold24k shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm font-semibold text-ivory">
-                    {isEn ? "Direct Pariharams in Vaitheeswarankoil" : "நேரடி கோயில் பரிகாரங்கள்"}
+                    {localizedText(language, "Direct Pariharams in Vaitheeswarankoil", "நேரடி கோயில் பரிகாரங்கள்")}
                   </span>
                 </div>
               </div>

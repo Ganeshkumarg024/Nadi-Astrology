@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import {
@@ -17,7 +19,7 @@ import { CLIENT_DATA } from "../../data/translations";
 
 export default function ContactContent() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   return (
     <div className="bg-[#FFF5E6] min-h-screen font-body">
@@ -36,7 +38,7 @@ export default function ContactContent() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
             <MapPin className="w-3.5 h-3.5 fill-current" />
-            <span>{isEn ? "Direct Location & Directions" : "முகவரி & பயண வழிகாட்டி"}</span>
+            <span>{localizedText(language, "Direct Location & Directions", "முகவரி & பயண வழிகாட்டி")}</span>
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#FFF5E6] drop-shadow-md">
             {isEn ? (
@@ -52,9 +54,7 @@ export default function ContactContent() {
             )}
           </h1>
           <p className="mt-4 text-[#F2DFC0] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            {isEn
-              ? "Situated directly adjacent to the sacred Sri Vaidyanatha Swamy Temple at North Madavilagam, Vaitheeswarankoil."
-              : "வைத்தீஸ்வரன்கோயில் ஸ்ரீ வைத்தியநாத சுவாமி திருக்கோயில் வடக்கு மடவிளாகத்தில் அமைந்துள்ள எங்கள் தலைமை நிலையம்."}
+            {localizedText(language, "Situated directly adjacent to the sacred Sri Vaidyanatha Swamy Temple at North Madavilagam, Vaitheeswarankoil.", "வைத்தீஸ்வரன்கோயில் ஸ்ரீ வைத்தியநாத சுவாமி திருக்கோயில் வடக்கு மடவிளாகத்தில் அமைந்துள்ள எங்கள் தலைமை நிலையம்.")}
           </p>
         </div>
       </section>
@@ -68,10 +68,10 @@ export default function ContactContent() {
             <div className="card-ivory p-6 sm:p-8 bg-white space-y-6">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#D99A32]">
-                  {isEn ? "Headquarters Sanctum" : "தலைமை நிலையம்"}
+                  {localizedText(language, "Headquarters Sanctum", "தலைமை நிலையம்")}
                 </span>
                 <h3 className="font-heading text-2xl font-bold text-[#4B101D] mt-1">
-                  {isEn ? CLIENT_DATA.centerNameEn : CLIENT_DATA.centerNameTa}
+                  {localizedText(language, CLIENT_DATA.centerNameEn, CLIENT_DATA.centerNameTa)}
                 </h3>
                 <p className="text-xs font-semibold text-[#6B4535] mt-1">
                   Chief Nadi Astrologer: Sri Ganesh Raja
@@ -83,10 +83,10 @@ export default function ContactContent() {
                   <MapPin className="w-5 h-5 text-[#D99A32] shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-[#4B101D] block mb-0.5 font-bold">
-                      {isEn ? "Address:" : "முகவரி:"}
+                      {localizedText(language, "Address:", "முகவரி:")}
                     </strong>
                     <p className="leading-relaxed">
-                      {isEn ? CLIENT_DATA.addressEn : CLIENT_DATA.addressTa}
+                      {localizedText(language, CLIENT_DATA.addressEn, CLIENT_DATA.addressTa)}
                     </p>
                   </div>
                 </div>
@@ -95,7 +95,7 @@ export default function ContactContent() {
                   <Phone className="w-5 h-5 text-[#D99A32] shrink-0" />
                   <div>
                     <strong className="text-[#4B101D] block mb-0.5 font-bold">
-                      {isEn ? "Helplines:" : "தொலைபேசி:"}
+                      {localizedText(language, "Helplines:", "தொலைபேசி:")}
                     </strong>
                     <div className="flex gap-2 font-bold text-[#4B101D]">
                       <a href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`} className="hover:text-[#D99A32]">
@@ -113,7 +113,7 @@ export default function ContactContent() {
                   <Mail className="w-5 h-5 text-[#D99A32] shrink-0" />
                   <div>
                     <strong className="text-[#4B101D] block mb-0.5 font-bold">
-                      {isEn ? "Email:" : "மின்னஞ்சல்:"}
+                      {localizedText(language, "Email:", "மின்னஞ்சல்:")}
                     </strong>
                     <a href={`mailto:${CLIENT_DATA.email}`} className="text-[#4B101D] hover:text-[#D99A32] underline font-medium">
                       {CLIENT_DATA.email}
@@ -125,9 +125,9 @@ export default function ContactContent() {
                   <Clock className="w-5 h-5 text-[#D99A32] shrink-0" />
                   <div>
                     <strong className="text-[#4B101D] block mb-0.5 font-bold">
-                      {isEn ? "Consultation Hours:" : "நேரம்:"}
+                      {localizedText(language, "Consultation Hours:", "நேரம்:")}
                     </strong>
-                    <p>{isEn ? "7:00 AM – 8:30 PM (All 7 Days Open)" : "காலை 7:00 – இரவு 8:30 வரை (7 நாட்களும்)"}</p>
+                    <p>{localizedText(language, "7:00 AM – 8:30 PM (All 7 Days Open)", "காலை 7:00 – இரவு 8:30 வரை (7 நாட்களும்)")}</p>
                   </div>
                 </div>
               </div>

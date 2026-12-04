@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +13,7 @@ import KandamModal from "./KandamModal";
 
 export default function KandamsExplorer() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [filter, setFilter] = useState<"all" | "general" | "personal" | "career" | "special">("all");
   const [selectedKandam, setSelectedKandam] = useState<KandamInfo | null>(null);
@@ -51,7 +53,7 @@ export default function KandamsExplorer() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-templeGold text-templeGold-bright text-xs font-black uppercase tracking-widest mb-3 shadow-lg">
             <Sparkles className="w-3.5 h-3.5 text-sacredSaffron fill-current" />
-            <span>{isEn ? "The 12 Kandams & Special Chapters" : "12 காண்டங்கள் & சாந்தி காண்டம்"}</span>
+            <span>{localizedText(language, "The 12 Kandams & Special Chapters", "12 காண்டங்கள் & சாந்தி காண்டம்")}</span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-white">
@@ -73,9 +75,7 @@ export default function KandamsExplorer() {
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-templeGold to-sacredSaffron mx-auto mt-4 rounded-full" />
           <p className="mt-4 text-warmIvory-100 text-xs sm:text-sm md:text-base font-sans max-w-2xl mx-auto">
-            {isEn
-              ? "Each Kandam holds specific revelations about your life events, past karmas, relationships, profession, and remedies inscribed by Sage Agathiyar."
-              : "அகத்தியர் பெருமான் அருளிய 12 காண்டங்கள் மற்றும் முற்பிறவி பாவ விமோசனம் தரும் சாந்தி காண்டம் குறித்த முழு விபரம்."}
+            {localizedText(language, "Each Kandam holds specific revelations about your life events, past karmas, relationships, profession, and remedies inscribed by Sage Agathiyar.", "அகத்தியர் பெருமான் அருளிய 12 காண்டங்கள் மற்றும் முற்பிறவி பாவ விமோசனம் தரும் சாந்தி காண்டம் குறித்த முழு விபரம்.")}
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export default function KandamsExplorer() {
                 }`}
               >
                 <Icon className="w-4 h-4" />
-                <span>{isEn ? cat.labelEn : cat.labelTa}</span>
+                <span>{localizedText(language, cat.labelEn, cat.labelTa)}</span>
               </button>
             );
           })}
@@ -107,17 +107,13 @@ export default function KandamsExplorer() {
           <div className="space-y-2 text-center md:text-left">
             <span className="text-[11px] font-black uppercase tracking-widest text-sacredSaffron-light flex items-center justify-center md:justify-start gap-1.5">
               <Sparkles className="w-4 h-4 fill-current" />
-              <span>{isEn ? "The Most Vital Karmic Chapter" : "மிக முக்கியமான பரிகார காண்டம்"}</span>
+              <span>{localizedText(language, "The Most Vital Karmic Chapter", "மிக முக்கியமான பரிகார காண்டம்")}</span>
             </span>
             <h3 className="font-display text-xl sm:text-2xl font-black text-white">
-              {isEn
-                ? "Chapter 13: Shanthi Kandam (Past Karma & Remedies)"
-                : "13-ஆம் காண்டம்: சாந்தி காண்டம் (முற்பிறவி பாவ விமோசனம் & பரிகாரங்கள்)"}
+              {localizedText(language, "Chapter 13: Shanthi Kandam (Past Karma & Remedies)", "13-ஆம் காண்டம்: சாந்தி காண்டம் (முற்பிறவி பாவ விமோசனம் & பரிகாரங்கள்)")}
             </h3>
             <p className="text-xs sm:text-sm text-warmIvory-200 max-w-2xl font-sans">
-              {isEn
-                ? "Identifies sins committed in past births causing current suffering (delays in marriage, health issues, business losses) and prescribes remedies at Vaitheeswarankoil."
-                : "முற்பிறவி கர்ம வினைகள், அதன் மூலம் இந்த பிறவியில் ஏற்படும் தடைகள் மற்றும் அதற்கான வைத்தீஸ்வரன்கோயில் பரிகார பூஜைகள்."}
+              {localizedText(language, "Identifies sins committed in past births causing current suffering (delays in marriage, health issues, business losses) and prescribes remedies at Vaitheeswarankoil.", "முற்பிறவி கர்ம வினைகள், அதன் மூலம் இந்த பிறவியில் ஏற்படும் தடைகள் மற்றும் அதற்கான வைத்தீஸ்வரன்கோயில் பரிகார பூஜைகள்.")}
             </p>
           </div>
 
@@ -130,7 +126,7 @@ export default function KandamsExplorer() {
             className="warm-gold-btn shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider font-black shadow-lg"
           >
             <MessageCircle className="w-4 h-4 fill-current text-templeMaroon-dark" />
-            <span>{isEn ? "Consult Shanthi Kandam" : "சாந்தி காண்டம் கேட்க"}</span>
+            <span>{localizedText(language, "Consult Shanthi Kandam", "சாந்தி காண்டம் கேட்க")}</span>
           </a>
         </div>
 
@@ -156,7 +152,7 @@ export default function KandamsExplorer() {
                           : "bg-templeGold text-templeMaroon-dark"
                       }`}
                     >
-                      {isEn ? `Chapter ${kandam.number}` : `காண்டம் ${kandam.number}`}
+                      {localizedText(language, `Chapter ${kandam.number}`, `காண்டம் ${kandam.number}`)}
                     </span>
                     <span className="text-[10px] text-warmIvory-200 uppercase font-bold">
                       {kandam.category}
@@ -164,14 +160,14 @@ export default function KandamsExplorer() {
                   </div>
 
                   <h3 className="font-display text-base sm:text-lg font-bold text-white group-hover:text-templeGold-bright transition-colors leading-snug">
-                    {isEn ? kandam.titleEn : kandam.titleTa}
+                    {localizedText(language, kandam.titleEn, kandam.titleTa)}
                   </h3>
                   <p className="text-xs text-sacredSaffron-light font-medium mt-1">
-                    {isEn ? kandam.subEn : kandam.subTa}
+                    {localizedText(language, kandam.subEn, kandam.subTa)}
                   </p>
 
                   <p className="mt-2.5 text-warmIvory-200 text-xs leading-relaxed font-sans line-clamp-3">
-                    {isEn ? kandam.descEn : kandam.descTa}
+                    {localizedText(language, kandam.descEn, kandam.descTa)}
                   </p>
                 </div>
 
@@ -181,7 +177,7 @@ export default function KandamsExplorer() {
                     onClick={() => setSelectedKandam(kandam)}
                     className="text-xs font-bold text-templeGold-bright hover:text-white flex items-center gap-1 transition-colors"
                   >
-                    <span>{isEn ? "View Details" : "விபரம் காண்க"}</span>
+                    <span>{localizedText(language, "View Details", "விபரம் காண்க")}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
 
@@ -208,7 +204,7 @@ export default function KandamsExplorer() {
             href="/12-kandams"
             className="warm-gold-btn inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl text-xs uppercase tracking-wider font-black shadow-lg"
           >
-            <span>{isEn ? "Explore All 16 Kandams in Detail" : "16 காண்டங்களின் முழு விபரம் காண்க"}</span>
+            <span>{localizedText(language, "Explore All 16 Kandams in Detail", "16 காண்டங்களின் முழு விபரம் காண்க")}</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

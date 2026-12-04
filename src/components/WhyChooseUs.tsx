@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import { ShieldCheck, UserCheck, Lock, Headphones } from "lucide-react";
@@ -7,7 +9,7 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function WhyChooseUs() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const features = [
     {
@@ -60,12 +62,10 @@ export default function WhyChooseUs() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-14">
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#FFF5E6]">
-            {isEn ? "Why Choose Us?" : "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்?"}
+            {localizedText(language, "Why Choose Us?", "ஏன் எங்களைத் தேர்ந்தெடுக்க வேண்டும்?")}
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#F2DFC0]/90">
-            {isEn
-              ? "Experience the difference with our authentic and reliable services"
-              : "எங்கள் நம்பகமான மற்றும் பாரம்பரிய சேவைகளின் சிறப்பம்சங்கள்"}
+            {localizedText(language, "Experience the difference with our authentic and reliable services", "எங்கள் நம்பகமான மற்றும் பாரம்பரிய சேவைகளின் சிறப்பம்சங்கள்")}
           </p>
         </div>
 
@@ -84,11 +84,11 @@ export default function WhyChooseUs() {
                 </div>
 
                 <h3 className="font-heading text-sm sm:text-lg font-bold text-[#FFF5E6] group-hover:text-[#D99A32] transition-colors max-w-[200px] leading-snug">
-                  {isEn ? item.titleEn : item.titleTa}
+                  {localizedText(language, item.titleEn, item.titleTa)}
                 </h3>
 
                 <p className="text-[11px] sm:text-xs text-[#F2DFC0]/80 leading-relaxed max-w-[220px]">
-                  {isEn ? item.descEn : item.descTa}
+                  {localizedText(language, item.descEn, item.descTa)}
                 </p>
               </div>
             );

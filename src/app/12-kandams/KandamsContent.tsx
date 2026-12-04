@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +13,7 @@ import PageHero from "../../components/PageHero";
 
 export default function KandamsContent() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const [activeTab, setActiveTab] = useState<"all" | "core" | "special">("all");
   const [selectedKandam, setSelectedKandam] = useState<KandamInfo | null>(null);
@@ -40,25 +42,13 @@ export default function KandamsContent() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4B101D] border border-[#D99A32] text-[#D99A32] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
             <BookOpen className="w-3.5 h-3.5 fill-current" />
-            <span>{isEn ? "Complete Grantha Chapters" : "முழுமையான காண்டங்கள் விபரம்"}</span>
+            <span>{localizedText(language, "Complete Grantha Chapters", "முழுமையான காண்டங்கள் விபரம்")}</span>
           </div>
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#FFF5E6] drop-shadow-md">
-            {isEn ? (
-              <>
-                The 12 Sacred Kandams & <br />
-                <span className="text-[#D99A32]">Special Shanthi Pariharams</span>
-              </>
-            ) : (
-              <>
-                12 புனித காண்டங்கள் & <br />
-                <span className="text-[#D99A32]">சாந்தி பரிகார முறைகள்</span>
-              </>
-            )}
+            {localizedText(language, "The 12 Sacred Kandams & Special Shanthi Pariharams", "12 புனித காண்டங்கள் & சாந்தி பரிகார முறைகள்")}
           </h1>
           <p className="mt-4 text-[#F2DFC0] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-            {isEn
-              ? "Each chapter reveals divine remedies and future revelations recorded thousands of years ago by Sage Agathiyar."
-              : "அகத்தியர் பெருமான் அருளிய 12 காண்டங்கள் மற்றும் முற்பிறவி பாவ விமோசனம் தரும் சாந்தி காண்டம் குறித்த முழு வழிகாட்டி."}
+            {localizedText(language, "Each chapter reveals divine remedies and future revelations recorded thousands of years ago by Sage Agathiyar.", "அகத்தியர் பெருமான் அருளிய 12 காண்டங்கள் மற்றும் முற்பிறவி பாவ விமோசனம் தரும் சாந்தி காண்டம் குறித்த முழு வழிகாட்டி.")}
           </p>
         </div>
       </section>
@@ -75,7 +65,7 @@ export default function KandamsContent() {
                 : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
             }`}
           >
-            {isEn ? "All 16 Chapters" : "அனைத்து காண்டங்கள்"}
+            {localizedText(language, "All 16 Chapters", "அனைத்து காண்டங்கள்")}
           </button>
           <button
             type="button"
@@ -86,7 +76,7 @@ export default function KandamsContent() {
                 : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
             }`}
           >
-            {isEn ? "1–12 Life Chapters" : "1–12 வாழ்வியல் காண்டங்கள்"}
+            {localizedText(language, "1–12 Life Chapters", "1–12 வாழ்வியல் காண்டங்கள்")}
           </button>
           <button
             type="button"
@@ -97,7 +87,7 @@ export default function KandamsContent() {
                 : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
             }`}
           >
-            {isEn ? "Shanthi & Special Chapters" : "சாந்தி & பரிகாரங்கள்"}
+            {localizedText(language, "Shanthi & Special Chapters", "சாந்தி & பரிகாரங்கள்")}
           </button>
         </div>
       </section>
@@ -113,7 +103,7 @@ export default function KandamsContent() {
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-[#D99A32]/20 mb-3">
                   <span className="text-[11px] font-bold uppercase text-[#D99A32] bg-[#FFF5E6] px-2.5 py-1 rounded-full border border-[#D99A32]/40">
-                    {isEn ? `Chapter ${kandam.number}` : `காண்டம் ${kandam.number}`}
+                    {localizedText(language, `Chapter ${kandam.number}`, `காண்டம் ${kandam.number}`)}
                   </span>
                   <span className="text-[10px] text-[#6B4535] uppercase font-semibold">
                     {kandam.category}
@@ -121,13 +111,13 @@ export default function KandamsContent() {
                 </div>
 
                 <h3 className="font-heading text-lg font-bold text-[#4B101D] leading-snug group-hover:text-[#D99A32] transition-colors">
-                  {isEn ? kandam.titleEn : kandam.titleTa}
+                  {localizedText(language, kandam.titleEn, kandam.titleTa)}
                 </h3>
                 <p className="text-xs text-[#D99A32] font-semibold mt-1">
-                  {isEn ? kandam.subEn : kandam.subTa}
+                  {localizedText(language, kandam.subEn, kandam.subTa)}
                 </p>
                 <p className="mt-2 text-xs text-[#6B4535] leading-relaxed line-clamp-3">
-                  {isEn ? kandam.descEn : kandam.descTa}
+                  {localizedText(language, kandam.descEn, kandam.descTa)}
                 </p>
               </div>
 
@@ -137,7 +127,7 @@ export default function KandamsContent() {
                   onClick={() => setSelectedKandam(kandam)}
                   className="text-xs font-bold text-[#4B101D] hover:text-[#D99A32] flex items-center gap-1 transition-colors"
                 >
-                  <span>{isEn ? "View Details" : "விபரம்"}</span>
+                  <span>{localizedText(language, "View Details", "விபரம்")}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
                 <a
@@ -169,16 +159,16 @@ export default function KandamsContent() {
             </button>
 
             <span className="text-xs font-bold uppercase tracking-wider text-[#D99A32]">
-              {isEn ? `Chapter ${selectedKandam.number}` : `காண்டம் ${selectedKandam.number}`}
+              {localizedText(language, `Chapter ${selectedKandam.number}`, `காண்டம் ${selectedKandam.number}`)}
             </span>
             <h3 className="font-heading text-2xl font-bold text-[#4B101D]">
-              {isEn ? selectedKandam.titleEn : selectedKandam.titleTa}
+              {localizedText(language, selectedKandam.titleEn, selectedKandam.titleTa)}
             </h3>
             <p className="text-xs text-[#D99A32] font-semibold">
-              {isEn ? selectedKandam.subEn : selectedKandam.subTa}
+              {localizedText(language, selectedKandam.subEn, selectedKandam.subTa)}
             </p>
             <p className="text-sm text-[#6B4535] leading-relaxed">
-              {isEn ? selectedKandam.descEn : selectedKandam.descTa}
+              {localizedText(language, selectedKandam.descEn, selectedKandam.descTa)}
             </p>
 
             <div className="pt-4 border-t border-[#D99A32]/20 flex gap-3">
@@ -191,7 +181,7 @@ export default function KandamsContent() {
                 className="btn-primary-burgundy flex-1 py-3 text-xs uppercase tracking-wider font-bold text-center inline-flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>{isEn ? "Consult on WhatsApp" : "வாட்ஸ்அப்பில் கேட்க"}</span>
+                <span>{localizedText(language, "Consult on WhatsApp", "வாட்ஸ்அப்பில் கேட்க")}</span>
               </a>
             </div>
           </div>

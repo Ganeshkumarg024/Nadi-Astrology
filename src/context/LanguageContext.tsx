@@ -9,6 +9,17 @@ interface LanguageContextType {
   setLanguage: (lang: Language) => void;
 }
 
+export const SUPPORTED_LANGUAGES: { code: Language; label: string; nativeName: string }[] = [
+  { code: "en", label: "English", nativeName: "English" },
+  { code: "ta", label: "Tamil", nativeName: "தமிழ்" },
+  { code: "hi", label: "Hindi", nativeName: "हिन्दी" },
+  { code: "te", label: "Telugu", nativeName: "తెలుగు" },
+  { code: "ml", label: "Malayalam", nativeName: "മലയാളം" },
+];
+
+export const isSupportedLanguage = (value: string | null): value is Language =>
+  SUPPORTED_LANGUAGES.some(({ code }) => code === value);
+
 const LanguageContext = createContext<LanguageContextType>({
   language: "en",
   toggleLanguage: () => {},
@@ -19,15 +30,20 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    const saved = localStorage.getItem("preferred_lang") as Language;
-    if (saved === "en" || saved === "ta") {
+    const saved = localStorage.getItem("preferred_lang");
+    if (isSupportedLanguage(saved)) {
       setLanguageState(saved);
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const toggleLanguage = () => {
     setLanguageState((prev) => {
-      const next = prev === "en" ? "ta" : "en";
+      const index = SUPPORTED_LANGUAGES.findIndex(({ code }) => code === prev);
+      const next = SUPPORTED_LANGUAGES[(index + 1) % SUPPORTED_LANGUAGES.length].code;
       localStorage.setItem("preferred_lang", next);
       return next;
     });

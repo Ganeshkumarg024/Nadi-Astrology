@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import { History, Users, Award, Globe } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -7,7 +9,7 @@ import { KEY_STATS } from "../data/translations";
 
 export default function StatsCounterBar() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const icons = [History, Users, Award, Globe];
 
@@ -32,10 +34,10 @@ export default function StatsCounterBar() {
 
               <div>
                 <h4 className="text-xs sm:text-sm font-extrabold text-white tracking-tight">
-                  {isEn ? stat.labelEn : stat.labelTa}
+                  {localizedText(language, stat.labelEn, stat.labelTa)}
                 </h4>
                 <p className="text-[10px] sm:text-xs text-warmIvory-200 mt-0.5 line-clamp-1 font-sans">
-                  {isEn ? stat.descEn : stat.descTa}
+                  {localizedText(language, stat.descEn, stat.descTa)}
                 </p>
               </div>
             </div>

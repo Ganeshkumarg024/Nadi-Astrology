@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function ConsultationOptions() {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   const options = [
     {
@@ -58,10 +60,10 @@ export default function ConsultationOptions() {
               {/* Bottom Badge */}
               <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-white/95 backdrop-blur-md border border-[#D99A32]/50 text-center shadow-md">
                 <span className="text-xs font-bold text-[#4B101D] uppercase tracking-wider block">
-                  {isEn ? "Vaitheeswaran Koil Sacred Sanctum" : "வைத்தீஸ்வரன்கோயில் புண்ணிய திருத்தலம்"}
+                  {localizedText(language, "Vaitheeswaran Koil Sacred Sanctum", "வைத்தீஸ்வரன்கோயில் புண்ணிய திருத்தலம்")}
                 </span>
                 <span className="text-[10px] text-[#6B4535] mt-0.5 block">
-                  {isEn ? "Lord Vaidyanatha Swamy & Thaiyalnayaki Ambal" : "ஸ்ரீ வைத்தியநாத சுவாமி & தையல்நாயகி அம்பாள்"}
+                  {localizedText(language, "Lord Vaidyanatha Swamy & Thaiyalnayaki Ambal", "ஸ்ரீ வைத்தியநாத சுவாமி & தையல்நாயகி அம்பாள்")}
                 </span>
               </div>
             </div>
@@ -71,12 +73,10 @@ export default function ConsultationOptions() {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
-                {isEn ? "Consultation Options" : "ஆலோசனை பெறும் வழிகள்"}
+                {localizedText(language, "Consultation Options", "ஆலோசனை பெறும் வழிகள்")}
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#6B4535]">
-                {isEn
-                  ? "Choose your preferred way to get guidance"
-                  : "உங்களுக்கு விருப்பமான முறையில் ஜோதிட ஆலோசனையைத் தேர்ந்தெடுங்கள்"}
+                {localizedText(language, "Choose your preferred way to get guidance", "உங்களுக்கு விருப்பமான முறையில் ஜோதிட ஆலோசனையைத் தேர்ந்தெடுங்கள்")}
               </p>
             </div>
 
@@ -94,11 +94,11 @@ export default function ConsultationOptions() {
                     </div>
 
                     <h3 className="font-heading text-sm font-bold text-[#4B101D]">
-                      {isEn ? opt.titleEn : opt.titleTa}
+                      {localizedText(language, opt.titleEn, opt.titleTa)}
                     </h3>
 
                     <p className="mt-1 text-[11px] text-[#6B4535] leading-snug">
-                      {isEn ? opt.descEn : opt.descTa}
+                      {localizedText(language, opt.descEn, opt.descTa)}
                     </p>
                   </Link> : <a
                     key={idx}
@@ -108,8 +108,8 @@ export default function ConsultationOptions() {
                     <div className="w-11 h-11 rounded-full bg-[#FFF5E6] border border-[#D99A32]/40 flex items-center justify-center text-[#4B101D] mb-3 group-hover:bg-[#4B101D] group-hover:text-white transition-colors shadow-sm">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-heading text-sm font-bold text-[#4B101D]">{isEn ? opt.titleEn : opt.titleTa}</h3>
-                    <p className="mt-1 text-[11px] text-[#6B4535] leading-snug">{isEn ? opt.descEn : opt.descTa}</p>
+                    <h3 className="font-heading text-sm font-bold text-[#4B101D]">{localizedText(language, opt.titleEn, opt.titleTa)}</h3>
+                    <p className="mt-1 text-[11px] text-[#6B4535] leading-snug">{localizedText(language, opt.descEn, opt.descTa)}</p>
                   </a>;
               })}
             </div>
@@ -120,7 +120,7 @@ export default function ConsultationOptions() {
                 href="/online-reading"
                 className="btn-primary-burgundy inline-flex items-center gap-2 px-8 py-3 text-xs uppercase tracking-wider font-bold shadow-md"
               >
-                <span>{isEn ? "Book Now" : "இப்போதே பதிவு செய்ய"}</span>
+                <span>{localizedText(language, "Book Now", "இப்போதே பதிவு செய்ய")}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

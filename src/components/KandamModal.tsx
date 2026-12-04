@@ -1,5 +1,7 @@
 "use client";
 
+import { localizedText } from "@/utils/localization";
+
 import React from "react";
 import { X, Sparkles, CheckCircle2, MessageCircle } from "lucide-react";
 import { KandamInfo } from "../types";
@@ -13,7 +15,7 @@ interface KandamModalProps {
 
 export default function KandamModal({ kandam, onClose }: KandamModalProps) {
   const { language } = useLanguage();
-  const isEn = language === "en";
+  const isEn = language !== "ta";
 
   if (!kandam) return null;
 
@@ -38,14 +40,14 @@ export default function KandamModal({ kandam, onClose }: KandamModalProps) {
           </button>
           <div className="flex items-center gap-2 mb-2">
             <span className="px-3 py-1 rounded-full bg-saffron text-white text-xs font-black uppercase tracking-wider shadow-sm">
-              {isEn ? `Chapter ${kandam.number}` : `காண்டம் ${kandam.number}`}
+              {localizedText(language, `Chapter ${kandam.number}`, `காண்டம் ${kandam.number}`)}
             </span>
           </div>
           <h3 className="font-display text-2xl sm:text-3xl font-black text-ivory">
-            {isEn ? kandam.titleEn : kandam.titleTa}
+            {localizedText(language, kandam.titleEn, kandam.titleTa)}
           </h3>
           <p className="text-xs sm:text-sm text-gold24k-light mt-1 font-serif">
-            {isEn ? kandam.subEn : kandam.subTa}
+            {localizedText(language, kandam.subEn, kandam.subTa)}
           </p>
         </div>
 
@@ -53,19 +55,19 @@ export default function KandamModal({ kandam, onClose }: KandamModalProps) {
         <div className="p-6 overflow-y-auto space-y-6 flex-grow">
           <div>
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-saffron mb-2">
-              {isEn ? "Chapter Overview & Scope" : "காண்டத்தின் முழு விபரம்"}
+              {localizedText(language, "Chapter Overview & Scope", "காண்டத்தின் முழு விபரம்")}
             </h4>
             <p className="text-ivory/80 leading-relaxed text-sm sm:text-base font-sans">
-              {isEn ? kandam.descEn : kandam.descTa}
+              {localizedText(language, kandam.descEn, kandam.descTa)}
             </p>
           </div>
 
           <div>
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-saffron mb-3">
-              {isEn ? "Key Aspects Revealed in This Leaf" : "இந்த சுவடியில் அறியப்படும் முக்கிய பலன்கள்"}
+              {localizedText(language, "Key Aspects Revealed in This Leaf", "இந்த சுவடியில் அறியப்படும் முக்கிய பலன்கள்")}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {(isEn ? kandam.highlightsEn : kandam.highlightsTa).map((h, i) => (
+              {(localizedText(language, kandam.highlightsEn, kandam.highlightsTa)).map((h, i) => (
                 <div key={i} className="flex items-start gap-2.5 bg-white/5 p-3 rounded-2xl border border-gold24k/30">
                   <CheckCircle2 className="w-4 h-4 text-gold24k shrink-0 mt-0.5" />
                   <span className="text-xs sm:text-sm font-medium text-ivory">{h}</span>
@@ -76,11 +78,9 @@ export default function KandamModal({ kandam, onClose }: KandamModalProps) {
 
           <div className="p-4 rounded-2xl bg-crimson/40 border border-gold24k/40 text-xs sm:text-sm text-ivory/80 leading-relaxed font-sans">
             <strong className="text-gold24k font-bold">
-              {isEn ? "Direct Reading Guarantee: " : "நேரடி வாசிப்பு உத்தரவாதம்: "}
+              {localizedText(language, "Direct Reading Guarantee: ", "நேரடி வாசிப்பு உத்தரவாதம்: ")}
             </strong>
-            {isEn
-              ? "All chapters are deciphered directly by Chief Astrologers Sri Ganesh Raja and Senior Master Astrologer from Sage Agathiyar's preserved palm leaves."
-              : "அனைத்து காண்டங்களும் தலைமை ஜோதிடர்கள் ஸ்ரீ கணேஷ் ராஜா மற்றும் முதுநிலை ஜோதிடர் ஆகியோரால் மட்டுமே நேரடியாக வாசித்து அருளப்படுகிறது."}
+            {localizedText(language, "All chapters are deciphered directly by Chief Astrologers Sri Ganesh Raja and Senior Master Astrologer from Sage Agathiyar's preserved palm leaves.", "அனைத்து காண்டங்களும் தலைமை ஜோதிடர்கள் ஸ்ரீ கணேஷ் ராஜா மற்றும் முதுநிலை ஜோதிடர் ஆகியோரால் மட்டுமே நேரடியாக வாசித்து அருளப்படுகிறது.")}
           </div>
         </div>
 
@@ -90,7 +90,7 @@ export default function KandamModal({ kandam, onClose }: KandamModalProps) {
             onClick={onClose}
             className="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-gold24k/50 text-gold24k font-bold text-xs uppercase hover:bg-white/5 transition-colors"
           >
-            {isEn ? "Close" : "மூடுக"}
+            {localizedText(language, "Close", "மூடுக")}
           </button>
 
           <a
@@ -100,7 +100,7 @@ export default function KandamModal({ kandam, onClose }: KandamModalProps) {
             className="saffron-gold-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-obsidian font-extrabold text-xs uppercase tracking-wider shadow-md transition-transform transform hover:-translate-y-0.5"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
-            <span>{isEn ? "Consult on WhatsApp" : "வாட்ஸ்அப்பில் தொடர்புகொள்ள"}</span>
+            <span>{localizedText(language, "Consult on WhatsApp", "வாட்ஸ்அப்பில் தொடர்புகொள்ள")}</span>
           </a>
         </div>
       </div>
