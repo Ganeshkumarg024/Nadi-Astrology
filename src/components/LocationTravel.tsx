@@ -172,7 +172,7 @@ export default function LocationTravel() {
                   Google Maps Directions — North Madavilagam
                 </span>
                 <a
-                  href="https://maps.google.com/?q=North+Madavilagam+Vaitheeswarankoil+Tamil+Nadu+609117"
+                  href="https://maps.app.goo.gl/L8YCCxekprd4AT7A8"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1 rounded-lg bg-templeGold text-templeMaroon-dark font-black text-xs uppercase hover:bg-templeGold-bright transition-colors"

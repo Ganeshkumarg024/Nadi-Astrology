@@ -33,4 +33,5 @@ export interface ContactInfo {
   addressTa: string;
   googleMapEmbedUrl: string;
   whatsappNumber: string;
+  secondaryWhatsappNumber: string;
 }

@@ -12,6 +12,8 @@ export default function FloatingActions() {
   const isEn = language !== "ta";
 
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [whatsappMenuOpen, setWhatsappMenuOpen] = useState(false);
+  const [callMenuOpen, setCallMenuOpen] = useState(false);
   const [isObstructingContent, setIsObstructingContent] = useState(false);
   const actionsRef = useRef<HTMLDivElement>(null);
 
@@ -87,42 +89,119 @@ export default function FloatingActions() {
         </button>
       )}
 
-      {/* Floating Call Button */}
-      <a
-        href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`}
-        className="pointer-events-auto flex items-center gap-2 bg-[#4B101D] border border-[#D99A32] text-[#FFF5E6] hover:bg-[#321019] font-bold p-2.5 sm:px-4 sm:py-2.5 rounded-full shadow-xl transition-all transform hover:scale-105"
-        title="Call Astrologer"
-        aria-label="Call Astrologer"
-      >
-        <Phone className="w-4 h-4 text-[#D99A32]" />
-        <span className="hidden sm:inline text-xs uppercase font-bold tracking-wider">
-          {localizedText(language, "Call Center", "அழைக்க")}
-        </span>
-      </a>
+      <div className="pointer-events-auto flex flex-col items-end gap-2">
+        {callMenuOpen && (
+          <div
+            className="w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#D99A32]/50 bg-white p-2 shadow-2xl"
+            role="group"
+            aria-label={localizedText(language, "Choose who to call", "யாரை அழைக்க வேண்டும் என்பதைத் தேர்வு செய்யவும்")}
+          >
+            {[
+              {
+                label: localizedText(language, "Chief Nadi Astrologer", "தலைமை நாடி ஜோதிடர்"),
+                phone: "+91 96776 22205",
+              },
+              {
+                label: localizedText(language, "Senior Grantha Scholar", "மூத்த சுவடி ஆய்வாளர்"),
+                phone: "+91 78670 77078",
+              },
+            ].map((contact) => (
+              <a
+                key={contact.phone}
+                href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-[#4B101D] transition-colors hover:bg-[#FFF5E6] focus-visible:outline-2 focus-visible:outline-[#D99A32]"
+              >
+                <span className="flex min-w-0 flex-col text-left">
+                  <span className="text-xs font-bold">{contact.label}</span>
+                  <span className="text-[11px] text-slate-600">{contact.phone}</span>
+                </span>
+                <Phone className="h-5 w-5 shrink-0 text-[#D99A32]" />
+              </a>
+            ))}
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setCallMenuOpen((open) => !open);
+            setWhatsappMenuOpen(false);
+          }}
+          aria-expanded={callMenuOpen}
+          aria-haspopup="true"
+          className="flex items-center gap-2 rounded-full border border-[#D99A32] bg-[#4B101D] p-2.5 font-bold text-[#FFF5E6] shadow-xl transition-all hover:scale-105 hover:bg-[#321019] sm:px-4 sm:py-2.5"
+          title={localizedText(language, "Choose a number to call", "அழைக்க எண்ணைத் தேர்வு செய்யவும்")}
+          aria-label={localizedText(language, "Choose a number to call", "அழைக்க எண்ணைத் தேர்வு செய்யவும்")}
+        >
+          <Phone className="h-4 w-4 text-[#D99A32]" />
+          <span className="hidden text-xs font-bold uppercase tracking-wider sm:inline">
+            {localizedText(language, "Call Center", "அழைக்க")}
+          </span>
+        </button>
+      </div>
 
-      {/* Floating WhatsApp Button */}
-      <a
-        href={`https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${whatsappMessage}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pointer-events-auto relative group flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold p-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl transition-all transform hover:scale-105"
-        title="WhatsApp Astrologer"
-        aria-label="WhatsApp Astrologer"
-      >
-        <span className="absolute -top-1 -right-1 flex h-4 w-4">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
-        </span>
-        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
-        <div className="hidden sm:flex flex-col text-left">
-          <span className="text-xs uppercase font-black tracking-wider leading-none">
-            {localizedText(language, "WhatsApp Reading", "வாட்ஸ்அப் ஆலோசனை")}
+      <div className="pointer-events-auto flex flex-col items-end gap-2">
+        {whatsappMenuOpen && (
+          <div
+            className="w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-emerald-200 bg-white p-2 shadow-2xl"
+            role="group"
+            aria-label={localizedText(language, "Choose who to message on WhatsApp", "யாருக்கு WhatsApp செய்தி அனுப்ப வேண்டும் என்பதைத் தேர்வு செய்யவும்")}
+          >
+            {[
+              {
+                label: localizedText(language, "Chief Nadi Astrologer", "தலைமை நாடி ஜோதிடர்"),
+                phone: "+91 96776 22205",
+                number: CLIENT_DATA.whatsappNumber,
+              },
+              {
+                label: localizedText(language, "Senior Grantha Scholar", "மூத்த சுவடி ஆய்வாளர்"),
+                phone: "+91 78670 77078",
+                number: CLIENT_DATA.secondaryWhatsappNumber,
+              },
+            ].map((contact) => (
+              <a
+                key={contact.number}
+                href={`https://wa.me/${contact.number}?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 rounded-xl px-3 py-3 text-[#173E32] transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-emerald-700"
+              >
+                <span className="flex min-w-0 flex-col text-left">
+                  <span className="text-xs font-bold">{contact.label}</span>
+                  <span className="text-[11px] text-slate-600">{contact.phone}</span>
+                </span>
+                <MessageCircle className="h-5 w-5 shrink-0 text-emerald-700" />
+              </a>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            setWhatsappMenuOpen((open) => !open);
+            setCallMenuOpen(false);
+          }}
+          aria-expanded={whatsappMenuOpen}
+          aria-haspopup="true"
+          className="relative flex items-center gap-2.5 rounded-full bg-emerald-700 p-3 font-bold text-white shadow-2xl transition-all hover:scale-105 hover:bg-emerald-600 sm:px-5 sm:py-3.5"
+          title={localizedText(language, "Choose a WhatsApp contact", "WhatsApp தொடர்பைத் தேர்வு செய்யவும்")}
+          aria-label={localizedText(language, "Choose a WhatsApp contact", "WhatsApp தொடர்பைத் தேர்வு செய்யவும்")}
+        >
+          <span className="absolute -right-1 -top-1 flex h-4 w-4" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex h-4 w-4 rounded-full bg-emerald-500"></span>
           </span>
-          <span className="text-[10px] text-emerald-200 font-medium">
-            {CLIENT_DATA.primaryPhone}
+          <MessageCircle className="h-5 w-5 fill-current sm:h-6 sm:w-6" />
+          <span className="hidden flex-col text-left sm:flex">
+            <span className="text-xs font-black uppercase leading-none tracking-wider">
+              {localizedText(language, "WhatsApp Reading", "வாட்ஸ்அப் ஆலோசனை")}
+            </span>
+            <span className="text-[10px] font-medium text-emerald-200">
+              {localizedText(language, "Choose a reader", "ஜோதிடரைத் தேர்வு செய்யவும்")}
+            </span>
           </span>
-        </div>
-      </a>
+        </button>
+      </div>
     </div>
   );
 }

@@ -98,9 +98,9 @@ export default function GalleryContent() {
       {/* 3. Photo Grid */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item, idx) => (
+          {filteredItems.map((item) => (
             <button
-              key={idx}
+              key={item.id}
               type="button"
               onClick={() =>
                 setLightboxItem({
@@ -112,10 +112,20 @@ export default function GalleryContent() {
               aria-label={`${localizedText(language, "Open photograph:", "புகைப்படத்தைத் திறக்கவும்:")} ${localizedText(language, item.titleEn, item.titleTa)}`}
               className="card-ivory overflow-hidden bg-white cursor-pointer group hover:-translate-y-1.5 transition-all shadow-sm text-left"
             >
-              <div className="relative aspect-[4/3] w-full bg-[#321019]/[0.04] overflow-hidden">
+              <div
+                className={`relative w-full overflow-hidden bg-[#321019]/[0.04] ${
+                  item.mediaShape === "square"
+                    ? "aspect-square"
+                    : item.mediaShape === "portrait"
+                      ? "aspect-[3/4]"
+                      : item.mediaShape === "document"
+                        ? "aspect-[4/5] bg-[#f4ead8]"
+                        : "aspect-[4/3]"
+                }`}
+              >
                 <Image
                   src={item.image}
-                  alt={item.titleEn}
+                  alt={localizedText(language, item.titleEn, item.titleTa)}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-contain group-hover:scale-[1.02] transition-transform duration-500"
@@ -128,7 +138,7 @@ export default function GalleryContent() {
                 <h3 className="font-heading text-base font-bold text-[#4B101D]">
                   {localizedText(language, item.titleEn, item.titleTa)}
                 </h3>
-                <p className="text-xs text-[#6B4535] mt-1 line-clamp-1">
+                <p className="text-xs text-[#6B4535] mt-1 line-clamp-2">
                   {localizedText(language, item.descEn, item.descTa)}
                 </p>
               </div>
