@@ -24,7 +24,7 @@ export default function AstrologersShowcase() {
     {
       name: isEn ? "Sri Ganesh Raja" : "ஸ்ரீ கணேஷ் ராஜா",
       role: isEn ? "Senior Grantha Scholar" : "முதுநிலை சுவடி பண்டிதர்",
-      image: "/images/astrologers/sri-ganesh-raja-reading.png",
+      image: "/images/astrologers/sri-ganesh-raja-senior-scholar.jpg",
       rating: "4.9",
       reviews: isEn ? "1k+ reviews" : "1,000+ பக்தர்கள்",
       descEn: "Master of 108 thumbprint classifications and Vaitheeswarankoil Shanthi Kandam pariharam rituals.",
