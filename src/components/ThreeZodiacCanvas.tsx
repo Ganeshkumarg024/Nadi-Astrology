@@ -141,6 +141,8 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     mount.appendChild(renderer.domElement);
     renderer.domElement.setAttribute("aria-hidden", "true");
 
@@ -285,7 +287,10 @@ export default function ThreeZodiacCanvas({ signs, selectedIndex, onSelect }: Th
       const height = Math.max(1, mount.clientHeight);
       renderer.setSize(width, height, false);
       const aspect = width / height;
-      const halfHeight = 3.7;
+      // Keep the circular dial centered and nearly edge-to-edge in its square
+      // host. The wider old frustum left a large second ring around the wheel,
+      // which looked like the dial was drifting inside its frame on phones.
+      const halfHeight = 3.35;
       camera.left = -halfHeight * aspect;
       camera.right = halfHeight * aspect;
       camera.top = halfHeight;

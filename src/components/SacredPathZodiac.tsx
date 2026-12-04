@@ -118,7 +118,7 @@ export default function SacredPathZodiac() {
 
           {/* Right Column: Interactive 3D Golden Zodiac Wheel (Three.js) */}
           <div className="lg:col-span-5 min-w-0 flex flex-col items-center justify-center gap-3">
-            <div className="relative w-full max-w-[320px] aspect-square rounded-full p-2 flex items-center justify-center bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] border-4 border-[#D99A32] shadow-[0_24px_50px_-12px_rgba(75,16,29,0.55),inset_0_0_40px_rgba(217,154,50,0.25)] overflow-hidden">
+            <div className="relative mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-full border-4 border-[#D99A32] bg-gradient-to-br from-[#321019] via-[#4B101D] to-[#240A11] shadow-[0_24px_50px_-12px_rgba(75,16,29,0.55),inset_0_0_40px_rgba(217,154,50,0.25)]">
               <ThreeZodiacCanvas
                 signs={signs}
                 selectedIndex={selectedZodiac - 1}
