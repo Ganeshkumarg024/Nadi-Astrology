@@ -2,7 +2,7 @@
 
 import { localizedText } from "@/utils/localization";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { MessageCircle, Phone, ArrowUp } from "lucide-react";
 import { CLIENT_DATA } from "../data/translations";
 import { useLanguage } from "../context/LanguageContext";
@@ -12,6 +12,8 @@ export default function FloatingActions() {
   const isEn = language !== "ta";
 
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isObstructingContent, setIsObstructingContent] = useState(false);
+  const actionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +27,44 @@ export default function FloatingActions() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const actions = actionsRef.current;
+    if (!actions) return;
+
+    let frame = 0;
+    const checkOverlap = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const actionsRect = actions.getBoundingClientRect();
+        const modalOpen = document.querySelector('[data-modal-open="true"]') !== null;
+        const contentOverlap = Array.from(
+          document.querySelectorAll<HTMLElement>("main .card-ivory, main a, main button"),
+        ).some((element) => {
+          if (actions.contains(element)) return false;
+          const rect = element.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 &&
+            rect.right > actionsRect.left && rect.left < actionsRect.right &&
+            rect.bottom > actionsRect.top && rect.top < actionsRect.bottom;
+        });
+
+        setIsObstructingContent(modalOpen || contentOverlap);
+      });
+    };
+
+    const observer = new MutationObserver(checkOverlap);
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-modal-open"] });
+    window.addEventListener("scroll", checkOverlap, { passive: true });
+    window.addEventListener("resize", checkOverlap, { passive: true });
+    checkOverlap();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", checkOverlap);
+      window.removeEventListener("resize", checkOverlap);
+    };
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -34,7 +74,7 @@ export default function FloatingActions() {
   );
 
   return (
-    <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-5 z-40 flex flex-col items-end gap-2 sm:gap-3 pointer-events-none">
+    <div ref={actionsRef} data-floating-actions="true" aria-hidden={isObstructingContent || undefined} className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-5 z-40 flex flex-col items-end gap-2 sm:gap-3 pointer-events-none transition-opacity duration-150 ${isObstructingContent ? "pointer-events-none opacity-0" : "opacity-100"}`}>
       {/* Scroll to top button */}
       {showScrollTop && (
         <button

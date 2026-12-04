@@ -5,7 +5,7 @@ import { FAQ_DATA, CLIENT_DATA } from "../data/translations";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingActions from "../components/FloatingActions";
-import AstrologyAmbientBackground from "../components/AstrologyAmbientBackground";
+import AstrologyAmbientBackgroundLoader from "../components/AstrologyAmbientBackgroundLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vaitheeswarankoilnadijothidam.com"),
@@ -134,7 +134,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-[#FFF5E6] text-[#6B4535] font-body min-h-screen flex flex-col selection:bg-[#D99A32]/30 selection:text-[#4B101D]">
         <LanguageProvider>
-          <AstrologyAmbientBackground />
+          <AstrologyAmbientBackgroundLoader />
           <div className="relative z-10 flex flex-grow flex-col">
             <Navbar />
             <main className="flex-grow">

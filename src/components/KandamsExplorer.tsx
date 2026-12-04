@@ -87,7 +87,7 @@ export default function KandamsExplorer() {
             return (
               <button
                 key={cat.key}
-                onClick={() => setFilter(cat.key as any)}
+                onClick={() => setFilter(cat.key as "all" | KandamInfo["category"])}
                 type="button"
                 className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-md ${
                   isActive

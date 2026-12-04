@@ -2,7 +2,7 @@
 
 import { localizedText } from "@/utils/localization";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import {
   Sparkles,
@@ -31,10 +31,6 @@ export default function OnlineConsultationForm() {
   const [mode, setMode] = useState<"online" | "in_person">("online");
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    const languageNames = { en: "English", ta: "Tamil", hi: "Hindi", te: "Telugu", ml: "Malayalam" } as const;
-    setPreferredLang(languageNames[language]);
-  }, [language]);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
 
@@ -63,7 +59,7 @@ export default function OnlineConsultationForm() {
 ${dob ? `*DOB:* ${dob}\n` : ""}*WhatsApp:* ${phone}
 *Preferred Language:* ${preferredLang}
 *Mode:* ${modeText}
-${query ? `*Query:* ${query}\n` : ""}*Thumbprint Attached:* ${fileName ? "Yes (Attached in WhatsApp)" : "Sending directly in chat"}
+${query ? `*Query:* ${query}\n` : ""}*Thumbprint photo:* ${fileName ? `${fileName} (I will attach it in this WhatsApp chat)` : "I will send it directly in this chat"}
 ----------------------------------------
 *Center:* Sri Agathiya Maha Siva Nadi Jothida Nilayam
 *Chief Astrologer:* Sri Ganesh Raja, Vaitheeswarankoil`;
@@ -270,7 +266,7 @@ ${query ? `*Query:* ${query}\n` : ""}*Thumbprint Attached:* ${fileName ? "Yes (A
                   </label>
                   <select
                     value={mode}
-                    onChange={(e) => setMode(e.target.value as any)}
+                    onChange={(e) => setMode(e.target.value as "online" | "in_person")}
                     className="w-full px-3 py-2.5 rounded-xl bg-warmIvory-50 border border-templeGold/50 focus:border-templeMaroon text-sm text-teakCharcoal outline-none"
                   >
                     <option value="online">Online (Audio / Video Call)</option>
@@ -326,7 +322,7 @@ ${query ? `*Query:* ${query}\n` : ""}*Thumbprint Attached:* ${fileName ? "Yes (A
               </button>
 
               <p className="text-[11px] text-center text-teakCharcoal-light">
-                {localizedText(language, "🔒 Your thumb impression & details remain 100% sacred, private & confidential.", "🔒 உங்கள் கைரேகையும் விபரங்களும் 100% ரகசியமாக பாதுகாக்கப்படும்.")}
+                {localizedText(language, "Your details stay in this browser until you choose to continue to WhatsApp.", "வாட்ஸ்அப்பில் தொடர நீங்கள் தேர்வு செய்யும் வரை உங்கள் விவரங்கள் இந்த உலாவியிலேயே இருக்கும்.")}
               </p>
             </form>
           </div>

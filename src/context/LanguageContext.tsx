@@ -32,6 +32,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     const saved = localStorage.getItem("preferred_lang");
     if (isSupportedLanguage(saved)) {
+      // Rehydrate the persisted choice after hydration so the static English
+      // server markup remains deterministic and doesn't mismatch the client.
       setLanguageState(saved);
     }
   }, []);

@@ -218,11 +218,11 @@ export default function Footer() {
             © {new Date().getFullYear()} Nadi Astrology. {CLIENT_DATA.centerNameEn}. All Rights Reserved.
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/contact" className="hover:text-[#D99A32] transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#D99A32] transition-colors">
               Privacy Policy
             </Link>
             <span>•</span>
-            <Link href="/contact" className="hover:text-[#D99A32] transition-colors">
+            <Link href="/terms-and-conditions" className="hover:text-[#D99A32] transition-colors">
               Terms & Conditions
             </Link>
           </div>

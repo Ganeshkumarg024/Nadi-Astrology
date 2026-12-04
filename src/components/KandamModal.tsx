@@ -24,7 +24,7 @@ export default function KandamModal({ kandam, onClose }: KandamModalProps) {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian-900/80 backdrop-blur-md animate-fadeIn">
+    <div data-modal-open="true" role="dialog" aria-modal="true" aria-label={localizedText(language, kandam.titleEn, kandam.titleTa)} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian-900/80 backdrop-blur-md animate-fadeIn">
       <div
         className="relative w-full max-w-2xl bg-gradient-to-b from-crimson-dark via-obsidian to-obsidian rounded-3xl border-2 border-gold24k shadow-2xl overflow-hidden max-h-[90vh] flex flex-col text-ivory"
         onClick={(e) => e.stopPropagation()}

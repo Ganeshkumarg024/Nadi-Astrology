@@ -86,7 +86,7 @@ export default function TestimonialsSection() {
                 <div>
                   {/* Quote */}
                   <p className="text-xs sm:text-sm text-[#6B4535] leading-relaxed italic mb-6">
-                    "{localizedText(language, item.quoteEn, item.quoteTa)}"
+                    &ldquo;{localizedText(language, item.quoteEn, item.quoteTa)}&rdquo;
                   </p>
                 </div>
 

@@ -55,11 +55,11 @@ export default function KandamsContent() {
 
       {/* 2. Filter Tabs */}
       <section className="py-8 bg-[#FFF5E6] border-b border-[#D99A32]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => setActiveTab("all")}
-            className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+            className={`px-3 sm:px-5 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
               activeTab === "all"
                 ? "btn-primary-burgundy shadow-sm"
                 : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
@@ -70,7 +70,7 @@ export default function KandamsContent() {
           <button
             type="button"
             onClick={() => setActiveTab("core")}
-            className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+            className={`px-3 sm:px-5 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
               activeTab === "core"
                 ? "btn-primary-burgundy shadow-sm"
                 : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
@@ -81,7 +81,7 @@ export default function KandamsContent() {
           <button
             type="button"
             onClick={() => setActiveTab("special")}
-            className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+            className={`px-3 sm:px-5 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
               activeTab === "special"
                 ? "btn-primary-burgundy shadow-sm"
                 : "bg-[#FFF5E6] text-[#4B101D] border border-[#D99A32]/40"
@@ -106,7 +106,11 @@ export default function KandamsContent() {
                     {localizedText(language, `Chapter ${kandam.number}`, `காண்டம் ${kandam.number}`)}
                   </span>
                   <span className="text-[10px] text-[#6B4535] uppercase font-semibold">
-                    {kandam.category}
+                    {localizedText(
+                      language,
+                      ({ general: "General", personal: "Personal", career: "Career", special: "Special" } as const)[kandam.category],
+                      ({ general: "பொது", personal: "தனிப்பட்ட", career: "தொழில்", special: "சிறப்பு" } as const)[kandam.category],
+                    )}
                   </span>
                 </div>
 
@@ -137,7 +141,8 @@ export default function KandamsContent() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-lg bg-emerald-700 text-white hover:bg-emerald-600 transition-colors"
-                  title="WhatsApp Inquire"
+                  title={localizedText(language, "WhatsApp inquiry", "வாட்ஸ்அப் விசாரணை")}
+                  aria-label={localizedText(language, `Ask about Chapter ${kandam.number} on WhatsApp`, `காண்டம் ${kandam.number} குறித்து வாட்ஸ்அப்பில் கேளுங்கள்`)}
                 >
                   <MessageCircle className="w-4 h-4" />
                 </a>

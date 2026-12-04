@@ -99,8 +99,9 @@ export default function GalleryContent() {
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredItems.map((item, idx) => (
-            <div
+            <button
               key={idx}
+              type="button"
               onClick={() =>
                 setLightboxItem({
                   image: item.image,
@@ -108,7 +109,8 @@ export default function GalleryContent() {
                   desc: localizedText(language, item.descEn, item.descTa),
                 })
               }
-              className="card-ivory overflow-hidden bg-white cursor-pointer group hover:-translate-y-1.5 transition-all shadow-sm"
+              aria-label={`${localizedText(language, "Open photograph:", "புகைப்படத்தைத் திறக்கவும்:")} ${localizedText(language, item.titleEn, item.titleTa)}`}
+              className="card-ivory overflow-hidden bg-white cursor-pointer group hover:-translate-y-1.5 transition-all shadow-sm text-left"
             >
               <div className="relative aspect-[4/3] w-full bg-[#321019]/[0.04] overflow-hidden">
                 <Image
@@ -130,7 +132,7 @@ export default function GalleryContent() {
                   {localizedText(language, item.descEn, item.descTa)}
                 </p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </section>
@@ -139,6 +141,10 @@ export default function GalleryContent() {
       {lightboxItem && (
         <div
           onClick={() => setLightboxItem(null)}
+          data-modal-open="true"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxItem.title}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm cursor-pointer"
         >
           <div
@@ -147,6 +153,7 @@ export default function GalleryContent() {
           >
             <button
               onClick={() => setLightboxItem(null)}
+              aria-label={localizedText(language, "Close image preview", "பட முன்னோட்டத்தை மூடு")}
               className="absolute top-4 right-4 p-2 rounded-full bg-[#FFF5E6] hover:bg-[#D99A32] text-[#4B101D] transition-colors z-10"
             >
               <X className="w-5 h-5" />
