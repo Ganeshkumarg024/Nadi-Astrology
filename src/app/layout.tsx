@@ -7,30 +7,44 @@ import Footer from "../components/Footer";
 import FloatingActions from "../components/FloatingActions";
 import AstrologyAmbientBackgroundLoader from "../components/AstrologyAmbientBackgroundLoader";
 
+const SITE_URL = "https://vaitheeswarankoilsivanadijothidam.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vaitheeswarankoilnadijothidam.com"),
-  title: "Sri Agathiya Maha Siva Nadi Jothida Nilayam | Vaitheeswarankoil Nadi Astrology",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Sri Agathiya Maha Siva Nadi Jothida Nilayam | Vaitheeswarankoil Siva Nadi & Agasthya Astrology",
+    template: "%s | Vaitheeswarankoil Siva Nadi Jothidam",
+  },
   description:
-    "Authentic Agathiya Maha Siva Nadi Jothidam in Vaitheeswarankoil by Chief Astrologer Sri Ganesh Raja. 3D ancient palm leaf (Olai Chuvadi) predictions, 12 Kandams, past karma remedies (Shanthi Kandam), and worldwide online reading via thumbprint. Call +91 96776 22205.",
+    "Authentic Agathiya Maha Siva Nadi Jothidam in Vaitheeswarankoil by Chief Astrologer Sri Ganesh Raja. Ancient palm leaf (Olai Chuvadi) predictions, Agasthya Nadi astrology, 12 Kandams, past karma remedies (Shanthi Kandam), and worldwide online reading via thumbprint. Call +91 96776 22205.",
   keywords: [
     "Vaitheeswarankoil Nadi Jothidam",
+    "Vaitheeswaran Koil Nadi Jodhidam",
+    "Siva Nadi Jothidam",
+    "Shiva Nadi Astrology",
+    "Agasthya Astrology",
+    "Agasthya Nadi Jothidam",
+    "Agathiyar Nadi Astrology",
     "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
     "Sri Ganesh Raja Nadi Jothidar",
-    "Authentic Nadi Astrology Vaitheeswarankoil",
     "North Madavilagam Vaitheeswarankoil",
     "12 Kandams Olai Chuvadi",
     "Shanthi Kandam Pariharam",
     "Best Nadi Astrologer in Vaitheeswarankoil",
     "Online Nadi Josiyam",
   ],
+  alternates: {
+    canonical: "./",
+  },
   authors: [{ name: "Sri Ganesh Raja (Chief Nadi Astrologer)" }],
   creator: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
   publisher: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
   openGraph: {
     title: "Sri Agathiya Maha Siva Nadi Jothida Nilayam - Vaitheeswarankoil",
     description:
-      "Consult Chief Astrologer Sri Ganesh Raja at North Madavilagam, Vaitheeswarankoil. Genuine ancestral palm-leaf readings & online thumbprint consultations.",
-    url: "https://vaitheeswarankoilnadijothidam.com",
+      "Consult Chief Astrologer Sri Ganesh Raja at North Madavilagam, Vaitheeswarankoil. Genuine ancestral Siva Nadi & Agasthya palm-leaf readings & online thumbprint consultations.",
+    url: SITE_URL,
     siteName: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
     images: [
       {
@@ -45,8 +59,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vaitheeswarankoil Nadi Jothidam - Sri Ganesh Raja",
-    description: "Original Agathiya Maha Siva Nadi Jothidam in Vaitheeswarankoil.",
+    title: "Vaitheeswarankoil Siva Nadi Jothidam - Sri Ganesh Raja",
+    description: "Original Agathiya Maha Siva Nadi & Agasthya Astrology in Vaitheeswarankoil.",
     images: ["/images/astrologers/sri-ganesh-raja-manuscript.png"],
   },
   robots: {
@@ -62,55 +76,76 @@ export default function RootLayout({
 }) {
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "AstrologicalService"],
-    "name": CLIENT_DATA.centerNameEn,
-    "alternateName": [
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": `${SITE_URL}/#business`,
+    name: CLIENT_DATA.centerNameEn,
+    alternateName: [
       "Sri Ganesh Raja Nadi Jothidar Vaitheeswarankoil",
       "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
-      "ஸ்ரீ அகத்திய மகா சிவ நாடி ஜோதிட நிலையம்"
+      "Vaitheeswarankoil Siva Nadi Jothidam",
+      "Agasthya Nadi Astrology Vaitheeswarankoil",
+      "ஸ்ரீ அகத்திய மகா சிவ நாடி ஜோதிட நிலையம்",
     ],
-    "description":
-      "Authentic and traditional Agathiya Maha Siva Nadi Jothidam center in Vaitheeswarankoil led by Chief Nadi Astrologer Sri Ganesh Raja. Ancestral palm-leaf manuscript readings, 12 Kandams, past karma remedies, and worldwide online consultations.",
-    "url": "https://vaitheeswarankoilnadijothidam.com",
-    "telephone": [CLIENT_DATA.primaryPhone, CLIENT_DATA.secondaryPhone],
-    "email": CLIENT_DATA.email,
-    "address": {
+    description:
+      "Authentic and traditional Agathiya Maha Siva Nadi Jothidam and Agasthya Nadi astrology center in Vaitheeswarankoil led by Chief Nadi Astrologer Sri Ganesh Raja. Ancestral palm-leaf manuscript readings, 12 Kandams, past karma remedies, and worldwide online consultations.",
+    url: SITE_URL,
+    image: `${SITE_URL}/images/astrologers/sri-ganesh-raja-manuscript.png`,
+    telephone: [CLIENT_DATA.primaryPhone, CLIENT_DATA.secondaryPhone],
+    email: CLIENT_DATA.email,
+    address: {
       "@type": "PostalAddress",
-      "streetAddress": "No. 18/26 A, North Madavilagam",
-      "addressLocality": "Vaitheeswarankoil, Sirkazhi Tk",
-      "addressRegion": "Tamil Nadu",
-      "postalCode": "609117",
-      "addressCountry": "IN"
+      streetAddress: "No. 18/26 A, North Madavilagam",
+      addressLocality: "Vaitheeswarankoil, Sirkazhi Tk",
+      addressRegion: "Tamil Nadu",
+      postalCode: "609117",
+      addressCountry: "IN",
     },
-    "geo": {
+    geo: {
       "@type": "GeoCoordinates",
-      "latitude": 11.1978424,
-      "longitude": 79.7115679
+      latitude: 11.1978424,
+      longitude: 79.7115679,
     },
-    "openingHoursSpecification": [
+    openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "07:00",
-        "closes": "20:30"
-      }
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "07:00",
+        closes: "20:30",
+      },
     ],
-    "priceRange": "₹₹",
-    "currenciesAccepted": "INR, USD, EUR, GBP, SGD, MYR, AED",
-    "areaServed": ["India", "United States", "United Kingdom", "Singapore", "Malaysia", "UAE", "Canada", "Australia"]
+    priceRange: "₹₹",
+    currenciesAccepted: "INR, USD, EUR, GBP, SGD, MYR, AED",
+    areaServed: [
+      "India",
+      "United States",
+      "United Kingdom",
+      "Singapore",
+      "Malaysia",
+      "UAE",
+      "Canada",
+      "Australia",
+    ],
   };
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": FAQ_DATA.map((faq) => ({
+    mainEntity: FAQ_DATA.map((faq) => ({
       "@type": "Question",
-      "name": faq.questionEn,
-      "acceptedAnswer": {
+      name: faq.questionEn,
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": faq.answerEn
-      }
-    }))
+        text: faq.answerEn,
+      },
+    })),
   };
 
   return (
@@ -137,9 +172,7 @@ export default function RootLayout({
           <AstrologyAmbientBackgroundLoader />
           <div className="relative z-10 flex flex-grow flex-col">
             <Navbar />
-            <main className="flex-grow">
-              {children}
-            </main>
+            <main className="flex-grow">{children}</main>
             <Footer />
           </div>
           <FloatingActions />
