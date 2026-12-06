@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next';
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://vaitheeswarankoilnadijothidam.com';
+  const baseUrl = 'https://vaitheeswarankoilsivanadijothidam.com';
   const currentDate = new Date();
 
   return [
