@@ -1,13 +1,18 @@
 import { createHmac } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 
-export async function GET(): Promise<Response> {
-  return listApprovedReviews();
-}
+// Export the explicit Web Handler shape used by Vercel's root /api functions.
+// The Next.js site is statically exported, so this endpoint is deployed as a
+// separate Vercel Function rather than an app/api route.
+const reviewsHandler = {
+  async fetch(request: Request): Promise<Response> {
+    if (request.method === "GET") return listApprovedReviews();
+    if (request.method === "POST") return submitReview(request);
+    return json({ error: "Method not allowed." }, 405, { Allow: "GET, POST" });
+  },
+};
 
-export async function POST(request: Request): Promise<Response> {
-  return submitReview(request);
-}
+export default reviewsHandler;
 
 function getDatabase() {
   const databaseUrl = process.env.DATABASE_URL;
