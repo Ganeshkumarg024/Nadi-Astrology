@@ -31,6 +31,12 @@ export const metadata: Metadata = {
     "12 Kandams Olai Chuvadi",
     "Shanthi Kandam Pariharam",
     "Online Nadi Josiyam",
+    "vaitheeswarankoil",
+    "sivanadi",
+    "astrology",
+    "nadi",
+    "jodhidam",
+    "Vaitheeswarankoil Sivanadi Astrology Nadi Jodhidam",
   ],
   alternates: {
     canonical: "./",
