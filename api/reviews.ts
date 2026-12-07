@@ -124,11 +124,11 @@ async function submitReview(request: Request) {
     }
 
     await sql`
-      INSERT INTO public_reviews (name, body, rating, status)
-      VALUES (${name}, ${body}, ${rating}, 'pending')
+      INSERT INTO public_reviews (name, body, rating, status, approved_at)
+      VALUES (${name}, ${body}, ${rating}, 'approved', NOW())
     `;
 
-    return json({ ok: true, pending: true }, 201);
+    return json({ ok: true, pending: false }, 201);
   } catch (error) {
     console.error("Unable to save submitted review", error);
     return json({ error: "We could not submit your review right now. Please try again later." }, 503);
