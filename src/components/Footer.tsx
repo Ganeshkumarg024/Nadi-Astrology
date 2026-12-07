@@ -125,6 +125,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/vaitheeswaran-koil-siva-nadi-jothidam" className="hover:text-[#D99A32] transition-colors">
+                  Siva Nadi in Vaitheeswaran Koil
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-[#D99A32] transition-colors">
                   {localizedText(language, "Contact", "தொடர்பு")}
                 </Link>
