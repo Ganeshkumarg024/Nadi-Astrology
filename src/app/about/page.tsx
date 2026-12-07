@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import AboutContent from "./AboutContent";
 
 export const metadata: Metadata = {
-  title: "About Us & Lineage Masters | Sri Agathiya Maha Siva Nadi Jothida Nilayam",
+  title: "About Sri Ganesh Raja in Vaitheeswaran Koil",
   description:
-    "Discover the 4th generation lineage of Chief Nadi Astrologer Sri Ganesh Raja. Preserving authentic Sage Agathiyar palm-leaf manuscripts at North Madavilagam, Vaitheeswarankoil.",
+    "Meet Nadi astrologer Sri Ganesh Raja and learn about the palm-leaf reading tradition at North Madavilagam, Vaitheeswaran Koil.",
   openGraph: {
     title: "About Us & Sacred Lineage - Vaitheeswarankoil Nadi Astrology",
     description:

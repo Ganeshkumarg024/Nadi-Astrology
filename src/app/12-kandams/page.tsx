@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import KandamsContent from "./KandamsContent";
 
 export const metadata: Metadata = {
-  title: "The 12 Sacred Kandams & Shanthi Pariharam | Sri Agathiya Maha Siva Nadi Jothida Nilayam",
+  title: "12 Nadi Kandams and Shanthi Pariharam",
   description:
-    "Complete guide to the 12 Kandams of Agathiya Nadi Astrology plus Shanthi Kandam (past karma remedies), Deeksha Kandam, Aushadha, and Prasanna Kandam in Vaitheeswarankoil.",
+    "Learn what the 12 Kandams cover in Agathiya Nadi Jothidam, including Shanthi, Deeksha, and Aushadha readings at Vaitheeswaran Koil.",
   openGraph: {
     title: "The 12 Sacred Kandams & Shanthi Pariharam - Vaitheeswarankoil",
     description:

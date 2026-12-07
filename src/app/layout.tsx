@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "../context/LanguageContext";
-import { FAQ_DATA, CLIENT_DATA } from "../data/translations";
+import { CLIENT_DATA } from "../data/translations";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingActions from "../components/FloatingActions";
@@ -12,12 +12,11 @@ const SITE_URL = "https://vaitheeswarankoilsivanadijothidam.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Sri Agathiya Maha Siva Nadi Jothida Nilayam | Vaitheeswarankoil Siva Nadi & Agasthya Astrology",
-    template: "%s | Vaitheeswarankoil Siva Nadi Jothidam",
+    default: "Vaitheeswaran Koil Nadi Jothidam | Sri Ganesh Raja",
+    template: "%s | Sri Ganesh Raja",
   },
   description:
-    "Authentic Agathiya Maha Siva Nadi Jothidam in Vaitheeswarankoil by Chief Astrologer Sri Ganesh Raja. Ancient palm leaf (Olai Chuvadi) predictions, Agasthya Nadi astrology, 12 Kandams, past karma remedies (Shanthi Kandam), and worldwide online reading via thumbprint. Call +91 96776 22205.",
+    "Book Siva Nadi Jothidam in Vaitheeswaran Koil with Sri Ganesh Raja. Traditional Agathiya palm-leaf readings, 12 Kandams, and online consultations.",
   keywords: [
     "Vaitheeswarankoil Nadi Jothidam",
     "Vaitheeswaran Koil Nadi Jodhidam",
@@ -31,7 +30,6 @@ export const metadata: Metadata = {
     "North Madavilagam Vaitheeswarankoil",
     "12 Kandams Olai Chuvadi",
     "Shanthi Kandam Pariharam",
-    "Best Nadi Astrologer in Vaitheeswarankoil",
     "Online Nadi Josiyam",
   ],
   alternates: {
@@ -133,19 +131,16 @@ export default function RootLayout({
       "Canada",
       "Australia",
     ],
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ_DATA.map((faq) => ({
-      "@type": "Question",
-      name: faq.questionEn,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answerEn,
-      },
-    })),
+    hasMap: "https://maps.app.goo.gl/L8YCCxekprd4AT7A8",
+    sameAs: ["https://maps.app.goo.gl/L8YCCxekprd4AT7A8"],
+    availableLanguage: ["English", "Tamil", "Telugu", "Hindi", "Malayalam"],
+    knowsAbout: ["Nadi Astrology", "Siva Nadi Jothidam", "Agathiya palm-leaf readings"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: CLIENT_DATA.primaryPhone,
+      contactType: "appointments",
+      availableLanguage: ["English", "Tamil", "Telugu", "Hindi", "Malayalam"],
+    },
   };
 
   return (
@@ -161,10 +156,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
       <body className="antialiased bg-[#FFF5E6] text-[#6B4535] font-body min-h-screen flex flex-col selection:bg-[#D99A32]/30 selection:text-[#4B101D]">

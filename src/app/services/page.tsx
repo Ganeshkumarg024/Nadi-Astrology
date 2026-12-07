@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServicesContent from "./ServicesContent";
 
 export const metadata: Metadata = {
-  title: "Services & Consultation Modes | Sri Agathiya Maha Siva Nadi Jothida Nilayam",
+  title: "Nadi Astrology Services in Vaitheeswaran Koil",
   description:
-    "Explore our authentic Nadi Astrology services: Worldwide Online Audio/Video Consultations, Direct In-Person Visits at Vaitheeswarankoil, Marriage Matching, Career Nadi, and Temple Pariharams.",
+    "Explore Siva Nadi readings, 12 Kandam consultations, and online or in-person appointments with Sri Ganesh Raja in Vaitheeswaran Koil.",
   openGraph: {
     title: "Services & Consultation Modes - Vaitheeswarankoil Nadi Astrology",
     description:

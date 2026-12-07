@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import GalleryContent from "./GalleryContent";
 
 export const metadata: Metadata = {
-  title: "Sanctum & Palm-Leaf Gallery | Sri Agathiya Maha Siva Nadi Jothida Nilayam",
+  title: "Palm-Leaf Manuscript and Temple Gallery",
   description:
-    "Photo gallery of Sri Agathiya Maha Siva Nadi Jothida Nilayam: ancient Olai Chuvadi palm-leaf bundles, Chief Astrologers Sri Ganesh Raja & Senior Master, and Vaitheeswarankoil temple sanctum.",
+    "View palm-leaf manuscripts, the reading centre, and temple photographs from Sri Agathiya Maha Siva Nadi Jothida Nilayam in Vaitheeswaran Koil.",
   openGraph: {
     title: "Sanctum & Palm-Leaf Gallery - Vaitheeswarankoil",
     description:

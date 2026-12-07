@@ -48,7 +48,7 @@ export default function Hero() {
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-[#6B4535] leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-              {localizedText(language, "Unlock the secrets of your past, present and future with authentic Nadi Astrology guidance.", "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்.")}
+              {localizedText(language, "Discover Siva Nadi Jothidam and Agathiya palm-leaf readings in Vaitheeswaran Koil, with guidance from Sri Ganesh Raja.", "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்.")}
             </p>
 
             {/* Two Primary CTAs Side-by-Side */}

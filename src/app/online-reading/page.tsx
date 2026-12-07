@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import OnlineReadingContent from "./OnlineReadingContent";
 
 export const metadata: Metadata = {
-  title: "Online Nadi Reading & Thumbprint Booking | Sri Agathiya Maha Siva Nadi Jothida Nilayam",
+  title: "Online Nadi Astrology Reading and Booking",
   description:
-    "Consult authentic Agathiya Nadi Astrology from anywhere in the world. Submit your thumb impression (Right for Men, Left for Women) on WhatsApp to +91 96776 22205 for instant leaf search.",
+    "Arrange an online Agathiya Nadi Jothidam consultation with Sri Ganesh Raja. Contact the Vaitheeswaran Koil centre to discuss the reading process.",
   openGraph: {
     title: "Online Thumbprint Nadi Reading - Vaitheeswarankoil",
     description:
