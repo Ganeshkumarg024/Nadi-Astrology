@@ -23,6 +23,7 @@ export default function Navbar() {
     { href: "/12-kandams", labelEn: "Nadi Readings", labelTa: "12 காண்டங்கள்" },
     { href: "/#testimonials", labelEn: "Testimonials", labelTa: "நற்சான்றுகள்" },
     { href: "/gallery", labelEn: "Gallery", labelTa: "புகைப்படங்கள்" },
+    { href: "/blog", labelEn: "Blog", labelTa: "கட்டுரைகள்" },
     { href: "/contact", labelEn: "Contact", labelTa: "தொடர்பு" },
   ];
 

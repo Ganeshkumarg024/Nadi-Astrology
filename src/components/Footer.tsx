@@ -185,11 +185,16 @@ export default function Footer() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#D99A32] shrink-0" />
-                <a href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`} className="hover:text-[#D99A32]">
-                  {CLIENT_DATA.primaryPhone}
-                </a>
+              <div className="flex items-start gap-2">
+                <Phone className="w-4 h-4 text-[#D99A32] shrink-0 mt-0.5" />
+                <div className="flex flex-col space-y-1">
+                  <a href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`} className="hover:text-[#D99A32]">
+                    {CLIENT_DATA.primaryPhone}
+                  </a>
+                  <a href="tel:+917867077078" className="hover:text-[#D99A32]">
+                    +91 78670 77078
+                  </a>
+                </div>
               </div>
 
               <div className="flex items-center gap-2">
