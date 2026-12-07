@@ -28,7 +28,7 @@ export default function TestimonialsSection() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/reviews", { cache: "no-store" })
+    fetch("/api/reviews/", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) {
           if (active) setReviewServiceStatus("unavailable");
@@ -82,7 +82,7 @@ export default function TestimonialsSection() {
     setReviewNotice("");
     setReviewError("");
     try {
-      const response = await fetch("/api/reviews", {
+      const response = await fetch("/api/reviews/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: reviewName.trim(), body: reviewText.trim(), rating: reviewRating, publicConsent, website: websiteTrap }),
