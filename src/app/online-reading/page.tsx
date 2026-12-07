@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import OnlineReadingContent from "./OnlineReadingContent";
+import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Online Nadi Astrology Reading and Booking",
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function OnlineReadingPage() {
-  return <OnlineReadingContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Online Reading", path: "/online-reading" }]} />
+      <OnlineReadingContent />
+    </>
+  );
 }

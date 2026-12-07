@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import KandamsContent from "./KandamsContent";
+import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
   title: "12 Nadi Kandams and Shanthi Pariharam",
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function KandamsPage() {
-  return <KandamsContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "12 Kandams", path: "/12-kandams" }]} />
+      <KandamsContent />
+    </>
+  );
 }

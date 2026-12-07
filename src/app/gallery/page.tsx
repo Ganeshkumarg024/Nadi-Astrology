@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import GalleryContent from "./GalleryContent";
+import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Palm-Leaf Manuscript and Temple Gallery",
@@ -14,5 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function GalleryPage() {
-  return <GalleryContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Gallery", path: "/gallery" }]} />
+      <GalleryContent />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AboutContent from "./AboutContent";
+import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About Sri Ganesh Raja in Vaitheeswaran Koil",
@@ -14,5 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "About", path: "/about" }]} />
+      <AboutContent />
+    </>
+  );
 }

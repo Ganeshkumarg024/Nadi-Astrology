@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactContent from "./ContactContent";
+import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Contact and Directions to Vaitheeswaran Koil",
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd items={[{ name: "Contact", path: "/contact" }]} />
+      <ContactContent />
+    </>
+  );
 }

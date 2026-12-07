@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { CLIENT_DATA } from "@/data/translations";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/JsonLd";
 
 const title = "Siva Nadi Jothidam in Vaitheeswaran Koil | Sri Ganesh Raja";
 const description =
@@ -16,8 +17,40 @@ export const metadata: Metadata = {
 };
 
 export default function SivaNadiJothidamPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is a Siva Nadi reading?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Nadi Jothidam is a traditional Tamil astrology practice associated with palm-leaf manuscripts. A consultation begins by discussing the reading process and identifying what service is appropriate for the visitor.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Where is the Vaitheeswaran Koil Nadi centre located?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `The centre is located at ${CLIENT_DATA.addressEn}. Visitors can call ahead to confirm opening hours, reader availability, and online consultation arrangements.`,
+        },
+      },
+    ],
+  };
+
   return (
     <article className="bg-[#FFF5E6] text-[#4B101D]">
+      <BreadcrumbJsonLd
+        items={[
+          {
+            name: "Siva Nadi Jothidam",
+            path: "/vaitheeswaran-koil-siva-nadi-jothidam",
+          },
+        ]}
+      />
+      <JsonLd data={faqSchema} />
       <header className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-20 lg:px-8">
         <div>
           <p className="text-sm font-bold uppercase tracking-[.18em] text-[#9A5A00]">Vaitheeswaran Koil · Mayiladuthurai, Tamil Nadu</p>

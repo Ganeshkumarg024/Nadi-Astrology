@@ -149,6 +149,19 @@ export default function RootLayout({
     },
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: CLIENT_DATA.centerNameEn,
+    alternateName: "Vaitheeswarankoil Siva Nadi Jothidam",
+    url: SITE_URL,
+    inLanguage: ["en", "ta", "te", "hi", "ml"],
+    publisher: {
+      "@id": `${SITE_URL}/#business`,
+    },
+  };
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -162,6 +175,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body className="antialiased bg-[#FFF5E6] text-[#6B4535] font-body min-h-screen flex flex-col selection:bg-[#D99A32]/30 selection:text-[#4B101D]">
