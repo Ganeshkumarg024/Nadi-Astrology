@@ -12,11 +12,11 @@ const SITE_URL = "https://vaitheeswarankoilsivanadijothidam.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vaitheeswaran Koil Nadi Jothidam | Sri Ganesh Raja",
+    default: "Vaitheeswarankoil Nadi Jodhidam | Sri Ganesh Raja",
     template: "%s | Sri Ganesh Raja",
   },
   description:
-    "Book Siva Nadi Jothidam in Vaitheeswaran Koil with Sri Ganesh Raja. Traditional Agathiya palm-leaf readings, 12 Kandams, and online consultations.",
+    "Authentic Vaitheeswarankoil Nadi Jodhidam & Siva Nadi Jothidam by Sri Ganesh Raja. Traditional Agathiya palm-leaf readings, 12 Kandams & online consultations.",
   keywords: [
     "Vaitheeswarankoil Nadi Jothidam",
     "Vaitheeswaran Koil Nadi Jodhidam",
@@ -84,6 +84,7 @@ export default function RootLayout({
     "@id": `${SITE_URL}/#business`,
     name: CLIENT_DATA.centerNameEn,
     alternateName: [
+      "Vaitheeswarankoil Nadi Jodhidam",
       "Sri Ganesh Raja Nadi Jothidar Vaitheeswarankoil",
       "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
       "Vaitheeswarankoil Siva Nadi Jothidam",
