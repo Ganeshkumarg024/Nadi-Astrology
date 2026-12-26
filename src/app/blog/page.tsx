@@ -5,6 +5,8 @@ import { BreadcrumbJsonLd, JsonLd } from "../../components/JsonLd";
 const SITE_URL = "https://vaitheeswarankoilsivanadijothidam.com";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog/" },
+
   title: "Nadi Astrology Blog & Sacred Guides | Vaitheeswaran Koil",
   description:
     "Read authentic articles on Siva Nadi Jothidam, Agathiya palm-leaf manuscripts, thumbprint reading rules, 12 Kandams, and Vaitheeswaran Koil temple heritage.",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
     title: "Nadi Astrology Blog & Sacred Guides | Vaitheeswaran Koil",
     description:
       "Explore authentic guides on Siva Nadi Jothidam, Agathiya palm-leaf manuscripts, thumbprint classification, and 12 Kandams.",
-    url: `${SITE_URL}/blog`,
+    url: `${SITE_URL}/blog/`,
     type: "website",
   },
   twitter: {
@@ -37,7 +39,7 @@ export default function BlogPage() {
     name: "Nadi Astrology Blog & Sacred Guides",
     description:
       "Authentic articles on Siva Nadi Jothidam, Agathiya palm-leaf manuscripts, thumbprint reading rules, and 12 Kandams.",
-    url: `${SITE_URL}/blog`,
+    url: `${SITE_URL}/blog/`,
     publisher: {
       "@id": `${SITE_URL}/#business`,
     },
