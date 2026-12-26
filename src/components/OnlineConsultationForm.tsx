@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { CLIENT_DATA } from "../data/translations";
+import { countContact } from "./contactClicks";
 
 export default function OnlineConsultationForm() {
   const { language } = useLanguage();
@@ -67,6 +68,7 @@ ${query ? `*Query:* ${query}\n` : ""}*Thumbprint photo:* ${fileName ? `${fileNam
     const encoded = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${CLIENT_DATA.whatsappNumber}?text=${encoded}`;
     window.open(whatsappUrl, "_blank");
+    if (e.nativeEvent.isTrusted) countContact("whatsapp");
   };
 
   return (

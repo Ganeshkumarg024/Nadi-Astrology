@@ -6,6 +6,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { MessageCircle, Phone, ArrowUp } from "lucide-react";
 import { CLIENT_DATA } from "../data/translations";
 import { useLanguage } from "../context/LanguageContext";
+import { onContactClick } from "./contactClicks";
 
 export default function FloatingActions() {
   const { language } = useLanguage();
@@ -16,6 +17,11 @@ export default function FloatingActions() {
   const [callMenuOpen, setCallMenuOpen] = useState(false);
   const [isObstructingContent, setIsObstructingContent] = useState(false);
   const actionsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.addEventListener("click", onContactClick, true);
+    return () => document.removeEventListener("click", onContactClick, true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {

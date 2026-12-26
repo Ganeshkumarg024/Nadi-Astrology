@@ -12,7 +12,7 @@ const copy: Record<LegalKind, Record<Language, LegalCopy>> = {
     en: { title: "Privacy Policy", intro: "Your consultation details stay in your browser until you choose to continue in WhatsApp.", sections: [
       { title: "Information you enter", body: "The consultation form can include your name, date of birth, phone number, preferred language, consultation mode, question, and a thumbprint photo. The site uses the photo only to show a local preview; it does not upload it to this website or automatically attach it to WhatsApp." },
       { title: "When you continue to WhatsApp", body: "If you choose Continue on WhatsApp, the site opens WhatsApp with the text you entered. You decide whether to send that message and must attach any thumbprint image yourself. WhatsApp then handles information you send under its own privacy terms." },
-      { title: "Contact and your choices", body: "This static website does not have a booking database or analytics form submission endpoint. For questions about a consultation or information you sent directly to us, contact gaaneshraja100@gmail.com or call +91 96776 22205." },
+      { title: "Contact and your choices", body: "For questions about a consultation or information you sent directly to us, contact gaaneshraja100@gmail.com or call +91 96776 22205." },
     ] },
     ta: { title: "தனியுரிமைக் கொள்கை", intro: "வாட்ஸ்அப்பில் தொடர நீங்கள் தேர்வு செய்யும் வரை, ஆலோசனை விவரங்கள் உங்கள் உலாவியிலேயே இருக்கும்.", sections: [
       { title: "நீங்கள் உள்ளிடும் தகவல்கள்", body: "ஆலோசனைப் படிவத்தில் பெயர், பிறந்த தேதி, தொலைபேசி எண், விருப்ப மொழி, ஆலோசனை முறை, கேள்வி மற்றும் கைரேகைப் படம் இருக்கலாம். படம் உலாவியில் முன்னோட்டமாக மட்டும் காட்டப்படும்; இந்த இணையதளத்திற்கு பதிவேற்றப்படுவதில்லை, வாட்ஸ்அப்பிலும் தானாக இணைக்கப்படுவதில்லை." },
@@ -67,6 +67,13 @@ const copy: Record<LegalKind, Record<Language, LegalCopy>> = {
 export default function LegalPage({ kind }: { kind: LegalKind }) {
   const { language } = useLanguage();
   const content = copy[kind][language];
+  const counts = {
+    en: "We count taps on phone and WhatsApp links, including continuing to WhatsApp from the form. The counter stores only daily totals by channel, without form details or visitor identifiers.",
+    ta: "அழைப்பு மற்றும் WhatsApp இணைப்புகளை அழுத்திய எண்ணிக்கையை மட்டும் தினமும் தனித்தனியாகச் சேமிக்கிறோம். படிவத்திலிருந்து WhatsApp செல்லும் முறையும் இதில் அடங்கும். இந்தக் கணக்கில் படிவ விவரங்களையோ பயனர் அடையாளத்தையோ சேமிப்பதில்லை.",
+    hi: "हम कॉल और WhatsApp लिंक पर क्लिक की दैनिक संख्या अलग-अलग रखते हैं। इसमें फ़ॉर्म से WhatsApp खोलना भी शामिल है। इस गिनती में फ़ॉर्म की जानकारी या उपयोगकर्ता की पहचान नहीं रखी जाती।",
+    te: "ఫారం నుంచి WhatsApp తెరవడంతో సహా కాల్, WhatsApp క్లిక్‌ల రోజువారీ సంఖ్యలను విడిగా ఉంచుతాము. ఈ లెక్కల్లో ఫారం వివరాలు లేదా వినియోగదారు గుర్తింపు నిల్వ చేయము.",
+    ml: "ഫോമിൽ നിന്ന് WhatsApp തുറക്കുന്നതുൾപ്പെടെ കോൾ, WhatsApp ക്ലിക്കുകളുടെ പ്രതിദിന എണ്ണം പ്രത്യേകം സൂക്ഷിക്കുന്നു. ഈ കണക്കിൽ ഫോം വിവരങ്ങളോ ഉപയോക്തൃ തിരിച്ചറിയൽ വിവരങ്ങളോ സൂക്ഷിക്കുന്നില്ല.",
+  };
 
   return (
     <section className="bg-[#FFF5E6] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -74,7 +81,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
         <header className="mb-8 text-center sm:mb-10">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#B56D16]">Sri Agathiya Maha Siva Nadi Jothida Nilayam</p>
           <h1 className="mt-3 font-heading text-3xl font-bold text-[#4B101D] sm:text-4xl">{content.title}</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6B4535] sm:text-base">{content.intro}</p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6B4535] sm:text-base">{content.intro}{kind === "privacy" && " " + counts[language]}</p>
         </header>
         <div className="space-y-4">
           {content.sections.map((section) => (
