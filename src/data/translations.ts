@@ -12,7 +12,7 @@ export const CLIENT_DATA: ContactInfo = {
   addressTa: "எண். 18/26 A, வடக்கு மடவிளாகம், வைத்தீஸ்வரன்கோயில், சீர்காழி வட்டம், மயிலாடுதுறை மாவட்டம் - 609117, தமிழ்நாடு, இந்தியா",
   googleMapEmbedUrl: "https://www.google.com/maps?q=11.1978424%2C79.7115679&z=17&output=embed",
   whatsappNumber: "919677622205",
-  secondaryWhatsappNumber: "917867077078",
+  secondaryWhatsappNumber: "917867077028",
 };
 
 export const MASTER_ASTROLOGERS = [

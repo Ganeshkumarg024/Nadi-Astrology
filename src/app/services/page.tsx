@@ -5,6 +5,8 @@ import { BreadcrumbJsonLd, JsonLd } from "../../components/JsonLd";
 const SITE_URL = "https://vaitheeswarankoilsivanadijothidam.com";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/" },
+
   title: "Nadi Astrology Services in Vaitheeswaran Koil",
   description:
     "Explore Siva Nadi readings, 12 Kandam consultations, and online or in-person appointments with Sri Ganesh Raja in Vaitheeswaran Koil.",

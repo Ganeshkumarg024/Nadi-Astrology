@@ -3,6 +3,8 @@ import KandamsContent from "./KandamsContent";
 import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/12-kandams/" },
+
   title: "12 Nadi Kandams and Shanthi Pariharam",
   description:
     "Learn what the 12 Kandams cover in Agathiya Nadi Jothidam, including Shanthi, Deeksha, and Aushadha readings at Vaitheeswaran Koil.",

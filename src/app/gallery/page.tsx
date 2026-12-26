@@ -3,6 +3,8 @@ import GalleryContent from "./GalleryContent";
 import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery/" },
+
   title: "Palm-Leaf Manuscript and Temple Gallery",
   description:
     "View palm-leaf manuscripts, the reading centre, and temple photographs from Sri Agathiya Maha Siva Nadi Jothida Nilayam in Vaitheeswaran Koil.",

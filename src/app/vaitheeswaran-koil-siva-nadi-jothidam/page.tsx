@@ -10,10 +10,11 @@ const description =
   "Learn about Siva Nadi Jothidam consultations with Sri Ganesh Raja at North Madavilagam, Vaitheeswaran Koil. Find the address, contact numbers, online booking and 12 Kandams guide.";
 
 export const metadata: Metadata = {
-  title,
+  alternates: { canonical: "/vaitheeswaran-koil-siva-nadi-jothidam/" },
+
+  title: { absolute: title },
   description,
-  alternates: { canonical: "/vaitheeswaran-koil-siva-nadi-jothidam" },
-  openGraph: { title, description, url: "/vaitheeswaran-koil-siva-nadi-jothidam", type: "article" },
+  openGraph: { title, description, url: "/vaitheeswaran-koil-siva-nadi-jothidam/", type: "article" },
 };
 
 export default function SivaNadiJothidamPage() {

@@ -3,6 +3,8 @@ import ContactContent from "./ContactContent";
 import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact/" },
+
   title: "Contact and Directions to Vaitheeswaran Koil",
   description:
     "Find the address, phone numbers, and Google Maps directions for Sri Agathiya Maha Siva Nadi Jothida Nilayam at North Madavilagam, Vaitheeswaran Koil.",

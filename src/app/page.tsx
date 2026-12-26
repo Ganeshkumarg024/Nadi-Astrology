@@ -20,7 +20,7 @@ export default function HomePage() {
       {/* 2. Our Nadi Astrology Services (6 Cards Grid) */}
       <ServicesSection />
 
-      {/* 3. Meet Our Astrologers (Left Description + 2 Real Astrologer Cards) */}
+      {/* 3. Sri Ganesh Raja profile */}
       <AstrologersShowcase />
 
       {/* 4. Why Choose Us? (Full-width Deep Burgundy + 4 Gold Circular Icons) */}

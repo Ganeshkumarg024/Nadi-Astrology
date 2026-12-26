@@ -11,7 +11,7 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function Hero() {
   const { language } = useLanguage();
-  const isEn = language !== "ta";
+
 
   return (
     <section id="home-hero" className="relative bg-[#FFF5E6] pt-12 pb-24 lg:pt-16 lg:pb-32 overflow-hidden font-body">
@@ -43,18 +43,18 @@ export default function Hero() {
 
             {/* Reference Large Playfair Display Headline */}
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold text-[#4B101D] leading-[1.18] tracking-tight">
-              {localizedText(language, "Through the Ancient Wisdom of Nadi Astrology", "அகத்திய மாமுனிவரின் பழங்கால மூல நாடி ஜோதிடம்")}
+              {language === "en" ? "Vaitheeswaran Koil Nadi Jothidam" : language === "ta" ? "வைத்தீஸ்வரன் கோவில் நாடி ஜோதிடம்" : localizedText(language, "Through the Ancient Wisdom of Nadi Astrology", "")}
             </h1>
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-[#6B4535] leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-              {localizedText(language, "Discover Siva Nadi Jothidam and Agathiya palm-leaf readings in Vaitheeswaran Koil, with guidance from Sri Ganesh Raja.", "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்.")}
+              {language === "en" ? "Consult Sri Ganesh Raja for an Agathiya palm-leaf reading at North Madavilagam, Vaitheeswaran Koil, or book a phone or video consultation from home." : language === "ta" ? "ஸ்ரீ கணேஷ் ராஜாவிடம் அகத்தியர் ஓலைச்சுவடி நாடி ஜோதிடம் பார்க்க வைத்தீஸ்வரன் கோவில் வடக்கு மடவிளாகத்திற்கு நேரில் வரலாம். வெளியூரில் இருந்தால் தொலைபேசி அல்லது வீடியோ அழைப்புக்கு முன்பதிவு செய்யலாம்." : localizedText(language, "Discover Siva Nadi Jothidam and Agathiya palm-leaf readings in Vaitheeswaran Koil, with guidance from Sri Ganesh Raja.", "வைத்தீஸ்வரன்கோயில் தலைமை ஜோதிடர் ஸ்ரீ கணேஷ் ராஜா அவர்களின் நேரடி கைரேகை சுவடி வாசிப்பின் மூலம் உங்கள் முக்கால பலன்களையும் கர்ம வினைகளையும் அறியுங்கள்.")}
             </p>
 
             {/* Two Primary CTAs Side-by-Side */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
-                href="/online-reading"
+                href="/online-reading/"
                 className="btn-primary-burgundy inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-sm uppercase tracking-wider font-bold w-full sm:w-auto"
               >
                 <span>{localizedText(language, "Book a Consultation", "நாடி முன்பதிவு செய்ய")}</span>
@@ -70,6 +70,10 @@ export default function Hero() {
                 </div>
                 <span>{localizedText(language, "Explore 12 Kandams", "12 காண்டங்களை அறிய")}</span>
               </Link>
+            </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-[#4B101D] font-bold">
+              <a className="underline underline-offset-4 py-2" href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`}>{language === "ta" ? "அழைக்க" : "Call"} {CLIENT_DATA.primaryPhone}</a>
+              <a className="underline underline-offset-4 py-2" href={`https://wa.me/${CLIENT_DATA.whatsappNumber}`}>WhatsApp</a>
             </div>
 
             {/* 3 Trust Badges from Reference */}
