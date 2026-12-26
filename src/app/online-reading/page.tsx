@@ -3,6 +3,8 @@ import OnlineReadingContent from "./OnlineReadingContent";
 import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/online-reading/" },
+
   title: "Online Nadi Astrology Reading and Booking",
   description:
     "Arrange an online Agathiya Nadi Jothidam consultation with Sri Ganesh Raja. Contact the Vaitheeswaran Koil centre to discuss the reading process.",
