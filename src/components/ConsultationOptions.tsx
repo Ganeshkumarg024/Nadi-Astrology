@@ -11,7 +11,38 @@ import { CLIENT_DATA } from "../data/translations";
 
 export default function ConsultationOptions() {
   const { language } = useLanguage();
-  const isEn = language !== "ta";
+  const visit = {
+    en: {
+      title: "Planning a Nadi reading in Vaitheeswaran Koil",
+      intro: "At Sri Agathiya Maha Siva Nadi Jothida Nilayam, a thumb impression helps the reader search the palm-leaf bundles. Before you travel, ask Sri Ganesh Raja which chapters are included, what the reading costs and whether there is a fee if no leaf matches.",
+      guide: "How a Siva Nadi reading works",
+      map: "Find the centre on Google Maps",
+    },
+    ta: {
+      title: "வைத்தீஸ்வரன் கோவில் நாடி ஜோதிடம் பார்க்க வருகிறீர்களா?",
+      intro: "ஸ்ரீ அகத்திய மகா சிவ நாடி ஜோதிட நிலையத்தில் உங்கள் கட்டைவிரல் ரேகையை வைத்து ஓலைச்சுவடிக் கட்டுகளில் தேடுவார்கள். வருவதற்கு முன் எந்தெந்தக் காண்டங்கள் வாசிக்கப்படும், கட்டணம் எவ்வளவு, பொருத்தமான ஓலை கிடைக்காவிட்டால் கட்டணம் உண்டா என்று ஸ்ரீ கணேஷ் ராஜாவிடம் கேட்டுத் தெரிந்துகொள்ளுங்கள்.",
+      guide: "சிவ நாடி வாசிப்பு முறை",
+      map: "Google Maps வழிகாட்டி",
+    },
+    hi: {
+      title: "वैतीश्वरन कोइल में नाड़ी ज्योतिष के लिए कैसे आएँ?",
+      intro: "अंगूठे की छाप से ताड़पत्रों के बंडलों में खोज की जाती है। आने से पहले श्री गणेश राजा से पूछें कि कौन से अध्याय पढ़े जाएँगे, शुल्क कितना है और पत्र न मिलने पर कोई शुल्क लगेगा या नहीं।",
+      guide: "शिव नाड़ी पढ़ने की प्रक्रिया",
+      map: "Google Maps पर केंद्र देखें",
+    },
+    te: {
+      title: "వైదీశ్వరన్ కోయిల్‌లో నాడీ జ్యోతిషం కోసం వస్తున్నారా?",
+      intro: "బొటనవేలి ముద్ర ఆధారంగా తాళపత్రాల కట్టల్లో వెతుకుతారు. వచ్చే ముందు ఏ కాండాలు చదువుతారు, రుసుము ఎంత, సరిపోయే పత్రం దొరక్కపోతే రుసుము ఉంటుందా అని శ్రీ గణేష్ రాజాను అడగండి.",
+      guide: "శివ నాడీ పఠనం ఎలా జరుగుతుంది?",
+      map: "Google Mapsలో కేంద్రాన్ని చూడండి",
+    },
+    ml: {
+      title: "വൈത്തീശ്വരൻ കോവിലിൽ നാഡീജ്യോതിഷം നോക്കാൻ വരുകയാണോ?",
+      intro: "തള്ളവിരലടയാളം ഉപയോഗിച്ച് താളിയോലക്കെട്ടുകളിൽ തിരയുന്നു. വരുന്നതിനു മുമ്പ് ഏതെല്ലാം കാണ്ഡങ്ങൾ വായിക്കും, ഫീസ് എത്രയാണ്, ചേരുന്ന ഓല ലഭിച്ചില്ലെങ്കിൽ ഫീസ് ഉണ്ടോ എന്ന് ശ്രീ ഗണേഷ് രാജയോട് ചോദിക്കുക.",
+      guide: "ശിവനാഡി വായിക്കുന്ന രീതി",
+      map: "Google Maps ൽ കേന്ദ്രം കാണുക",
+    },
+  }[language];
 
   const options = [
     {
@@ -73,10 +104,15 @@ export default function ConsultationOptions() {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#4B101D]">
-                {localizedText(language, "Consultation Options", "ஆலோசனை பெறும் வழிகள்")}
+                {visit.title}
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#6B4535]">
-                {localizedText(language, "Choose your preferred way to get guidance", "உங்களுக்கு விருப்பமான முறையில் ஜோதிட ஆலோசனையைத் தேர்ந்தெடுங்கள்")}
+                {visit.intro}{" "}
+                <Link href="/vaitheeswaran-koil-siva-nadi-jothidam/" className="font-bold underline underline-offset-2">{visit.guide}</Link>
+              </p>
+              <p className="mt-2 text-sm text-[#6B4535]">
+                No. 18/26 A, North Madavilagam, Vaitheeswaran Koil – 609117.{" "}
+                <a href="https://www.google.com/maps?cid=7202684273724843777" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2">{visit.map}</a>
               </p>
             </div>
 
