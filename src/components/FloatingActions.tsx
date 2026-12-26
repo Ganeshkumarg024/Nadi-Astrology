@@ -99,11 +99,11 @@ export default function FloatingActions() {
             {[
               {
                 label: localizedText(language, "Chief Nadi Astrologer", "தலைமை நாடி ஜோதிடர்"),
-                phone: "+91 96776 22205",
+                phone: CLIENT_DATA.primaryPhone,
               },
               {
                 label: localizedText(language, "Senior Grantha Scholar", "மூத்த சுவடி ஆய்வாளர்"),
-                phone: "+91 78670 77078",
+                phone: CLIENT_DATA.secondaryPhone,
               },
             ].map((contact) => (
               <a
@@ -149,12 +149,12 @@ export default function FloatingActions() {
             {[
               {
                 label: localizedText(language, "Chief Nadi Astrologer", "தலைமை நாடி ஜோதிடர்"),
-                phone: "+91 96776 22205",
+                phone: CLIENT_DATA.primaryPhone,
                 number: CLIENT_DATA.whatsappNumber,
               },
               {
                 label: localizedText(language, "Senior Grantha Scholar", "மூத்த சுவடி ஆய்வாளர்"),
-                phone: "+91 78670 77078",
+                phone: CLIENT_DATA.secondaryPhone,
                 number: CLIENT_DATA.secondaryWhatsappNumber,
               },
             ].map((contact) => (

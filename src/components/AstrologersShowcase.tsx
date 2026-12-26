@@ -5,32 +5,21 @@ import { localizedText } from "@/utils/localization";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Star, ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { CLIENT_DATA } from "../data/translations";
 
 export default function AstrologersShowcase() {
   const { language } = useLanguage();
-  const isEn = language !== "ta";
+
 
   const astrologers = [
     {
       name: localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா"),
       role: localizedText(language, "Chief Nadi Astrologer", "தலைமை நாடி ஜோதிடர்"),
-      image: "/images/astrologers/sri-ganesh-raja-manuscript.png",
-      rating: "4.9",
-      reviews: localizedText(language, "2k+ reviews", "2,000+ பக்தர்கள்"),
+      image: "/images/astrologers/sri-ganesh-raja-manuscript.webp",
       descEn: "4th generation hereditary palm-leaf reader deciphering Sage Agathiyar's divine verses directly.",
       descTa: "அகத்தியரின் மூல ஓலைச்சுவடிகளை நேரடியாக வாசித்து பலன் கூறும் 4-ஆம் தலைமுறை தலைமை ஜோதிடர்.",
-    },
-    {
-      name: localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா"),
-      role: localizedText(language, "Senior Grantha Scholar", "முதுநிலை சுவடி பண்டிதர்"),
-      image: "/images/astrologers/sri-ganesh-raja-senior-scholar.jpg",
-      rating: "4.9",
-      reviews: localizedText(language, "1k+ reviews", "1,000+ பக்தர்கள்"),
-      descEn: "Master of 108 thumbprint classifications and Vaitheeswarankoil Shanthi Kandam pariharam rituals.",
-      descTa: "108 பெருவிரல் கைரேகை சாஸ்திர நிபுணர் மற்றும் வைத்தீஸ்வரன்கோயில் பரிகார குரு.",
     },
   ];
 
@@ -53,13 +42,13 @@ export default function AstrologersShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Left Column: Heading, Description & Button with Temple Backdrop */}
-          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
+          <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#4B101D] leading-tight">
-              {localizedText(language, "Meet Our Astrologers", "எங்கள் தலைமை ஜோதிடர்கள்")}
+              {language === "ta" ? "ஸ்ரீ கணேஷ் ராஜா" : "Sri Ganesh Raja"}
             </h2>
 
             <p className="text-sm sm:text-base text-[#6B4535] leading-relaxed">
-              {localizedText(language, "Our team of experienced Nadi Astrologers brings you trusted guidance, blending ancient wisdom with modern understanding.", "தலைமுறை தலைமுறையாக போற்றிப் பாதுகாக்கப்படும் அகத்தியரின் ஓலைச்சுவடிகளை வாசித்து, உங்கள் வாழ்க்கைக்கு நல்வழி காட்டும் அனுபவமிக்க ஜோதிடர்கள்.")}
+              {language === "ta" ? "நேரில் வருவதற்கு முன் கட்டணம், நேரம் மற்றும் வழித்தடத்தைத் தொலைபேசியில் கேட்டுத் தெரிந்துகொள்ளலாம்." : "Before travelling to Vaitheeswaran Koil, contact the centre to confirm the reading fee, available times and directions."}
             </p>
 
             <div className="pt-2">
@@ -74,7 +63,7 @@ export default function AstrologersShowcase() {
           </div>
 
           {/* Right Column: Reference 2-Card Layout with Real Photographs */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-6 w-full max-w-md mx-auto">
             {astrologers.map((astrologer, idx) => (
               <div
                 key={idx}
@@ -105,16 +94,6 @@ export default function AstrologersShowcase() {
                     {localizedText(language, astrologer.descEn, astrologer.descTa)}
                   </p>
 
-                  {/* Rating Stars from Reference */}
-                  <div className="flex items-center justify-center gap-1.5 pt-1 text-xs">
-                    <div className="flex text-[#D99A32]">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#D99A32] text-[#D99A32]" />
-                      ))}
-                    </div>
-                    <span className="font-bold text-[#4B101D]">{astrologer.rating}</span>
-                    <span className="text-[#6B4535]/70 text-[11px]">({astrologer.reviews})</span>
-                  </div>
 
                   {/* Consultation Direct Button */}
                   <div className="pt-3">

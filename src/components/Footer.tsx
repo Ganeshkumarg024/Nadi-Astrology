@@ -191,8 +191,8 @@ export default function Footer() {
                   <a href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`} className="hover:text-[#D99A32]">
                     {CLIENT_DATA.primaryPhone}
                   </a>
-                  <a href="tel:+917867077078" className="hover:text-[#D99A32]">
-                    +91 78670 77078
+                  <a href={`tel:${CLIENT_DATA.secondaryPhone.replace(/\s+/g, "")}`} className="hover:text-[#D99A32]">
+                    {CLIENT_DATA.secondaryPhone}
                   </a>
                 </div>
               </div>
