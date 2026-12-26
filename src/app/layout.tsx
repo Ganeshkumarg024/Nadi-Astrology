@@ -12,14 +12,14 @@ const SITE_URL = "https://vaitheeswarankoilsivanadijothidam.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vaitheeswarankoil Nadi Jodhidam | Sri Ganesh Raja",
+    default: "Vaitheeswaran Koil Nadi Jothidam | Sri Ganesh Raja",
     template: "%s | Sri Ganesh Raja",
   },
   description:
-    "Authentic Vaitheeswarankoil Nadi Jodhidam & Siva Nadi Jothidam by Sri Ganesh Raja. Traditional Agathiya palm-leaf readings, 12 Kandams & online consultations.",
+    "Book an Agathiya palm-leaf reading with Sri Ganesh Raja in Vaitheeswaran Koil. Call or WhatsApp the centre for online consultations, fees and visiting times.",
   keywords: [
     "Vaitheeswarankoil Nadi Jothidam",
-    "Vaitheeswaran Koil Nadi Jodhidam",
+    "Vaitheeswaran Koil Nadi Jothidam",
     "Siva Nadi Jothidam",
     "Shiva Nadi Astrology",
     "Agasthya Astrology",
@@ -35,20 +35,20 @@ export const metadata: Metadata = {
     "sivanadi",
     "astrology",
     "nadi",
-    "jodhidam",
-    "Vaitheeswarankoil Sivanadi Astrology Nadi Jodhidam",
+    "jothidam",
+    "Vaitheeswarankoil Sivanadi Astrology Nadi Jothidam",
   ],
   alternates: {
-    canonical: "./",
+    canonical: "/",
   },
   authors: [{ name: "Sri Ganesh Raja (Chief Nadi Astrologer)" }],
   creator: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
   publisher: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
   openGraph: {
-    title: "Sri Agathiya Maha Siva Nadi Jothida Nilayam - Vaitheeswarankoil",
+    title: "Vaitheeswaran Koil Nadi Jothidam | Sri Ganesh Raja",
     description:
       "Consult Chief Astrologer Sri Ganesh Raja at North Madavilagam, Vaitheeswarankoil. Genuine ancestral Siva Nadi & Agasthya palm-leaf readings & online thumbprint consultations.",
-    url: SITE_URL,
+    url: "./",
     siteName: "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
     images: [
       {
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vaitheeswarankoil Siva Nadi Jothidam - Sri Ganesh Raja",
+    title: "Vaitheeswaran Koil Nadi Jothidam | Sri Ganesh Raja",
     description: "Original Agathiya Maha Siva Nadi & Agasthya Astrology in Vaitheeswarankoil.",
     images: ["/images/astrologers/sri-ganesh-raja-manuscript.png"],
   },
@@ -84,7 +84,7 @@ export default function RootLayout({
     "@id": `${SITE_URL}/#business`,
     name: CLIENT_DATA.centerNameEn,
     alternateName: [
-      "Vaitheeswarankoil Nadi Jodhidam",
+      "Vaitheeswarankoil Nadi Jothidam",
       "Sri Ganesh Raja Nadi Jothidar Vaitheeswarankoil",
       "Sri Agathiya Maha Siva Nadi Jothida Nilayam",
       "Vaitheeswarankoil Siva Nadi Jothidam",
