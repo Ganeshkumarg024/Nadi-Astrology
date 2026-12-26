@@ -82,7 +82,7 @@ export default function Footer() {
                 <Facebook className="w-4 h-4" />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/ganeshraja6417/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full border border-[#D99A32]/40 bg-[#4B101D] flex items-center justify-center hover:bg-[#D99A32] hover:text-[#321019] transition-colors"
