@@ -12,7 +12,6 @@ import { CLIENT_DATA } from "../data/translations";
 export default function AstrologersShowcase() {
   const { language } = useLanguage();
 
-
   const astrologers = [
     {
       name: localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா"),
@@ -20,6 +19,13 @@ export default function AstrologersShowcase() {
       image: "/images/astrologers/sri-ganesh-raja-manuscript.webp",
       descEn: "4th generation hereditary palm-leaf reader deciphering Sage Agathiyar's divine verses directly.",
       descTa: "அகத்தியரின் மூல ஓலைச்சுவடிகளை நேரடியாக வாசித்து பலன் கூறும் 4-ஆம் தலைமுறை தலைமை ஜோதிடர்.",
+    },
+    {
+      name: localizedText(language, "Sri Ganesh Raja", "ஸ்ரீ கணேஷ் ராஜா"),
+      role: localizedText(language, "Senior Grantha Scholar", "முதுநிலை சுவடி பண்டிதர்"),
+      image: "/images/astrologers/sri-ganesh-raja-senior-scholar.jpg",
+      descEn: "Master of 108 thumbprint classifications and Vaitheeswarankoil Shanthi Kandam pariharam rituals.",
+      descTa: "108 பெருவிரல் கைரேகை சாஸ்திர நிபுணர் மற்றும் வைத்தீஸ்வரன்கோயில் பரிகார குரு.",
     },
   ];
 
@@ -42,18 +48,18 @@ export default function AstrologersShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Left Column: Heading, Description & Button with Temple Backdrop */}
-          <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+          <div className="lg:col-span-4 space-y-5 text-center lg:text-left">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#4B101D] leading-tight">
-              {language === "ta" ? "ஸ்ரீ கணேஷ் ராஜா" : "Sri Ganesh Raja"}
+              {localizedText(language, "Meet Our Astrologers", "எங்கள் தலைமை ஜோதிடர்கள்")}
             </h2>
 
             <p className="text-sm sm:text-base text-[#6B4535] leading-relaxed">
-              {language === "ta" ? "நேரில் வருவதற்கு முன் கட்டணம், நேரம் மற்றும் வழித்தடத்தைத் தொலைபேசியில் கேட்டுத் தெரிந்துகொள்ளலாம்." : "Before travelling to Vaitheeswaran Koil, contact the centre to confirm the reading fee, available times and directions."}
+              {localizedText(language, "Our team of experienced Nadi Astrologers brings you trusted guidance, blending ancient wisdom with modern understanding.", "தலைமுறை தலைமுறையாக போற்றிப் பாதுகாக்கப்படும் அகத்தியரின் ஓலைச்சுவடிகளை வாசித்து, உங்கள் வாழ்க்கைக்கு நல்வழி காட்டும் அனுபவமிக்க ஜோதிடர்கள்.")}
             </p>
 
             <div className="pt-2">
               <Link
-                href="/about"
+                href="/about/"
                 className="btn-primary-burgundy inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-wider font-bold shadow-md"
               >
                 <span>{localizedText(language, "Know More", "மேலும் அறிய")}</span>
@@ -63,7 +69,7 @@ export default function AstrologersShowcase() {
           </div>
 
           {/* Right Column: Reference 2-Card Layout with Real Photographs */}
-          <div className="lg:col-span-6 w-full max-w-md mx-auto">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {astrologers.map((astrologer, idx) => (
               <div
                 key={idx}
@@ -93,7 +99,6 @@ export default function AstrologersShowcase() {
                   <p className="text-xs text-[#6B4535] leading-relaxed line-clamp-2">
                     {localizedText(language, astrologer.descEn, astrologer.descTa)}
                   </p>
-
 
                   {/* Consultation Direct Button */}
                   <div className="pt-3">
