@@ -3,7 +3,9 @@ import AboutContent from "./AboutContent";
 import { BreadcrumbJsonLd } from "../../components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Sri Ganesh Raja in Vaitheeswaran Koil",
+  alternates: { canonical: "/about/" },
+
+  title: "About the Vaitheeswaran Koil Centre",
   description:
     "Meet Nadi astrologer Sri Ganesh Raja and learn about the palm-leaf reading tradition at North Madavilagam, Vaitheeswaran Koil.",
   openGraph: {
