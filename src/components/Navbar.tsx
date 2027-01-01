@@ -31,27 +31,34 @@ export default function Navbar() {
     <header className="w-full z-50 sticky top-0 shadow-sm font-body">
       {/* 1. Reference Style Top Strip: Dark Wine (#321019) */}
       <div className="bg-[#321019] text-[#FFF5E6] text-xs py-2 px-4 sm:px-8 border-b border-[#D99A32]/30">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 lg:justify-between">
           {/* Left: Ancient Wisdom • Timeless Guidance */}
-          <div className="flex items-center gap-2 text-[11px] sm:text-xs">
+          <div className="hidden lg:flex min-w-0 items-center gap-2 text-[11px] sm:text-xs">
             <span className="text-[#D99A32] text-sm">🪷</span>
-            <span className="font-medium text-[#F2DFC0] whitespace-nowrap">
+            <span className="font-medium text-[#F2DFC0] truncate">
               {localizedText(language, "Ancient Wisdom • Timeless Guidance", "பழங்கால ஞானம் • காலத்தால் அழியாத வழிகாட்டுதல்")}
             </span>
-            <span className="hidden lg:inline text-[#D99A32]/50">•</span>
-            <span className="hidden lg:inline text-[#FFF5E6]/80 text-[11px]">
+            <span className="hidden xl:inline text-[#D99A32]/50">•</span>
+            <span className="hidden xl:inline truncate text-[#FFF5E6]/80 text-[11px]">
               {CLIENT_DATA.centerNameEn} — Vaitheeswarankoil
             </span>
           </div>
 
           {/* Right: Phone Number & Mini Quick Action */}
-          <div className="flex items-center gap-4 text-xs font-bold shrink-0">
+          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 sm:gap-x-4 text-[11px] sm:text-xs font-bold whitespace-nowrap">
             <a
               href={`tel:${CLIENT_DATA.primaryPhone.replace(/\s+/g, "")}`}
               className="flex items-center gap-1.5 text-[#F2DFC0] hover:text-[#D99A32] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#D99A32]" />
               <span>{CLIENT_DATA.primaryPhone}</span>
+            </a>
+            <a
+              href={`tel:${CLIENT_DATA.secondaryPhone.replace(/\s+/g, "")}`}
+              className="flex items-center gap-1.5 text-[#F2DFC0] hover:text-[#D99A32] transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#D99A32]" />
+              <span>{CLIENT_DATA.secondaryPhone}</span>
             </a>
             <Link
               href="/online-reading"
